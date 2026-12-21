@@ -4,7 +4,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteFonts from '../components/SiteFonts.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import Branches from '../components/Branches.astro';
-import SocialLinks from '../components/SocialLinks.astro';
+import ActionBand from '../components/ActionBand.astro';
 import locations from '../data/locations.json';
 import 'leaflet/dist/leaflet.css';
 
@@ -18,31 +18,33 @@ const categories = [...new Set(locations.map(place => place.category))];
   <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="ค้นหาสาขา SAK WoodWorks และตัวแทนจำหน่ายทั่วไทย พร้อมแผนที่และเส้นทาง" />
-  <title>ติดต่อทุกสาขาและแผนที่ตัวแทนจำหน่าย | SAK WoodWorks</title>
+  <meta name="description" content="ค้นหา SAK WoodWorks Hub และตัวแทนจำหน่ายทั่วไทย พร้อมแผนที่และเส้นทาง" />
+  <title>ค้นหา Hub และตัวแทนจำหน่าย | Find stores | SAK WoodWorks</title>
   <link rel="stylesheet" href="/story/products.css" />
-  <link rel="stylesheet" href="/story/social-links.css" />
+  <link rel="stylesheet" href="/story/services.css" />
 </head>
 <body>
   <a class="skip-link" href="#locations">ข้ามไปยังจุดจำหน่าย</a>
   <SiteHeader current="contact" />
   <main>
-    <h1>ติดต่อทุกสาขา</h1>
+    <p class="find-stores-kicker">FIND STORES</p>
+    <h1>ค้นหา Hub และจุดจำหน่าย</h1>
     <div class="branch-links">
       <a href={'mailto:' + contact.email}>{contact.email}</a>
       <a class="line-contact" href={contact.line}>LINE @sakww</a>
       <a href="#locations">ดูแผนที่และตัวแทนจำหน่าย ↓</a>
     </div>
+    <h2 class="hub-heading" id="hubs">SAK WoodWorks Hub</h2>
     <Branches />
-    <h2 id="locations">แผนที่สาขาและตัวแทนจำหน่าย</h2>
+    <h2 id="locations">Hub และตัวแทนจำหน่ายใกล้คุณ</h2>
     <form role="search" onsubmit="return false">
       <label>ค้นหาสถานที่<input type="search" id="query" placeholder="ชื่อร้าน จังหวัด หรือที่อยู่" /></label>
-      <label>ประเภทสถานที่<select id="category"><option value="">ทุกประเภท</option>{categories.map(category => <option value={category}>{category}</option>)}</select></label>
+      <label>ประเภทสถานที่<select id="category"><option value="">ทุกประเภท</option>{categories.map(category => <option value={category}>{category === 'สาขา SAK' ? 'SAK Hub' : category}</option>)}</select></label>
     </form>
     <p class="contact-hours">เวลาติดต่อบริษัท: จันทร์–ศุกร์ 08:00–17:00 น. · เวลาทำการแต่ละสาขาอาจแตกต่างกัน กรุณาสอบถามก่อนเดินทาง</p>
     <p id="matches" aria-live="polite">พบ {locations.length} แห่ง</p>
     <div class="map-legend" aria-label="ประเภทจุดจำหน่าย">
-      <span><i class="legend-branch" aria-hidden="true"><img src="/brand/sak-logo.png" alt="" /></i>สาขา SAK</span>
+      <span><i class="legend-branch" aria-hidden="true"><img src="/brand/sak-logo.png" alt="" /></i>SAK Hub</span>
       <span><i class="legend-dot thaiwatsadu-color" aria-hidden="true"></i>ไทวัสดุ</span>
       <span><i class="legend-dot dealer-color" aria-hidden="true"></i>ตัวแทนจำหน่าย</span>
       <span><i class="legend-dot megahome-color" aria-hidden="true"></i>เมก้าโฮม</span>
@@ -53,9 +55,9 @@ const categories = [...new Set(locations.map(place => place.category))];
       <section class="directory" aria-label="รายชื่อจุดจำหน่าย">
         {locations.map(place => (
           <article data-lat={place.lat} data-lng={place.lng} data-category={place.category}>
-            <small>{place.category}</small>
-            <h2>{place.name}</h2>
-            <p>{place.address}</p>
+            <small>{place.category === 'สาขา SAK' ? 'SAK Hub' : place.category}</small>
+            <h2 translate={place.category === 'สาขา SAK' ? undefined : 'no'}>{place.name}</h2>
+            <p translate={place.category === 'สาขา SAK' ? undefined : 'no'}>{place.address}</p>
             {place.hours && <p>{place.hours}</p>}
             {place.phone && <p>โทร. {place.phone}</p>}
             <div class="actions">
@@ -66,13 +68,16 @@ const categories = [...new Set(locations.map(place => place.category))];
         ))}
       </section>
     </div>
-    <div class="locator-social"><SocialLinks /></div>
+    <ActionBand variant="service" />
   </main>
   <script src="../scripts/location-map.js"></script>
 <SiteFooter />
 </body>
 </html>
 <style>
+  #hubs { scroll-margin-top:130px }
+  .find-stores-kicker { color:#094bcc; font-size:11px; letter-spacing:.14em; font-weight:700; margin:0 0 10px }
+  .hub-heading { margin:30px 0 16px; font-size:clamp(22px,3vw,32px) }
   #locations { scroll-margin-top:130px; font-size:clamp(22px,3vw,32px); margin:36px 0 16px; line-height:1.35 }
   .branch-links { display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; margin-bottom:24px; font-weight:600 }
   .line-contact { background:#06c755; color:white; padding:8px 16px; border-radius:6px }

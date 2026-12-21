@@ -1,3 +1,8 @@
 {
-  "siteId": "01668901-5812-4744-b08c-d9aed8e95c19"
+  "projectType": "Site",
+  "appId": "87c1cf8d-75c2-48b1-8ba4-35a046058fdb",
+  "siteId": "01668901-5812-4744-b08c-d9aed8e95c19",
+  "site": {
+    "outputDirectory": "./dist"
+  }
 }

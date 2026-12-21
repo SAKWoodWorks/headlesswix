@@ -1,0 +1,87 @@
+<aside hidden id="notice" translate="no" aria-label="ประกาศ">
+  <button type="button" class="pause" aria-label="หยุดสลับข้อความ">Ⅱ</button>
+  <a><span></span><b aria-hidden="true">→</b></a>
+  <button type="button" class="dismiss" aria-label="ปิดประกาศ">×</button>
+</aside>
+
+<style>
+  #notice { display:flex; align-items:center; justify-content:center; gap:8px; height:36px; background:#ffcf77; color:#102840; position:relative; z-index:51; font-size:14px; font-weight:600; }
+  #notice[hidden] { display:none }
+  #notice a { display:flex; gap:10px; align-items:center; min-width:0; color:inherit; text-decoration:none; line-height:1.45; }
+  #notice span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+  #notice a:not([href]) b { display:none }
+  #notice a[href]:hover span { text-decoration:underline }
+  #notice b { font-size:18px }
+  #notice button { flex:none; width:36px; height:36px; padding:0; margin:0; background:transparent; border:0; color:inherit; cursor:pointer; font:700 14px/1 system-ui; }
+  #notice button:hover { background:#11294214 }
+  #notice .dismiss { font:400 22px/1 system-ui; position:absolute; right:2% }
+  #notice .pause { position:absolute; left:2% }
+  #notice { padding-inline:calc(2% + 38px); box-sizing:border-box }
+  @media(max-width:600px) { #notice { font-size:12px } }
+  :global(body:has(#notice:not([hidden])) header.fixed) { top:var(--notice-offset,36px) }
+</style>
+<script>
+  import { readNotices } from '../scripts/notices';
+  import { isActive, safeLink } from '../scripts/promotions';
+
+  const bar = document.querySelector<HTMLElement>('#notice')!;
+  let dismissed = false;
+  try { dismissed = !!sessionStorage.getItem('sak-notice-closed'); } catch {}
+  if (!dismissed) {
+    const link = bar.querySelector('a')!;
+    const message = link.querySelector('span')!;
+    const close = bar.querySelector<HTMLButtonElement>('.dismiss')!;
+    const pause = bar.querySelector<HTMLButtonElement>('.pause')!;
+    const labels = {
+      th: ['ประกาศ','ปิดประกาศ','หยุดสลับข้อความ','สลับข้อความต่อ'],
+      en: ['Announcements','Close announcement','Pause rotation','Resume rotation'],
+      ru: ['Объявления','Закрыть объявление','Приостановить','Продолжить'],
+    };
+    let entries: Awaited<ReturnType<typeof readNotices>> = [];
+    let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = 0;
+    function render(advance = false) {
+      const lang = document.documentElement.lang;
+      const text = lang === 'ru' ? labels.ru : lang === 'en' ? labels.en : labels.th;
+      const notices = entries.filter(item => isActive(item)).map(item => ({
+        title: (lang === 'ru' ? item.titleRu : lang === 'en' ? item.titleEn : '') || item.title!,
+        url: item.linkUrl?.trim() ? safeLink(item.linkUrl.trim()) : '',
+      }));
+      bar.hidden = !notices.length;
+      if (bar.hidden) return;
+      offset();
+      index = (index + Number(advance)) % notices.length;
+      message.textContent = notices[index].title;
+      link.title = notices[index].title;
+      if (notices[index].url) link.href = notices[index].url;
+      else link.removeAttribute('href');
+      bar.setAttribute('aria-label', text[0]);
+      close.setAttribute('aria-label', text[1]);
+      pause.hidden = notices.length < 2;
+      pause.setAttribute('aria-label', text[paused ? 3 : 2]);
+      pause.textContent = paused ? '▶' : 'Ⅱ';
+    }
+    const offset = () => document.documentElement.style.setProperty('--notice-offset', Math.max(0, 36 - scrollY) + 'px');
+    if (document.querySelector('header.fixed')) {
+      offset();
+      window.addEventListener('scroll', offset, { passive:true });
+    }
+    const language = new MutationObserver(() => render());
+    language.observe(document.documentElement, { attributes:true, attributeFilter:['lang'] });
+    readNotices().then(items => {
+      entries = items;
+      render();
+    }).catch(error => console.warn('NoticeBar unavailable', error));
+    const timer = window.setInterval(() => {
+      if (!document.hidden && !link.matches(':focus,:hover')) render(!paused);
+    }, 6500);
+    pause.addEventListener('click', () => { paused = !paused; render(); });
+    close.addEventListener('click', () => {
+      bar.hidden = true;
+      try { sessionStorage.setItem('sak-notice-closed','1'); } catch {}
+      clearInterval(timer);
+      language.disconnect();
+      window.removeEventListener('scroll', offset);
+    });
+  }
+</script>

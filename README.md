@@ -2,14 +2,14 @@
 
 เว็บไซต์ขายปลีกและขายส่งไม้สน ไม้สัก และวัสดุไม้สำหรับงานโครงการ พัฒนาด้วย **Astro, React และ Wix Headless** โดย Astro สร้างหน้าเว็บแบบ Static และ React เชื่อมระบบสมาชิก ตะกร้า และการสั่งซื้อกับ Wix
 
-> โปรเจกต์นี้อยู่ระหว่างเตรียมย้ายเว็บไซต์ [www.sakwoodworks.com](https://www.sakwoodworks.com/) ค่าเริ่มต้นเป็น `noindex` การ Push ขึ้น GitHub ยังไม่เผยแพร่เว็บไปยังเซิร์ฟเวอร์
+> โปรเจกต์นี้อยู่ระหว่างเตรียมย้ายเว็บไซต์ [www.sakwoodworks.com](https://www.sakwoodworks.com/) เว็บทดสอบบน Cloudflare Pages จะ deploy จาก `main` อัตโนมัติและตั้ง `noindex` โดเมนหลักยังใช้ Wix
 
 ## เริ่มพัฒนาบนเครื่อง
 
 ใช้ Node.js 22.23.4 ขึ้นไป และ npm 9.6.5 ขึ้นไป
 
 ```bash
-git clone https://github.com/Jatjarin/headlesswix.git
+git clone https://github.com/SAKWoodWorks/headlesswix.git
 cd headlesswix
 npm ci --legacy-peer-deps
 npm run dev

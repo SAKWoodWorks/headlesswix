@@ -3,10 +3,8 @@ import { materials } from '../data/materials';
 import { contact } from '../data/contact';
 const { current = '', home = false } = Astro.props;
 const aboutLinks = [
-  ['/about/', 'รู้จัก SAK WoodWorks', 'about'],
-  ['/about/#timeline', 'ประวัติบริษัท', 'timeline'],
+  ['/about/', 'ประวัติและข้อมูลบริษัท', 'about'],
   ['/russianpine/', 'ไม้สนจากรัสเซีย', 'russianpine'],
-  ['/company-profile/', 'Company Profile', 'company-profile'],
   ['/portfolio/', 'ผลงานลูกค้า', 'portfolio'],
 ];
 ---
@@ -33,6 +31,7 @@ const aboutLinks = [
     <summary>เกี่ยวกับเรา <span aria-hidden="true">▾</span></summary>
     <div class="product-children">
       {aboutLinks.map(([href, label, key]) => <a href={href} aria-current={current === key ? 'page' : undefined}>{label}</a>)}
+      <a href="/sak-woodworks-profile.pdf" download>ดาวน์โหลด Company Profile (PDF) ↓</a>
     </div>
   </details>
   <a href="/blog/" aria-current={current === 'blog' ? 'page' : undefined}>บทความ</a>

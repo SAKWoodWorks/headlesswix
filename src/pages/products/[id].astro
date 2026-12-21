@@ -3,44 +3,42 @@ import { contact } from '../../data/contact';
 import SiteFonts from '../../components/SiteFonts.astro';
 import ActionBand from '../../components/ActionBand.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import Purchase from '../../components/Purchase';
 import SiteHeader from '../../components/SiteHeader.astro';
+import LiveProductView from '../../components/storefront/LiveProductView';
 import catalog from '../../data/products.json';
 import details from '../../data/product-details.json';
 
 export function getStaticPaths() {
-  return catalog.products.flatMap(product => {
-    const detail = details.products.find(item => item.id === product.id);
+  return catalog.products.flatMap((product) => {
+    const detail = details.products.find((item) => item.id === product.id);
     return detail ? [{ params: { id: product.id }, props: { product, detail } }] : [];
   });
 }
+
 const { product, detail } = Astro.props;
-const category = catalog.categories.find(item => product.categories.includes(item.id));
+const category = catalog.categories.find((item) => product.categories.includes(item.id));
 const categoryNames: Record<string, string> = { 'ไม้บัว/ไม้ครอบมุม': 'ไม้บัว', 'ประตูไม้สน': 'ประตู' };
 const categoryName = categoryNames[category?.name ?? ''] ?? category?.name ?? 'ผลิตภัณฑ์ไม้';
-const related = catalog.products.filter(item => item.id !== product.id && item.categories.some((id: string) => product.categories.includes(id))).slice(0, 4);
-const images = [...new Set([product.image, ...detail.images].filter(Boolean))];
+const slug = product.url ? decodeURIComponent(product.url.split('/').filter(Boolean).pop() ?? '') : '';
+const fallback = { id: product.id, name: product.name, images: [...new Set([product.image, ...detail.images].filter(Boolean))], description: detail.description ?? '', options: detail.options, categoryName, url: product.url ?? '' };
 ---
 <!doctype html>
 <html lang="th">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} />
-  <meta name="description" content={`รายละเอียด ${product.name} จาก SAK WoodWorks`} /><title>{product.name} | SAK WoodWorks</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} />
+  <meta name="description" content={`รายละเอียด ${product.name} จาก SAK WoodWorks`} />
+  <title>{product.name} | SAK WoodWorks</title>
   <SiteFonts />
-  <link rel="stylesheet" href="/story/products.css" /><link rel="stylesheet" href="/story/product-detail.css" /><script src="/story/product-detail.js" defer></script>
+  <link rel="stylesheet" href="/story/products.css" />
+  <link rel="stylesheet" href="/story/product-detail.css" />
+  <link rel="stylesheet" href="/story/live-data.css" />
 </head>
 <body>
   <a class="skip-link" href="#product">ข้ามไปยังรายละเอียดสินค้า</a>
   <SiteHeader current="pine" />
-  <main id="product" class="detail-main"><div class="detail-wrap">
-    <nav class="breadcrumbs" aria-label="เส้นทางนำทาง"><a href="/">หน้าหลัก</a><span>/</span><a href="/products/">สินค้าทั้งหมด</a>{category && <><span>/</span><a href={`/pine/?category=${category.id}#catalog`}>{categoryName}</a></>}<span>/</span><span aria-current="page">{product.name}</span></nav>
-    <div class="detail-layout"><div class="gallery"><div class="gallery-main">{images[0] ? <img id="main-image" fetchpriority="high" src={images[0]} alt={product.name} width="1000" height="1000" /> : <span>ไม่มีภาพสินค้า</span>}</div>{images.length > 1 && <div class="thumbnails" aria-label="ภาพสินค้าเพิ่มเติม">{images.map((image, index) => <button type="button" class:list={['thumbnail', { active: index === 0 }]} data-image={image} aria-label={`แสดงภาพสินค้า ${index + 1}`} aria-pressed={index === 0 ? 'true' : 'false'}><img src={image} alt="" width="88" height="88" loading="lazy" /></button>)}</div>}</div>
-    <div class="detail-copy"><p class="detail-category">{categoryName} <span>/ SAK WOODWORKS</span></p><h1>{product.name}</h1><div class="detail-divider"></div>
-    <Purchase client:only="react" id={product.id} slug={decodeURIComponent(product.url.split("/").filter(Boolean).pop() || "")} />
-    {detail.description && <div class="description"><h2>รายละเอียดสินค้า</h2><p>{detail.description}</p></div>}
-    <div class="detail-actions"><a class="action-primary" href={`/quote/?product=${encodeURIComponent(product.name)}`}>ขอใบเสนอราคา</a><a class="action-primary" href={contact.line} target="_blank" rel="noopener noreferrer">สอบถามสินค้าและราคา <span>↗</span></a>{product.url && <a class="action-secondary" href={product.url} target="_blank" rel="noopener noreferrer">ดูสินค้าบนเว็บไซต์หลัก ↗</a>}</div></div></div>
-    {related.length > 0 && <section class="related" aria-labelledby="related-title"><div class="related-heading"><div><p>EXPLORE MORE</p><h2 id="related-title">สินค้าในหมวดเดียวกัน</h2></div><a href={category ? `/pine/?category=${category.id}#catalog` : '/products/'}>ดูสินค้าเพิ่มเติม ↗</a></div><div class="product-grid related-grid">{related.map(item => <article class="product-card"><a class="product-image" href={`/products/${item.id}/`} aria-label={`ดูรายละเอียด ${item.name}`}><img src={item.image ?? ''} alt={item.name} width="600" height="600" loading="lazy" /></a><div class="product-info"><p class="product-category">{categoryName}</p><h3><a href={`/products/${item.id}/`}>{item.name}</a></h3><a class="product-link" href={`/products/${item.id}/`}>ดูรายละเอียด <span>↗</span></a></div></article>)}</div></section>}
-  </div></main>
+  <LiveProductView client:load slug={slug} fallback={fallback} lineUrl={contact.line} />
   <ActionBand variant="contact" />
   <SiteFooter />
 </body>

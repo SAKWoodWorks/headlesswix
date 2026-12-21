@@ -1,0 +1,26 @@
+---
+import SiteFonts from '../../components/SiteFonts.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import BlogHeader from '../../components/BlogHeader.astro';
+import LiveBlogPost from '../../components/blog/LiveBlogPost';
+---
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} />
+  <meta name="description" content="บทความจาก SAK WoodWorks" />
+  <title>บทความ | SAK WoodWorks</title>
+  <SiteFonts />
+  <link rel="stylesheet" href="/story/products.css" />
+  <link rel="stylesheet" href="/story/blog.css" />
+  <link rel="stylesheet" href="/story/live-data.css" />
+</head>
+<body>
+  <a class="skip-link" href="#article">ข้ามไปยังบทความ</a>
+  <BlogHeader current="blog" />
+  <LiveBlogPost client:load />
+  <SiteFooter />
+</body>
+</html>

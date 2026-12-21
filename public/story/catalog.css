@@ -172,3 +172,7 @@
 
 .retail-group thead th { overflow-wrap: anywhere; }
 .retail-group td span small { font-size: inherit; }
+
+@media(min-width:768px) {
+  .catalog-layout > .filters { position:sticky; top:102px; align-self:start; max-height:calc(100svh - 120px); overflow-y:auto; overscroll-behavior:contain; }
+}

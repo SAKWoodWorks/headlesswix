@@ -1,9 +1,29 @@
 ---
 import { bambooCategories } from '../data/bamboo';
+import decking from '../data/bamboo-decking.json';
+import cladding from '../data/bamboo-cladding.json';
+import slats from '../data/bamboo-slats.json';
+import BambooPrices from '../components/BambooPrices.astro';
 import SiteFonts from '../components/SiteFonts.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-const materials = bambooCategories;
+const datasets = { decking, cladding, slats };
+const uses = {
+  decking: { title:'ปูพื้นระเบียง', feature:'ลักษณะผิวหน้า', alt:'พื้นไม้ไผ่บนระเบียงกลางแจ้ง' },
+  cladding: { title:'กรุผนังและฝ้า', feature:'รูปแบบขอบและรอยต่อ', alt:'แผ่นไม้ไผ่กรุฝ้าใต้ชายคา' },
+  slats: { title:'ทำรั้วและฉากบังตา', feature:'โทนสีระแนง', alt:'ระแนงไม้ไผ่แนวตั้งกั้นพื้นที่สวน' },
+};
+const materials = bambooCategories.map(category => {
+  const { collections } = datasets[category.key];
+  const boards = collections[0].items.filter(item => 'thicknessMm' in item);
+  return {
+    ...category, ...uses[category.key], collections, count:boards.length,
+    banner:collections[0].image,
+    thickness:[...new Set(boards.map(board => board.thicknessMm))].sort((a,b) => a-b).join(' / '),
+    from:Math.min(...boards.map(item => item.pricePiece)),
+    profiles:collections[0].profiles ?? [],
+  };
+});
 ---
 <!doctype html>
 <html lang="th">
@@ -15,40 +35,123 @@ const materials = bambooCategories;
   <title>ไม้ไผ่ | SAK WoodWorks</title>
   <SiteFonts />
   <link rel="stylesheet" href="/story/products.css" />
+  <link rel="stylesheet" href="/story/material-colors.css" />
 
 </head>
 <body>
   <a class="skip-link" href="#materials">ข้ามไปยังประเภทไม้</a>
   <SiteHeader current="bamboo" />
-  <main id="materials">
+  <main id="materials" data-brand="bamboo">
     <p class="crumb"><a href="/">หน้าหลัก</a> / <a href="/products/">สินค้า</a> / ไม้ไผ่</p>
-    <h1>ไม้ไผ่</h1>
+    <p class="brand-kicker">FUSED BAMBOO / PRODUCT COLLECTION</p>
+    <h1>เลือกไม้ไผ่ตามการใช้งาน</h1>
     <div class="materials">
-      {materials.map(material => (
-        <a href={material.href} class="material">
-          <img src={'/story/images/' + material.image} alt="" width="720" height="480" />
+      {materials.map((material,index) => (
+        <a href={'#' + material.key} class="material">
+          <img src={material.banner} alt={material.alt} width="1200" height="476" />
           <div class="copy">
-            <h2>{material.name}</h2>
-            <p>{material.description}</p>
-            <strong>ดูสินค้า{material.name} <span aria-hidden="true">→</span></strong>
+            <small>0{index+1} / {material.name}</small>
+            <h2>{material.title}</h2>
+            <p>{material.profiles.map(profile => profile.label).join(' · ')}</p>
+            <div class="thickness">หนา {material.thickness} มม.</div>
+            <strong>เริ่มต้น {material.from.toLocaleString('en-US')} บาท/แผ่น</strong>
+            <span>ดูขนาดและราคา <span aria-hidden="true">↓</span></span>
           </div>
         </a>
       ))}
     </div>
+    <section id="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">รายการสินค้าไม้ไผ่</h2>
+      {materials.map((material,index) => (
+        <details name="bamboo-category" id={material.key} open={index === 0}>
+          <summary>
+            <span>{material.name}<em>{material.title}</em></span>
+            <small>{material.count} ขนาด</small>
+          </summary>
+          <div class="collection">
+            <h3>{material.feature}</h3>
+            <div class="profiles" style={'--columns:' + material.profiles.length}>
+              {material.profiles.map(profile => (
+                <a href={material.href}>
+                  <img class="sample" loading="lazy" src={profile.image} alt="" />
+                  <strong>{profile.label}</strong>
+                  {'sectionImage' in profile && <img class="edge" loading="lazy" src={profile.sectionImage} alt={'หน้าตัด' + profile.label} />}
+                  {'reverseFace' in profile && <small>อีกด้านเป็น{profile.reverseFace}</small>}
+                </a>
+              ))}
+            </div>
+            <p class="price-context">ราคาตามขนาดของ{material.name} · {material.count} ขนาด</p>
+            <BambooPrices collections={material.collections} />
+            <a class="guide" href={material.href}>ดูรายละเอียด{material.name}และตัวอย่างการใช้งาน ↗</a>
+          </div>
+        </details>
+      ))}
+    </section>
   </main>
   <SiteFooter />
+  <script>
+    function openBambooGroup() {
+      const group = document.getElementById(location.hash.slice(1));
+      if (group instanceof HTMLDetailsElement && group.closest('#catalog')) group.open = true;
+    }
+    window.addEventListener('hashchange', openBambooGroup);
+    openBambooGroup();
+    document.querySelectorAll<HTMLAnchorElement>('.materials a.material').forEach(link => {
+      link.addEventListener('click', () => {
+        const group = document.getElementById(link.hash.slice(1));
+        if (group instanceof HTMLDetailsElement) group.open = true;
+      });
+    });
+  </script>
 </body>
 </html>
 <style>
-  main { width:min(88%,1240px); margin:auto; padding:32px 0 64px }
-  .crumb { color:#526a82; font-size:13px }
+  body { background:#f3f4ef }
+  main { color:var(--bamboo-green); width:min(88%,1240px); margin:auto; padding:32px 0 64px }
+  .crumb { color:#505d4a; font-size:13px }
+  .brand-kicker { margin:28px 0 -12px; color:var(--bamboo-green); font-size:11px; font-weight:700; letter-spacing:.14em }
   h1 { margin:24px 0; font-size:clamp(34px,5vw,60px) }
-  .materials { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:24px }
-  .material { display:grid; grid-template-rows:auto 1fr; background:white; border:1px solid #dce5ee }
-  .material:hover { border-color:#094bcc }
-  .material img { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover }
-  .copy { display:flex; flex-direction:column; align-items:start; padding:24px }
-  h2 { font-size:28px; margin:0 }
-  .copy p { color:#526a82; line-height:1.7; margin:8px 0 20px }
-  .copy strong { color:#094bcc; margin-top:auto }
+  .materials { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,2vw,24px) }
+  .material { display:grid; grid-template-rows:auto 1fr; background:white; border:1px solid #d9dfd3 }
+  .material:hover,.material:focus-visible { border-color:var(--bamboo-green) }
+  .material img { width:100%; height:auto; aspect-ratio:2/1; object-fit:cover }
+  .copy { border-top:4px solid var(--bamboo-gold); display:flex; flex-direction:column; align-items:start; padding:clamp(14px,1.8vw,24px) }
+  .copy small,.price-context { font-weight:600; color:#79532e; font-size:14px; margin:0 0 6px }
+  h2 { font-size:clamp(21px,2vw,28px); margin:0; text-wrap:balance }
+  .copy p { color:#505d4a; line-height:1.7; margin:8px 0 }
+  .thickness { font-size:14px; margin-bottom:16px }
+  .copy strong { color:var(--bamboo-green); margin-top:auto }
+  .copy > span { margin-top:8px; color:#79532e; font-weight:600 }
+  #catalog,details { scroll-margin-top:120px }
+  #catalog { margin-top:clamp(36px,6vw,76px) }
+  #catalog-title { margin-bottom:20px }
+  details { background:white; border:1px solid #d9dfd3; margin-bottom:14px }
+  summary { display:flex; align-items:center; gap:12px; padding:18px 4%; font-size:clamp(16px,2vw,21px); font-weight:700; cursor:pointer; list-style:none }
+  summary::-webkit-details-marker { display:none }
+  summary em { font-style:normal; font-weight:400; font-size:14px; margin-left:16px }
+  summary small { margin-left:auto; font-size:13px; font-weight:400; white-space:nowrap }
+  summary::after { content:'+'; font-size:24px; line-height:1 }
+  details[open] summary { background:var(--bamboo-green); color:white }
+  details[open] summary::after { content:'−'; color:var(--bamboo-gold) }
+  .collection { padding:clamp(12px,3vw,32px) }
+  .collection h3 { margin:0 0 14px; font-size:20px }
+  .profiles { display:grid; grid-template-columns:repeat(var(--columns),minmax(0,1fr)); gap:12px; margin-bottom:28px }
+  .profiles a { display:flex; flex-direction:column; align-items:center; gap:8px; padding:12px 6px; background:var(--material-tint); text-align:center; font-size:clamp(13px,1.6vw,17px) }
+  .profiles a:hover { box-shadow:inset 0 0 0 1px var(--bamboo-gold) }
+  .profiles img { display:block; object-fit:contain; mix-blend-mode:multiply }
+  .sample { width:100%; height:clamp(72px,13vw,160px) }
+  .edge { width:85%; max-width:230px }
+  .profiles small { font-size:13px }
+  .guide { display:inline-block; margin-top:24px; font-weight:600; text-decoration:underline; text-underline-offset:4px }
+  @media(max-width:800px) {
+    main { width:94% }
+    .materials { grid-template-columns:1fr; gap:12px }
+    .material { grid-template-columns:38% 1fr; grid-template-rows:auto; align-items:center }
+    .material img { aspect-ratio:1.75; object-fit:cover }
+    .copy { padding:12px; font-size:14px; border-top:0; border-left:3px solid var(--bamboo-gold) }
+    .copy h2 { font-size:20px }
+    .copy p,.thickness { margin:4px 0 }
+    summary em { display:block; margin:2px 0 0 }
+    .profiles { gap:6px }
+  }
 </style>

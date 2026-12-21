@@ -1,15 +1,33 @@
 ---
 import SiteFonts from '../../components/SiteFonts.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import data from '../../data/blog.json';
 import BlogHeader from '../../components/BlogHeader.astro';
-export function getStaticPaths() { return data.posts.map(post => ({ params: { id: post.id }, props: { post } })); }
-type BlogImage = { id?: string; url?: string };
-type BlogBlock = { type: string; text?: string; alt?: string; image?: BlogImage; video?: { url?: string } };
-const { post } = Astro.props as { post: Omit<(typeof data.posts)[number], 'blocks'> & { blocks: BlogBlock[] } };
-const date = post.date ? new Intl.DateTimeFormat('th-TH', {day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Bangkok'}).format(new Date(post.date)) : '';
-const safeUrl = (value?: string) => { try { const url = new URL(value || ''); return ['https:', 'http:'].includes(url.protocol) ? url.href : ''; } catch { return ''; } };
-const imageUrl = (image?: BlogImage) => image?.id ? `https://static.wixstatic.com/media/${encodeURIComponent(image.id)}` : safeUrl(image?.url);
-const related = data.posts.filter(item => item.id !== post.id).slice(0, 3);
+import LiveBlogPost from '../../components/blog/LiveBlogPost';
+import data from '../../data/blog.json';
+
+export function getStaticPaths() {
+  return data.posts.filter((post) => post.slug).map((post) => ({ params: { id: post.id }, props: { slug: post.slug } }));
+}
+
+const { slug } = Astro.props;
 ---
-<!doctype html><html lang="th"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} /><meta data-wix-content name="description" content={post.excerpt || post.title} /><title data-wix-content>{post.title} | SAK WoodWorks</title><SiteFonts /><link rel="stylesheet" href="/story/products.css" /><link rel="stylesheet" href="/story/blog.css" /></head><body><a class="skip-link" href="#article">ข้ามไปยังบทความ</a><BlogHeader current="blog" /><main><article id="article" class="article"><div class="article-head"><div class="article-narrow"><p class="article-breadcrumb"><a href="/">หน้าหลัก</a> / <a href="/blog/">บทความ</a> / เรื่องราว</p><p class="blog-kicker">SAK WOODWORKS JOURNAL</p><h1 data-wix-content>{post.title}</h1><div class="article-meta"><time datetime={post.date}>{date}</time>{post.minutes && <span>อ่าน {post.minutes} นาที</span>}</div></div></div>{post.cover && <div class="article-cover"><img src={post.cover} alt={post.title} width={post.cover.includes("ytimg.com/") && post.cover.includes("/hq720.jpg") ? 405 : 1200} height={post.cover.includes("ytimg.com/") && post.cover.includes("/hq720.jpg") ? 720 : 675} fetchpriority="high" /></div>}<div class="article-narrow article-content">{post.blocks.map(block => block.type === 'IMAGE' && imageUrl(block.image) ? <figure id={block.image?.id ? "photo-" + block.image.id : undefined} style="scroll-margin-top: 135px"><img data-wix-content src={imageUrl(block.image)} alt={block.alt || ''} loading="lazy" /></figure> : block.type === 'VIDEO' && safeUrl(block.video?.url) ? <p><a class="article-video" href={safeUrl(block.video?.url)} target="_blank" rel="noopener noreferrer">▶ ดูวิดีโอประกอบบทความ ↗</a></p> : block.type === 'HEADING' && block.text ? <h2 data-wix-content>{block.text}</h2> : block.type === 'BLOCKQUOTE' && block.text ? <blockquote data-wix-content>{block.text}</blockquote> : block.text ? <p data-wix-content>{block.text}</p> : null)}{post.blocks.length === 0 && <p data-wix-content>{post.excerpt}</p>}<aside class="article-note">บทความนี้นำมาจาก Wix Blog เนื้อหาและราคาที่กล่าวถึงอาจเปลี่ยนแปลงได้</aside><a class="article-back" href="/blog/">← กลับไปบทความทั้งหมด</a></div></article><section class="blog-section related"><div class="blog-wrap"><p class="blog-kicker">KEEP READING</p><h2>อ่านเรื่องอื่นต่อ<span>.</span></h2><div class="blog-grid">{related.map(item => <article class="blog-card"><a href={`/blog/${item.id}/`} class="blog-card-image" tabindex="-1" aria-hidden="true">{item.cover ? <img src={item.cover} alt="" loading="lazy" /> : <span>SAK<br />WOODWORKS</span>}</a><div class="blog-card-body"><h3 data-wix-content><a href={`/blog/${item.id}/`}>{item.title}</a></h3><a class="blog-read" href={`/blog/${item.id}/`}>อ่านบทความ <span>↗</span></a></div></article>)}</div></div></section></main><SiteFooter /></body></html>
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} />
+  <meta name="description" content="บทความจาก SAK WoodWorks" />
+  <title>บทความ | SAK WoodWorks</title>
+  <SiteFonts />
+  <link rel="stylesheet" href="/story/products.css" />
+  <link rel="stylesheet" href="/story/blog.css" />
+  <link rel="stylesheet" href="/story/live-data.css" />
+</head>
+<body>
+  <a class="skip-link" href="#article">ข้ามไปยังบทความ</a>
+  <BlogHeader current="blog" />
+  <LiveBlogPost client:load initialSlug={slug} />
+  <SiteFooter />
+</body>
+</html>

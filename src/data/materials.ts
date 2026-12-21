@@ -4,15 +4,15 @@ import teak from './teak-cms.json';
 
 export const materials = [
   {
-    key: 'pine', name: 'ไม้สน', href: '/pine/', image: 'room-pine.webp',
+    key: 'pine', name: 'ไม้สน', brand: 'SAK WoodWorks', href: '/pine/', image: 'room-pine.webp',
     categories: pineCategories.map(({ name, slug }) => ({ name, href: '/pine/' + slug + '/' })),
   },
   {
-    key: 'teak', name: 'ไม้สัก', href: '/teak/', image: 'room-teak.webp',
+    key: 'teak', name: 'ไม้สัก', brand: 'sakwood', href: '/teak/', image: 'room-teak.webp',
     categories: teak.collections.map(({ label, id }) => ({ name: label, href: '/teak/#' + id })),
   },
   {
-    key: 'bamboo', name: 'ไม้ไผ่', href: '/fusedbamboo/', image: 'room-bamboo.webp',
+    key: 'bamboo', name: 'ไม้ไผ่', brand: 'Fused Bamboo', href: '/fusedbamboo/', image: 'room-bamboo.webp',
     categories: bambooCategories,
   },
 ];

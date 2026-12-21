@@ -31,6 +31,7 @@ const oldPages = {
   '/teak/': ['teak-products','teak-parquet','teak-finger-joint','teak-flooring','teak-cladding','teak-poles'],
   '/contact/': ['contacts','contact-links','line-connecting'],
   '/products/': ['shop'],
+  '/about/': ['company-profile'],
   '/privacy/': ['privacy-policy'],
   '/services/': ['business-customer','wholesale','offer'],
   '/services/#delivery': ['delivery'],

@@ -3,7 +3,6 @@ import { materials } from '../data/materials';
 import SiteFonts from '../components/SiteFonts.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-
 ---
 <!doctype html>
 <html lang="th">
@@ -15,6 +14,7 @@ import SiteHeader from '../components/SiteHeader.astro';
   <title>สินค้าทั้งหมด | SAK WoodWorks</title>
   <SiteFonts />
   <link rel="stylesheet" href="/story/products.css" />
+  <link rel="stylesheet" href="/story/material-colors.css" />
   <script is:inline>
     // Existing links to a filtered pine collection predate the product landing page.
     if (new URLSearchParams(location.search).has('category') || location.hash === '#catalog') {
@@ -31,10 +31,10 @@ import SiteHeader from '../components/SiteHeader.astro';
     <p><a href="/pine/#catalog">ค้นหาไม้สนตามขนาดและราคา →</a></p>
     <div class="materials">
       {materials.map(material => (
-        <section class="material">
+        <section class="material" data-brand={material.key}>
           <a href={material.href} class="cover">
             <img src={'/story/images/' + material.image} alt="" width="720" height="480" />
-            <h2>{material.name} <span aria-hidden="true">↗</span></h2>
+            <h2><span class="cover-heading"><small>{material.brand}</small><span>{material.name}</span></span><span aria-hidden="true">↗</span></h2>
           </a>
           <div class="categories">
             {material.categories.map(({name, href}) => (
@@ -57,11 +57,15 @@ import SiteHeader from '../components/SiteHeader.astro';
   .cover { display:grid; position:relative; background:#0c233c; color:white }
   .cover img,.cover h2 { grid-area:1/1 }
   .cover img { width:100%; height:auto; aspect-ratio:1.7; object-fit:cover }
-  .cover h2 { display:flex; align-items:end; justify-content:space-between; padding:22px; margin:0; font-size:clamp(25px,2.4vw,36px); color:white; background:linear-gradient(transparent,#061b32eb) }
+  .cover h2 { display:flex; align-items:end; justify-content:space-between; padding:22px; margin:0; font-size:clamp(25px,2.4vw,36px); color:white }
+  .cover-heading { display:grid; gap:5px; }
+  .cover-heading small { color:white; background:var(--material-accent); width:fit-content; padding:4px 7px; font:700 10px/1.2 system-ui,sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+  .cover h2 { background:linear-gradient(transparent 10%,var(--material-accent) 96%); border-bottom:4px solid var(--material-detail) }
+  .cover-heading small { border-left:2px solid var(--material-detail) }
   .categories { padding:8px 18px 12px }
-  .categories a { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:13px 6px; color:#123453; font-weight:600; text-decoration:none }
+  .categories a { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:13px 6px; color:var(--material-accent); font-weight:600; text-decoration:none }
   .categories a+a { border-top:1px solid #e3eaf1 }
-  .categories a:hover,.categories a:focus-visible { color:#094bcc; background:#f3f7ff }
-  .categories a span:last-child { color:#094bcc }
+  .categories a:hover,.categories a:focus-visible { color:var(--material-accent); background:var(--material-tint) }
+  .categories a span:last-child { color:var(--material-accent) }
   @media(max-width:800px) { .materials { grid-template-columns:1fr } }
 </style>

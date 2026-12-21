@@ -1,7 +1,6 @@
 ---
-import ActionBand from '../components/ActionBand.astro';
+import CompanyProfile from '../components/CompanyProfile.astro';
 import SiteFonts from '../components/SiteFonts.astro';
-import Branches from '../components/Branches.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import CompanyTimeline from '../components/CompanyTimeline.astro';
 import SiteHeader from '../components/SiteHeader.astro';
@@ -10,23 +9,32 @@ import SiteHeader from '../components/SiteHeader.astro';
 <html lang="th">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} />
-  <meta name="description" content="รู้จัก SAK WoodWorks ผู้จัดจำหน่ายวัสดุไม้และบริการสำหรับทุกขนาดโครงการ" />
+  <meta name="description" content="รู้จักประวัติ SAK WoodWorks แหล่งที่มาของไม้สน ไม้สัก และไม้ไผ่ ดูผลงาน สาขา และดาวน์โหลด Company Profile ในรูปแบบ PDF" />
   <title>เกี่ยวกับเรา | SAK WoodWorks</title>
   <SiteFonts />
+  <link rel="stylesheet" href="/story/company-details.css" />
+  <link rel="stylesheet" href="/story/company-profile.css" />
   <link rel="stylesheet" href="/story/products.css" /><link rel="stylesheet" href="/story/about.css" />
 </head>
 <body>
   <a class="skip-link" href="#story">ข้ามไปยังเรื่องราวของเรา</a>
   <SiteHeader current="about" />
   <main>
-    <section class="about-hero"><div class="about-hero-inner"><p class="about-breadcrumb"><a href="/">หน้าหลัก</a><span>/</span>เกี่ยวกับเรา</p><div class="about-hero-copy"><p class="about-kicker">ABOUT SAK WOODWORKS</p><h1>วัสดุที่ดี<br />เพื่อชีวิตที่คุณสร้าง<span>.</span></h1><p>จากความตั้งใจในการเลือกสรรวัสดุไม้<br />สู่พื้นที่และโครงการที่มีความหมายสำหรับคุณ</p><a class="about-button light" href="#story">รู้จักเรามากขึ้น <span>↓</span></a></div><div class="about-hero-note"><span>ภาพประกอบแนวคิด</span><strong>Live Materials<br />for Life.</strong></div></div></section>
-    <section class="about-story" id="story"><div class="about-wrap about-story-grid"><div class="about-index">01 <span>/ เรื่องราวของเรา</span></div><div class="about-story-copy"><p class="about-label">OUR STORY</p><h2>เรื่องราวของเรา<br />เริ่มต้นจากวัสดุ</h2><p>บริษัท สัก วู้ดเวิร์คส์ จำกัด จัดจำหน่ายผลิตภัณฑ์ไม้สำหรับงานที่หลากหลาย ตั้งแต่งานตกแต่งและเฟอร์นิเจอร์ ไปจนถึงงานก่อสร้างและโครงการขนาดใหญ่</p><p>เราให้ความสำคัญกับการเลือกวัสดุที่เหมาะกับการใช้งาน พร้อมช่วยลูกค้าค้นหาขนาดและรูปแบบที่ตอบโจทย์แต่ละโครงการ</p><a class="about-under-link" href="/company-profile/">ดู Company Profile ↗</a> <a class="about-under-link" href="#timeline">ดูประวัติบริษัท ↓</a> <a class="about-under-link" href="/products/">สำรวจสินค้าของเรา ↗</a></div><figure class="about-story-image"><img src="/story/images/logs.webp" alt="ภาพประกอบท่อนไม้" loading="lazy" /><figcaption>ภาพประกอบเรื่องราวของวัสดุ</figcaption></figure></div></section>
+    <section class="about-hero"><div class="about-hero-inner"><p class="about-breadcrumb"><a href="/">หน้าหลัก</a><span>/</span>เกี่ยวกับเรา</p><div class="about-hero-copy"><p class="about-kicker">ABOUT SAK WOODWORKS</p><h1>วัสดุที่ดี<br />เพื่อชีวิตที่คุณสร้าง<span>.</span></h1><p>จากความตั้งใจในการเลือกสรรวัสดุไม้<br />สู่พื้นที่และโครงการที่มีความหมายสำหรับคุณ</p><div class="about-actions">
+      <a class="about-button light" href="/sak-woodworks-profile.pdf" download>ดาวน์โหลด Company Profile (PDF) ↓</a>
+      <a class="history-link" href="#timeline">ดูประวัติบริษัท ↓</a>
+    </div></div><div class="about-hero-note"><span>ภาพประกอบแนวคิด</span><strong>Live Materials<br />for Life.</strong></div></div></section>
+    <section class="about-story" id="story"><div class="about-wrap about-story-grid"><div class="about-index">01 <span>/ เรื่องราวของเรา</span></div><div class="about-story-copy"><p class="about-label">OUR STORY</p><h2>เรื่องราวของเรา<br />เริ่มต้นจากวัสดุ</h2><p>บริษัท สัก วู้ดเวิร์คส์ จำกัด คัดสรรและจัดจำหน่ายไม้สน ไม้สัก และไม้ไผ่อัด สำหรับงานตกแต่ง เฟอร์นิเจอร์ และงานก่อสร้าง</p><p>เราทำงานร่วมกับแหล่งผลิตและเครือข่ายจัดจำหน่าย ตั้งแต่การจัดหา อบ และแปรรูปไม้ ไปจนถึงการเลือกขนาดและจัดส่งให้ร้านค้า ผู้รับเหมา และเจ้าของโครงการ</p><a class="about-under-link" href="#profile">ดูข้อมูลบริษัท ↓</a> <a class="about-under-link" href="#materials">สำรวจสินค้าของเรา ↓</a></div><figure class="about-story-image"><img src="/story/images/logs.webp" alt="ภาพประกอบท่อนไม้" loading="lazy" /><figcaption>ภาพประกอบเรื่องราวของวัสดุ</figcaption></figure></div></section>
     <CompanyTimeline />
-    <section class="about-approach"><div class="about-wrap"><div class="about-approach-heading"><div><div class="about-index">03 <span>/ สิ่งที่เราทำ</span></div><h2>จากต้นทาง<br />สู่พื้นที่ของคุณ</h2></div><p>เลือกวัสดุให้เหมาะกับงาน และวางแผนร่วมกับทีมของเราในทุกขั้นตอน</p></div><div class="about-cards"><article><span>01 / SOURCING</span><h3>คัดสรรวัสดุ</h3><p>ผลิตภัณฑ์ไม้สนแปรรูปของเรามาจากโรงงานในรัสเซีย และมีวัสดุไม้หลายรูปแบบสำหรับการใช้งานที่แตกต่างกัน</p></article><article><span>02 / MATERIALS</span><h3>หลากหลายการใช้งาน</h3><p>สำรวจไม้แปรรูป ไม้ฝา ไม้พื้น ไม้โครง และผลิตภัณฑ์อื่น ๆ ให้เหมาะกับพื้นที่และแนวทางออกแบบ</p></article><article><span>03 / SERVICE</span><h3>ดูแลทุกขนาดโครงการ</h3><p>ทีมงานพร้อมให้ข้อมูลสินค้า ขนาด และการจัดส่ง สำหรับลูกค้าทั่วไป ผู้รับเหมา ร้านค้า และงานขายส่ง</p></article></div></div></section>
-    <section class="about-material"><div class="about-material-image" role="img" aria-label="ภาพประกอบพื้นที่ตกแต่งด้วยไม้"></div><div class="about-material-copy"><p class="about-label">LIVE MATERIALS FOR LIFE</p><h2>ทุกพื้นที่<br />มีเรื่องราวของตัวเอง</h2><p>ไม่ว่าจะเป็นบ้าน พื้นที่ทำงาน หรือโครงการขนาดใหญ่ วัสดุที่เลือกมีส่วนสร้างทั้งบรรยากาศและประสบการณ์ในการใช้งาน</p><div class="about-material-links"><a href="/products/">ดูสินค้าทั้งหมด ↗</a><a href="/teak/">รู้จักไม้สัก ↗</a></div><small>ภาพประกอบแนวทางการออกแบบ</small></div></section>
-    <section class="about-locations" id="locations"><div class="about-wrap"><div class="about-locations-heading"><div><div class="about-index">04 <span>/ พบกับเรา</span></div><h2>ใกล้คุณ<br />พร้อมช่วยทุกโครงการ</h2></div><p>สอบถามรายละเอียดสินค้าและการเดินทางก่อนเข้ามาเยี่ยมชมได้ที่ทีมงานของเรา</p></div><Branches class="about-location-grid" /></div></section>
-    <ActionBand variant="about" />
+    <CompanyProfile />
   </main>
   <SiteFooter />
 </body>
 </html>
+<style>
+  .about-actions { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px }
+  .about-actions .about-button { text-align:center; line-height:1.5 }
+  .history-link { color:white; padding:10px 0; border-bottom:1px solid currentColor; font-size:14px; font-weight:600 }
+  .about-under-link { margin-right:18px }
+  #story, main :global(section[id]) { scroll-margin-top:125px }
+</style>

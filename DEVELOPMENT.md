@@ -1,22 +1,26 @@
 # Headless Business development
 
-The only intended deployment target is the existing Wix development site `01668901-5812-4744-b08c-d9aed8e95c19`. Production `266a89df-350e-4aae-b81f-634d8186a5d4` must not be modified. This project provides no deployment command; do not deploy until local testing is complete.
+Cloudflare Pages deploys the static site to `sakwoodworks-headless-test.pages.dev` from GitHub's `main` branch. The site's build and response headers keep the test site out of search results. Its only custom domain is the Cloudflare Pages subdomain. The existing Wix site and production domain are unchanged.
+
+The Wix project configuration names the existing Headless development site `01668901-5812-4744-b08c-d9aed8e95c19`. Production `266a89df-350e-4aae-b81f-634d8186a5d4` is not a target for this preview.
 
 ## Recovered baseline
 
-On 2026-12-11, Wix MCP listed one hosted file, `index.html` (9,327 bytes). The root `index.html` is the exact UTF-8 text retrieved through Wix MCP; `backup/index.wix-hosted.html` is its backup. The previously saved `backup/index.public.html` is a public response, not the stored file. These are distinct. Images in the recovered page are externally hosted.
-
-Git was already initialized when this work started, with no commits. Existing files were left uncommitted for review.
+The legacy Wix homepage and archival design files are retained in the local workspace for reference. Cloudflare Pages builds the tracked Astro project from the repository's `main` branch.
 
 ## Local development
 
-Run `npm install`, then `npm run dev`. `npm run build` and `npm run preview` check the static Astro build. The home page uses `src/home/prototype-source.html`, a copy of the user-specified `sak_woodworks_scrollytelling_prototype.html`, with the missing initialization function repaired, a noindex tag, and blue accent and image overrides in `public/story/prototype-brand.css`. Its Tailwind runtime and fonts load from external CDNs. The previous design remains in `src/home/home-new.html`, with an earlier design in `src/home/home.before-rebuild.html`. The recovered Wix page remains at the root and in `backup/`. Photo-style images are illustrative and not verified as actual SAK premises or products; business figures, product specifications and prices have not been independently verified.
+Run `npm ci --legacy-peer-deps`, then `npm run dev`. `npm run build` and `node scripts/check-seo.mjs` check the static Astro build. The home page uses `src/home/prototype-source.html` and the blue accent and image overrides in `public/story/prototype-brand.css`. Its Tailwind runtime and fonts load from external CDNs. Photo-style images are illustrative and not verified as actual SAK premises or products; business figures, product specifications and prices have not been independently verified.
 
 Astro's React integration and the React, Three.js, and GSAP packages provide the foundation for the new experience. Build new 3D and scroll interactions as isolated components, provide a reduced-motion fallback, release GPU and animation resources on teardown, and test desktop and mobile before replacing the baseline.
 
 ## Wix configuration and release limits
 
-`wix.config.json` records the development site ID. It does not contain a verified app ID or set up Wix-managed Astro hosting, authentication, or a deployment pipeline. The current Astro build is static; a successful local build does not verify Wix deployment compatibility. Do not create a site or use a setup flow that creates one. Before a future release, establish the existing site's supported upload path, recover any Code Store revision if available, verify the target and rollback, and test the full build locally. A release can replace the current hosted page.
+`wix.config.json` targets only the existing Headless development site (`01668901-5812-4744-b08c-d9aed8e95c19`). Its app ID was recovered from that site's Code Store revision `d090295f7569d0900aad19f99435079a8cbf17a4`; the production Classic site (`266a89df-350e-4aae-b81f-634d8186a5d4`) is not a target.
+
+To create a separate Wix preview, run `npm run build`, then `node scripts/prepare-wix-preview.mjs`, then `npx --yes @wix/cli@latest preview`. The helper rewrites nested route links to explicit `index.html` paths for Wix's static preview host. Wix Preview creates a shareable snapshot and does not publish the project's live site. The preview uses the existing Headless development site's data and app configuration.
+
+The current Astro build is static; this preview does not establish or verify a production release path. Do not create another Wix site or run `wix release` / `UploadHeadlessWebsiteFiles` until the existing site's supported release path, Code Store revision, target, and rollback are verified and the full build is tested locally. A release can replace the current hosted page.
 
 Wix references: [Headless Kit](https://www.wix.com/skills/headless-kit/SKILL.md) and [existing site guide](https://www.wix.com/skills/headless-kit/guides/existing-site.md).
 

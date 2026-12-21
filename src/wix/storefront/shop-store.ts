@@ -43,6 +43,8 @@ export interface ShopStoreOptions {
   /** Scope the listing to one category from the first render (a /category/[slug] page). */
   initialCategoryId?: string | null;
   pageSize?: number;
+  /** Load all matching pages before grouping an unscoped listing. */
+  loadAllForGrouping?: boolean;
   /** Mirror the selection into the query string (default true; off for a rail that isn't the page's subject). */
   syncUrl?: boolean;
 }
@@ -145,7 +147,7 @@ function writeUrlState(s: { sort: CatalogSort; filters: ShopFilters; selected: S
   if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(window.history.state, "", next);
 }
 
-export function createShopStore({ initialProducts, initialCategories, initialCategoryId = null, pageSize = 24, syncUrl = true }: ShopStoreOptions = {}): ShopStore {
+export function createShopStore({ initialProducts, initialCategories, initialCategoryId = null, pageSize = 24, syncUrl = true, loadAllForGrouping = false }: ShopStoreOptions = {}): ShopStore {
   // selection
   let activeCategoryId: string | null = initialCategoryId;
   let sort: CatalogSort = "featured";
@@ -252,9 +254,17 @@ export function createShopStore({ initialProducts, initialCategories, initialCat
     emit();
     const [limit, categoryId, selectedSort, minPrice, maxPrice, inStockOnly, search, selections] = JSON.parse(key);
     searchCatalog({ limit, categoryId, sort: selectedSort, minPrice, maxPrice, inStockOnly, search, facetSelections: selections })
-      .then((res) => {
+      .then(async (res) => {
         if (generation !== id || selectionKey() !== key) return; // superseded — drop it
-        products = res.products; total = res.total; cursor = res.nextCursor; hasMore = res.hasMore; error = null;
+        const items = res.products;
+        let page = res;
+        while (loadAllForGrouping && !categoryId && page.hasMore && page.nextCursor) {
+          page = await searchCatalog({ limit, cursor: page.nextCursor });
+          if (generation !== id || selectionKey() !== key) return;
+          items.push(...page.products);
+        }
+        products = items; total = loadAllForGrouping && !categoryId ? items.length : res.total;
+        cursor = page.nextCursor; hasMore = page.hasMore; error = null;
         emit();
       })
       .catch((e) => {

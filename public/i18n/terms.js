@@ -76,6 +76,11 @@ const labels = {
   'SAK WoodWorks | สาขาเชียงใหม่': ['SAK WoodWorks | Chiang Mai branch', 'SAK WoodWorks | Филиал в Чиангмае'],
   'หน้าหลัก': ['Home', 'Главная'], 'สินค้า': ['Products', 'Продукция'], 'ไม้สน': ['Pine', 'Сосна'],
   'ไม้สัก': ['Teak', 'Тик'], 'บริการขายส่ง': ['Wholesale', 'Оптовые продажи'],
+  'ขายส่ง': ['Wholesale', 'Оптовые продажи'], 'ค้นหาสาขา': ['Find stores', 'Где купить'],
+  'บัญชี': ['Account', 'Аккаунт'], 'ตะกร้า': ['Cart', 'Корзина'],
+  'ค้นหาสาขา / Hub': ['Find stores / Hub', 'Магазины и хабы'],
+  'ผลงานลูกค้า': ['Customer projects', 'Проекты клиентов'],
+  'ติดตาม SAK WoodWorks': ['Follow SAK WoodWorks', 'Следите за SAK WoodWorks'],
   'บริการ & ขายส่ง': ['Wholesale services', 'Оптовые услуги'], 'เกี่ยวกับเรา': ['About us', 'О компании'],
   'บทความ': ['Articles', 'Статьи'], 'ติดต่อเรา': ['Contact', 'Контакты'], 'แคตตาล็อก': ['Catalog', 'Каталог'],
   'สอบถามผ่าน LINE ↗': ['Contact us on LINE ↗', 'Написать в LINE ↗'],
@@ -105,6 +110,26 @@ const labels = {
   'ปาร์เก้ไม้สัก': ['Teak parquet', 'Тиковый паркет'], 'ไม้สักเด็ค': ['Teak decking', 'Террасная доска из тика'],
   'ไม้สักประสาน': ['Edge-glued teak', 'Тиковый мебельный щит'], 'ไม้บัวไม้สัก': ['Teak skirting', 'Тиковые плинтусы'],
   'ค้นหาสาขาและตัวแทนจำหน่าย': ['Find a branch or dealer', 'Найти филиал или дилера'],
+  'ค้นหา Hub และตัวแทนจำหน่าย | Find stores | SAK WoodWorks': ['Find a Hub and dealers | SAK WoodWorks', 'Хабы и дилеры | SAK WoodWorks'],
+  'ค้นหา SAK WoodWorks Hub และตัวแทนจำหน่ายทั่วไทย พร้อมแผนที่และเส้นทาง': ['Find SAK WoodWorks Hubs and dealers across Thailand with maps and directions.', 'Найдите хабы SAK WoodWorks и дилеров по всему Таиланду на карте.'],
+  'ค้นหา Hub และจุดจำหน่าย': ['Find a hub or store', 'Найти хаб или магазин'],
+  'Hub และตัวแทนจำหน่ายใกล้คุณ': ['Hubs and dealers near you', 'Хабы и дилеры рядом'],
+  'SAK Hub': ['SAK Hub', 'Хаб SAK'], 'Hub ปทุมธานี': ['Pathum Thani Hub', 'Хаб в Патхумтхани'],
+  'Hub จันทบุรี': ['Chanthaburi Hub', 'Хаб в Чантхабури'], 'Hub เชียงใหม่': ['Chiang Mai Hub', 'Хаб в Чиангмае'],
+  'ร่วมเป็นพาร์ตเนอร์': ['Become a partner', 'Стать партнёром'],
+  'และเติบโตไปด้วยกัน': ['and grow together', 'и расти вместе'],
+  'พูดคุยเรื่องสินค้า เงื่อนไขขายส่ง และการจัดส่งสำหรับธุรกิจและโครงการของคุณ': ['Talk with our team about products, wholesale terms and delivery for your business or project.', 'Обсудите с командой товары, оптовые условия и доставку для вашего бизнеса или проекта.'],
+  'สอบถามการเป็นดีลเลอร์ ↗': ['Ask about becoming a dealer ↗', 'Узнать о дилерстве ↗'],
+  'ดูบริการขายส่งและสมัครเป็นดีลเลอร์': ['Wholesale services and dealer enquiries', 'Оптовые услуги и дилерство'],
+  'พาร์ตเนอร์ที่เติบโตไปด้วยกัน': ['Growing together with our partners', 'Растём вместе с партнёрами'],
+  'ร้านค้าและคู่ค้าของเราเลือก SAK WoodWorks เพื่อส่งต่อวัสดุไม้คุณภาพให้กับลูกค้าและโครงการทั่วประเทศ': ['Retailers and partners choose SAK WoodWorks to bring quality timber to customers and projects across Thailand.', 'Магазины и партнёры выбирают SAK WoodWorks, чтобы поставлять качественную древесину клиентам и проектам по всему Таиланду.'],
+  'เลือกดูสินค้าไม้ของเรา': ['Explore our timber products', 'Посмотреть изделия из дерева'],
+  'ข้อมูลการใช้งาน': ['Product use guide', 'Рекомендации по использованию'],
+  'การติดตั้ง': ['Installation', 'Монтаж'], 'การดูแลรักษา': ['Care', 'Уход'], 'การจัดเก็บ': ['Storage', 'Хранение'],
+  'ตรวจสอบขนาด วัสดุพื้นฐาน และสภาพหน้างานให้เหมาะกับสินค้า ก่อนติดตั้งควรอ้างอิงคู่มือและข้อกำหนดเฉพาะของรุ่นนี้': ['Check the dimensions, substrate and site conditions for this product. Follow the installation guide and specifications for this model.', 'Проверьте размеры, основание и условия на объекте. Следуйте инструкции и требованиям для этой модели.'],
+  'วิธีทำความสะอาดและการเคลือบผิวขึ้นอยู่กับชนิดไม้และผิวสำเร็จ โปรดใช้คำแนะนำที่ระบุสำหรับสินค้ารุ่นนี้': ['Cleaning and finish care depend on the wood and surface treatment. Follow the care instructions for this model.', 'Способ очистки и ухода зависит от породы дерева и отделки. Следуйте инструкции для этой модели.'],
+  'จัดเก็บในบริเวณแห้ง อากาศถ่ายเท และป้องกันฝนกับแดดโดยตรง ตรวจสภาพสินค้าก่อนนำไปติดตั้ง': ['Store in a dry, ventilated area away from rain and direct sunlight. Check the product before installation.', 'Храните в сухом проветриваемом месте, защищённом от дождя и прямого солнца. Проверьте товар перед монтажом.'],
+  'ราคาอ้างอิงตาม Price List การสั่งซื้อสำหรับโครงการและจำนวนมากอาจมีส่วนลดตามปริมาณ โปรดขอใบเสนอราคาเพื่อยืนยันระดับส่วนลดและพื้นที่จัดส่ง': ['Reference prices follow the price list. Project and bulk orders may qualify for volume discounts; request a quote to confirm the discount tier and delivery area.', 'Справочные цены указаны в прайс-листе. Для проектов и крупных заказов возможны скидки за объём; запросите расчёт с учётом уровня скидки и доставки.'],
   'ค้นหาสถานที่': ['Search locations', 'Поиск точек продаж'], 'ชื่อร้าน จังหวัด หรือที่อยู่': ['Store, province or address', 'Магазин, провинция или адрес'],
   'ประเภทสถานที่': ['Location type', 'Тип точки продаж'], 'ทุกประเภท': ['All types', 'Все типы'],
   'สาขา SAK': ['SAK branches', 'Филиалы SAK'], 'ตัวแทนจำหน่าย': ['Dealers', 'Дилеры'],
@@ -132,7 +157,7 @@ export function localized(source, lang, dictionary) {
   if (found) return t('Items found: ', 'Найдено товаров: ') + found[1];
   if (source.startsWith('สำรวจสินค้าในหมวด ')) return t('Explore ', 'Товары категории: ') + localized(source.slice('สำรวจสินค้าในหมวด '.length), lang, dictionary);
   if (/^(SAK( WOODWORKS| WoodWorks)?|WOODWORKS|OSB|TH|EN|RU|LINE)$/.test(source)) return source;
-  if (/^[฿\d.,%+–— :/×x-]+$/.test(source)) return source;
+  if (/^[฿$€£\d.,%+–— :/×x*-]+$/.test(source)) return source;
   if (/^น้อยกว่า [\d,]+ บาท$/.test(source)) return t('Under ', 'Менее ') + source.match(/[\d,]+/)[0] + ' THB';
   if (/^[\d,]+ บาท ขึ้นไป$/.test(source)) return t('From ', 'От ') + source.match(/[\d,]+/)[0] + ' THB';
   if (source.startsWith('เวลาทำการ: ')) return t('Hours: ', 'Часы работы: ') + source.slice('เวลาทำการ: '.length);
@@ -153,6 +178,19 @@ export function localized(source, lang, dictionary) {
   if (match) return match[1]+t(' min read',' мин чтения');
   if (source.startsWith('อัตราสำหรับ ') && source.includes(' · ')) {
     return t('Delivery for ', 'Доставка: ') + source.slice('อัตราสำหรับ '.length).split(' · ').map(part => localized(part, lang, dictionary)).join(' · ');
+  }
+  match = source.match(/^แสดงภาพสินค้า (\d+)$/);
+  if (match) return t('Show product image ', 'Показать изображение товара ') + match[1];
+  match = source.match(/^PROJECT \/ (\d+)$/);
+  if (match) return t(source, 'ПРОЕКТ / ' + match[1]);
+  match = source.match(/^ดูรายละเอียด (.+)$/);
+  if (match) return t('View details: ', 'Подробнее: ') + localized(match[1], lang, dictionary);
+  match = source.match(/^เริ่มต้น (.+)$/);
+  if (match) return t('From ', 'От ') + match[1];
+  match = source.match(/^(.+) · (\d+)$/);
+  if (match) {
+    const category = localized(match[1], lang, dictionary);
+    if (category !== match[1]) return category + ' · ' + match[2];
   }
   if (/^[\d.,\s×x–-]+(?:บาท|มม\.|ซม\.|เมตร)$/.test(source)) {
     return source.replace('บาท','THB').replace('มม.',t('mm','мм')).replace('ซม.',t('cm','см')).replace('เมตร',t('m','м'));

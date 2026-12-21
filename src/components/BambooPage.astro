@@ -1,4 +1,5 @@
 ---
+import BambooPrices from './BambooPrices.astro';
 import SiteFonts from './SiteFonts.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -15,13 +16,9 @@ type Collection = {
 };
 interface Props { category:typeof bambooCategories[number]['key']; dataset:{ collections:Collection[] } }
 const { category, dataset } = Astro.props;
-const [wood, accessories] = dataset.collections;
-const boards = wood.items as Board[];
-const clips = accessories?.items as Clip[] | undefined;
+const [wood] = dataset.collections;
 const { description } = bambooCategories.find(c => c.key === category)!;
-const sizes = [...new Set(boards.map(b => b.thicknessMm + ' × ' + b.widthMm))];
 const guide = wood.installationGuide;
-const money = new Intl.NumberFormat('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
 ---
 <!doctype html>
 <html lang="th">
@@ -33,15 +30,17 @@ const money = new Intl.NumberFormat('en-US', {minimumFractionDigits:2, maximumFr
   <title>{wood.label} | SAK WoodWorks</title>
   <SiteFonts />
   <link rel="stylesheet" href="/story/products.css" />
+  <link rel="stylesheet" href="/story/material-colors.css" />
 </head>
 <body>
   <a class="skip-link" href="#content">ข้ามไปยังเนื้อหา</a>
   <SiteHeader current={category} />
-  <main id="content">
+  <main id="content" data-brand="bamboo">
     <div class="intro">
       <div class="wrap split">
         <div>
           <a href="/products/">← <span>สินค้า</span></a>
+          <p class="brand-kicker">FUSED BAMBOO / MATERIAL GUIDE</p>
           <h1>{wood.label}</h1>
           <p>{description}</p>
           <a class="button" href="#prices">ดูขนาดและราคา ↓</a>
@@ -70,32 +69,7 @@ const money = new Intl.NumberFormat('en-US', {minimumFractionDigits:2, maximumFr
     <section id="prices">
       <div class="wrap">
         <small>02 / PRICES</small>
-        <div class="heading">
-          <h2>ขนาดและราคา</h2>
-          <label><span>หนา × กว้าง (มม.)</span>
-            <select id="size">
-              <option value="">ทุกขนาด</option>
-              {sizes.map(size => <option value={size}>{size}</option>)}
-            </select>
-          </label>
-        </div>
-        <table>
-          <thead><tr><th>หนา × กว้าง</th><th>ยาว</th><th>บาท/แผ่น</th><th>บาท/ตร.ม.</th></tr></thead>
-          <tbody>{boards.map(b => <tr data-size={b.thicknessMm + ' × ' + b.widthMm}>
-            <th scope="row">{b.thicknessMm} × {b.widthMm}</th>
-            <td>{b.lengthMm.toLocaleString('en-US')}</td>
-            <td>{b.pricePiece.toLocaleString('en-US')}</td>
-            <td>{money.format(b.priceSqm)}{b.priceSqmReview && <strong>*</strong>}</td>
-          </tr>)}</tbody>
-        </table>
-        <p class="note">ขนาดทั้งหมดเป็นมิลลิเมตร</p>
-        {boards.some(b => b.priceSqmReview) && <p class="note">* โปรดยืนยันราคาต่อตารางเมตรกับทีมขายก่อนสั่งซื้อ</p>}
-        {wood.edgeNotes?.map(note => <p><b>{note.lengthMm.toLocaleString('en-US')} <span>มม.</span></b> — <span>{note.description}</span></p>)}
-        {clips && <><h3>{accessories.label}</h3>
-          {clips.map(c => <div class="clip"><div><span>{c.label}</span>
-            {c.grooveMm && <> · <span>ร่อง</span> {c.grooveMm} <span>มม.</span></>}
-          </div><b>{c.pricePiece} <span>บาท/ชิ้น</span></b></div>)}
-        </>}
+        <BambooPrices collections={dataset.collections} />
       </div>
     </section>
     {wood.gallery && <section class="wrap">
@@ -114,20 +88,12 @@ const money = new Intl.NumberFormat('en-US', {minimumFractionDigits:2, maximumFr
     </div>
   </main>
   <SiteFooter />
-  <script>
-    const size = document.querySelector<HTMLSelectElement>('#size');
-    size?.addEventListener('change', () => {
-      for (const row of document.querySelectorAll<HTMLTableRowElement>('tr[data-size]')) {
-        row.hidden = !!size.value && size.value !== row.dataset.size;
-      }
-    });
-  </script>
 </body>
 </html>
 <style>
-  main { background:white; color:#122e48; }
+  main { background:white; color:var(--bamboo-green); }
   .wrap { width:min(90%,1160px); margin:auto; padding-block:clamp(36px,5vw,76px); }
-  .intro,.cta { background:#0b2641; color:white; }
+  .intro,.cta { background:var(--bamboo-green); color:white; }
   .split { display:grid; grid-template-columns: 2fr 3fr; align-items:center; gap:4vw; }
   img { display:block; width:100%; height:auto; border-radius:12px; }
   main a { color:inherit; text-decoration:none; }
@@ -136,49 +102,32 @@ const money = new Intl.NumberFormat('en-US', {minimumFractionDigits:2, maximumFr
   h2 { font-size:clamp(28px,3vw,42px); margin:8px 0 24px; }
   h3 { font-size:21px; }
   p { line-height:1.65; margin:10px 0; }
-  .intro p { color:#dee7f2; font-size:18px; margin-bottom:24px; }
-  .button { display:inline-flex; padding:13px 24px; border-radius:28px; background:#094bcc; font-weight:600; align-items:center; }
-  .button:hover { background:#023495; }
+  .intro p { color:#f3f4ef; font-size:18px; margin-bottom:24px; }
+  .intro .brand-kicker { margin:24px 0 -14px; color:#ecd0ae; font-size:11px; font-weight:700; letter-spacing:.14em; }
+  .button { display:inline-flex; padding:13px 24px; border-radius:28px; background:var(--bamboo-gold); color:var(--bamboo-ink); font-weight:600; align-items:center; }
+  .button:hover { background:#d4b38e; }
   .tabs,.cta { display:flex; justify-content:center; flex-wrap:wrap; gap:16px; }
-  .tabs { border-bottom:1px solid #dbe3ea; gap:3vw; }
+  .tabs { border-bottom:1px solid #dadfd5; gap:3vw; }
   .tabs a { font-weight:600; padding:18px 0; }
-  .tabs a:hover,.tabs a[aria-current] { color:#094bcc; box-shadow:inset 0 -3px #094bcc; }
-  small { color:#925725; font-weight:700; letter-spacing:.14em; }
+  .tabs a:hover,.tabs a[aria-current] { color:var(--bamboo-green); box-shadow:inset 0 -3px var(--bamboo-gold); }
+  small { color:#805731; font-weight:700; letter-spacing:.14em; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:24px; }
   .sample { aspect-ratio:1.6; object-fit:contain; background:#f1f1f1; }
-  .caption,.heading,.clip { display:flex; gap:10px; align-items:center; justify-content:space-between; }
+  .caption { display:flex; gap:10px; align-items:center; justify-content:space-between; }
   .caption { margin:18px 0; }
   .caption h3 { margin-right:auto; }
   .swatch { width:38px; border-radius:50%; }
   .edge { width:80%; max-width:250px; border-radius:0; }
-  #prices { background:#f1f5f9; scroll-margin-top:110px; }
-  .heading { flex-wrap:wrap; margin-bottom:18px; }
-  .heading h2 { margin-bottom:0; }
-  select { margin-left:8px; padding:10px; border-radius:8px; border:1px solid #9daec0; background:white; font:inherit; color:inherit; }
-  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; background:white; }
-  th,td { padding:13px 18px; text-align:right; border-bottom:1px solid #dde5ed; }
-  th:first-child { text-align:left; }
-  thead { background:#133452; color:white; }
-  tbody tr:hover { background:#e7f1ff; }
-  strong { color:#954712; }
-  .note { font-size:14px; color:#465b70; }
-  #prices h3,details { margin-top:32px; }
-  .clip,details { padding:16px 0; border-bottom:1px solid #d3dfe8; }
-  .clip b { white-space:nowrap; }
+  #prices { background:var(--material-tint); scroll-margin-top:110px; }
+  details { margin-top:32px; padding:16px 0; border-bottom:1px solid #d3dbcd; }
   summary { cursor:pointer; font-size:22px; font-weight:600; }
-  details a { display:block; margin:24px auto; max-width:750px; color:#094bcc; }
+  details a { display:block; margin:24px auto; max-width:750px; color:var(--bamboo-green); }
   .cta { padding:40px 5%; }
   @media(max-width:800px) {
     .split { grid-template-columns:1fr; gap:24px; }
     .grid { grid-template-columns:1fr; }
     .tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:0; text-align:center; font-size:clamp(12px,3.45vw,16px); }
     .tabs a { padding:16px 3px; overflow-wrap:anywhere; }
-    th,td { padding:12px 4px; font-size:clamp(12px,3.35vw,16px); }
-    th:first-child { padding-left:7px; }
-    td:last-child,th:last-child { padding-right:7px; }
-    thead th { overflow-wrap:anywhere; }
     .cta .button { width:100%; justify-content:center; }
-    label { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-    select { margin:0; }
   }
 </style>

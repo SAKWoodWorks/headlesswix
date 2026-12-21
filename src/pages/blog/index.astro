@@ -1,11 +1,32 @@
 ---
 import SiteFonts from '../../components/SiteFonts.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import data from '../../data/blog.json';
 import BlogHeader from '../../components/BlogHeader.astro';
-const posts = data.posts;
-const date = (value: string | null | undefined) => value ? new Intl.DateTimeFormat('th-TH', {day:'numeric', month:'short', year:'numeric', timeZone:'Asia/Bangkok'}).format(new Date(value)) : '';
+import LiveBlogFeed from '../../components/blog/LiveBlogFeed';
 ---
-<!doctype html><html lang="th"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} /><meta name="description" content="บทความและแรงบันดาลใจเกี่ยวกับวัสดุไม้จาก SAK WoodWorks" /><title>บทความและแรงบันดาลใจ | SAK WoodWorks</title><SiteFonts /><link rel="stylesheet" href="/story/products.css" /><link rel="stylesheet" href="/story/blog.css" /></head><body><a class="skip-link" href="#articles">ข้ามไปยังบทความ</a><BlogHeader current="blog" />
-<main><section class="blog-hero"><div class="blog-wrap"><p class="blog-crumb"><a href="/">หน้าหลัก</a> / บทความ</p><div class="blog-hero-grid"><div><p class="blog-kicker">THE WOODWORKS JOURNAL / 01</p><h1>เรื่องของไม้<br /><em>แรงบันดาลใจ</em><br />ของทุกพื้นที่<span>.</span></h1><p class="blog-intro">ความรู้ ไอเดีย และเรื่องราวของวัสดุธรรมชาติ<br />เพื่อช่วยให้คุณเลือกไม้ที่ใช่สำหรับพื้นที่ของคุณ</p><a class="blog-hero-link" href="#articles">สำรวจบทความ <span>↓</span></a></div><div class="blog-hero-side"><span>SAK WOODWORKS JOURNAL</span><p>Materials.<br />Ideas.<br />Possibilities.</p></div></div></div></section>
-<section id="articles" class="blog-section"><div class="blog-wrap"><div class="blog-heading"><div><p class="blog-kicker">EXPLORE OUR STORIES</p><h2>บทความทั้งหมด<span>.</span></h2><p>เรื่องราวและไอเดียสำหรับคนรักงานไม้</p></div><span class="blog-total">{posts.length} บทความ</span></div><div class="blog-toolbar"><label for="blog-search">ค้นหาบทความ</label><div class="blog-search"><span aria-hidden="true">⌕</span><input id="blog-search" type="search" placeholder="ค้นหาหัวข้อหรือคำที่สนใจ" autocomplete="off" /></div><span id="blog-count" aria-live="polite">{posts.length} บทความ</span></div><div class="blog-grid" id="blog-grid">{posts.map((post, index) => <article class="blog-card" data-search={(post.title + ' ' + (post.excerpt || '')).toLocaleLowerCase()} data-index={index}><a href={`/blog/${post.id}/`} class="blog-card-image" tabindex="-1" aria-hidden="true">{post.cover ? <img src={post.cover} alt="" loading={index < 6 ? 'eager' : 'lazy'} /> : <span>SAK<br />WOODWORKS</span>}</a><div class="blog-card-body"><div class="blog-card-meta"><time datetime={post.date}>{date(post.date)}</time><span>{post.minutes ? `${post.minutes} นาที` : 'JOURNAL'}</span></div><h3 data-wix-content id={`post-${post.id}`}><a href={`/blog/${post.id}/`}>{post.title}</a></h3><p data-wix-content>{post.excerpt}</p><a class="blog-read" href={`/blog/${post.id}/`} aria-describedby={`post-${post.id}`}>อ่านบทความ <span>↗</span></a></div></article>)}</div><div id="blog-empty" class="blog-empty" hidden>ไม่พบบทความที่ตรงกับคำค้น ลองค้นหาด้วยคำอื่น</div><div class="blog-more"><button type="button" id="blog-more">แสดงบทความเพิ่มเติม <span>↓</span></button></div></div></section></main><SiteFooter /><script src="/story/blog.js" is:inline></script></body></html>
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} />
+  <meta name="description" content="บทความและแรงบันดาลใจเกี่ยวกับวัสดุไม้จาก SAK WoodWorks" />
+  <title>บทความและแรงบันดาลใจ | SAK WoodWorks</title>
+  <SiteFonts />
+  <link rel="stylesheet" href="/story/products.css" />
+  <link rel="stylesheet" href="/story/blog.css" />
+  <link rel="stylesheet" href="/story/live-data.css" />
+</head>
+<body>
+  <a class="skip-link" href="#articles">ข้ามไปยังบทความ</a>
+  <BlogHeader current="blog" />
+  <main>
+    <section class="blog-hero"><div class="blog-wrap"><p class="blog-crumb"><a href="/">หน้าหลัก</a> / บทความ</p><div class="blog-hero-grid"><div><p class="blog-kicker">THE WOODWORKS JOURNAL / 01</p><h1>เรื่องของไม้<br /><em>แรงบันดาลใจ</em><br />ของทุกพื้นที่<span>.</span></h1><p class="blog-intro">ความรู้ ไอเดีย และเรื่องราวของวัสดุธรรมชาติ<br />เพื่อช่วยให้คุณเลือกไม้ที่ใช่สำหรับพื้นที่ของคุณ</p><a class="blog-hero-link" href="#articles">สำรวจบทความ <span>↓</span></a></div><div class="blog-hero-side"><span>SAK WOODWORKS JOURNAL</span><p>Materials.<br />Ideas.<br />Possibilities.</p></div></div></div></section>
+    <section id="articles" class="blog-section"><div class="blog-wrap">
+      <div class="blog-heading"><div><p class="blog-kicker">EXPLORE OUR STORIES</p><h2>บทความทั้งหมด<span>.</span></h2><p>บทความเผยแพร่ล่าสุดจาก Wix Blog</p></div><span class="blog-total">ข้อมูลสดจาก Wix</span></div>
+      <LiveBlogFeed client:load />
+    </div></section>
+  </main>
+  <SiteFooter />
+</body>
+</html>

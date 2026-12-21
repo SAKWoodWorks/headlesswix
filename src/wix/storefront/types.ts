@@ -8,6 +8,8 @@ export type Availability = "IN_STOCK" | "OUT_OF_STOCK" | "PARTIALLY_OUT_OF_STOCK
 /** A product as a listing/grid tile needs it. */
 export interface ProductSummary {
   id: string;
+  /** Ids of the categories the product is directly assigned to. */
+  categoryIds: string[];
   slug: string;
   name: string;
   /**
@@ -181,8 +183,6 @@ export interface ProductDetail extends ProductSummary {
   gallery: string[];
   /** Path to the product's main category, top-level first ("Clothing" > "T-Shirts"); [] when it has no main category. */
   breadcrumbs: Breadcrumb[];
-  /** Ids of the categories the product is directly assigned to. */
-  categoryIds: string[];
   options: ProductOption[];
   modifiers: ProductModifier[];
   variants: ProductVariant[];

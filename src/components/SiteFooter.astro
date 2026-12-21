@@ -1,20 +1,24 @@
 ---
 import { contact } from '../data/contact';
 import QuickContact from './QuickContact.astro';
+import SocialLinks from './SocialLinks.astro';
 const [section] = Astro.url.pathname.split('/').slice(1);
 const showContact = [
   '', 'products', 'pine', 'teak', 'catalog', 'services', 'about', 'company-profile',
   'blog', 'portfolio', 'wood-calculator', 'faq', 'downloads',
-].includes(section);
+].includes(section) || section === 'contact';
 ---
+<link rel="stylesheet" href="/story/social-links.css" />
 {showContact && <QuickContact />}
 <footer class="sak-footer">
   <div class="sak-footer-inner">
     <section>
       <a href="/" class="sak-footer-brand">SAK WOODWORKS</a>
-      <a href="/company-profile/">Company Profile</a>
+      <a href="/about/">ประวัติและข้อมูลบริษัท</a>
+      <a href="/sak-woodworks-profile.pdf" download>ดาวน์โหลด Company Profile (PDF) ↓</a>
       <a href="/portfolio/">ผลงานลูกค้า</a>
-      <a href="/contact/">ติดต่อทุกสาขาและแผนที่</a>
+      <a href="/blog/">บทความ</a>
+      <a href="/contact/">ค้นหาสาขา / Hub</a>
     </section>
     <section>
       <a href="/products/">สินค้าทั้งหมด</a>
@@ -22,7 +26,6 @@ const showContact = [
       <a href="/wood-calculator/">คำนวณปริมาณไม้</a>
     </section>
     <section>
-      <a href="/blog/">บทความ</a>
       <a href="/downloads/">ดาวน์โหลดเอกสาร</a>
       <a href="/faq/">คำถามที่พบบ่อย</a>
     </section>
@@ -30,6 +33,7 @@ const showContact = [
       <a href="/quote/">ขอใบเสนอราคา</a>
       <a href={contact.line}>LINE @sakww ↗</a>
     </section>
+    <div class="sak-footer-social"><SocialLinks /></div>
     <div class="sak-legal">
       <small>© SAK WoodWorks</small>
       <a href="/privacy/">นโยบายความเป็นส่วนตัว</a>
@@ -58,6 +62,10 @@ const showContact = [
   .sak-footer a { margin: 0; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
   .sak-footer a:hover { text-decoration: underline; }
   .sak-footer .sak-footer-brand { font-weight: 700; letter-spacing: .03em; }
+  .sak-footer-social { grid-column:1 / -1; padding-top:8px; }
+  .sak-footer-social :global(.social-links-block p) { color:#d4e3fb; margin-bottom:12px; }
+  .sak-footer-social :global(.social-links a) { color:#fff; border-color:#ffffff55; }
+  .sak-footer-social :global(.social-links a:hover) { background:#ffffff18; }
   .sak-actions a { text-align: center; padding: 11px 18px; border: 1px solid #91b4e6; font-weight: 600; }
   .sak-actions a:first-child { background: white; color: #094bcc; }
   .sak-legal { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; padding-top: 20px; border-top: 1px solid #ffffff40; font-size: 13px; }

@@ -6,7 +6,7 @@ const { class: gridClass = 'profile-columns' } = Astro.props;
   {branches.map(branch => (
     <article>
       <span>{branch.name}</span>
-      <h3>{branch.title}</h3>
+      <h3>Hub {branch.title.replace(/^สาขา/, '')}</h3>
       <p>{branch.address}</p>
       <a href={phoneLink(branch.phone)}>{branch.phone} ↗</a>
     </article>

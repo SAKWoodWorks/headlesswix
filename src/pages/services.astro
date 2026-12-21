@@ -1,32 +1,95 @@
 ---
 import { contact } from '../data/contact';
 import SiteFonts from '../components/SiteFonts.astro';
-import ActionBand from '../components/ActionBand.astro';
+import { materials } from '../data/materials';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import BusinessServices from '../components/BusinessServices.astro';
+const ranges = {
+  pine: { use:'ไม้โครง ผนัง ฝ้า และเฟอร์นิเจอร์', price:'/catalog/#catalog' },
+  teak: { use:'พื้น ปาร์เก้ บันได และงานตกแต่ง', price:'/catalog/#teak-catalog' },
+  bamboo: { use:'พื้นระเบียง ไม้ฝา และระแนงบังตา', price:'/fusedbamboo/#catalog' },
+};
+const dealerEmail = 'mailto:' + contact.email + '?subject=' + encodeURIComponent('สนใจเป็นตัวแทนจำหน่าย SAK WoodWorks') +
+  '&body=' + encodeURIComponent('สนใจรับสินค้าไปจำหน่าย ขอรายละเอียดราคาส่ง ยอดสั่งซื้อ และการจัดส่ง\nชื่อร้าน / บริษัท: \nจังหวัด: \nกลุ่มลูกค้า: \nสินค้าที่สนใจ: \nชื่อและเบอร์ติดต่อ: ');
 ---
 <!doctype html>
 <html lang="th">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} />
-  <meta name="description" content="บริการขายส่งและตรวจสอบค่าขนส่งโดยประมาณจาก SAK WoodWorks" />
-  <title>บริการขายส่งและจัดส่ง | SAK WoodWorks</title>
+  <meta name="description" content="ขอราคาส่งไม้สน ไม้สัก และไม้ไผ่สำหรับโครงการและร้านค้า ประเมินค่าขนส่งทั่วไทย และติดต่อสมัครเป็นตัวแทนจำหน่าย SAK WoodWorks" />
+  <title>ขายส่งไม้และสมัครเป็นตัวแทนจำหน่าย | SAK WoodWorks</title>
   <SiteFonts />
-  <link rel="stylesheet" href="/story/products.css" /><link rel="stylesheet" href="/story/company-details.css" /><link rel="stylesheet" href="/story/services.css" /><script src="/story/services.js" defer></script>
+  <link rel="stylesheet" href="/story/products.css" /><link rel="stylesheet" href="/story/material-colors.css" /><link rel="stylesheet" href="/story/services.css" /><script src="/story/services.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#delivery">ข้ามไปยังเครื่องคำนวณค่าขนส่ง</a>
   <SiteHeader current="services" />
   <main>
-    <section class="service-hero"><div class="service-hero-inner"><p class="service-breadcrumb"><a href="/">หน้าหลัก</a><span>/</span>บริการขายส่งและจัดส่ง</p><div class="service-hero-copy"><p class="service-kicker">SAK WOODWORKS / WHOLESALE & DELIVERY</p><h1>บริการขายส่ง<br />เพื่อธุรกิจและโครงการ<span>.</span></h1><p>สำหรับโครงการ ดีลเลอร์ และผู้รับเหมา<br />ปรึกษาเรื่องวัสดุ ปริมาณ ราคา และการจัดส่งกับทีมงาน</p><div class="service-actions"><a class="service-button light" href="/catalog/">ดูแคตตาล็อก <span>↓</span></a> <a class="service-text-link" href="/quote/">ขอใบเสนอราคา ↗</a><a class="service-text-link" href="#delivery">คำนวณค่าขนส่ง ↓</a><a class="service-text-link" href="/wood-calculator/">คำนวณจำนวนไม้ ↗</a><a class="service-text-link" href={contact.line} target="_blank" rel="noopener noreferrer">สอบถามขายส่ง ↗</a></div></div><p class="service-photo-note">ภาพประกอบการให้บริการ</p></div></section>
-    <section class="wholesale"><div class="service-wrap wholesale-grid"><div class="section-index">01 <span>/ บริการขายส่ง</span></div><div><p class="service-label">FOR YOUR PROJECT</p><h2>เริ่มต้นโครงการ<br />ไปด้วยกัน</h2><p>ไม่ว่าจะเป็นผู้รับเหมา ร้านค้า หรือโครงการที่ต้องการสินค้าจำนวนมาก ทีมงานพร้อมช่วยดูรายละเอียดวัสดุ ปริมาณ และการจัดส่งให้เหมาะกับงานของคุณ</p><a href={contact.line} target="_blank" rel="noopener noreferrer">ติดต่อทีมขายส่ง ↗</a></div><div class="wholesale-points"><div><b>01</b><span>ปรึกษาเรื่องวัสดุและขนาด</span></div><div><b>02</b><span>สอบถามราคาสำหรับจำนวนที่ต้องการ</span></div><div><b>03</b><span>วางแผนการจัดส่งกับทีมงาน</span></div></div></div></section>
-    <section class="business-audiences"><div class="service-wrap"><div class="audience-heading"><div><p class="service-label">WHO WE WORK WITH</p><h2>บริการสำหรับ<br />ทุกความต้องการทางธุรกิจ</h2></div><p>บอกเราว่าคุณกำลังวางแผนงานแบบไหน เพื่อให้ทีมงานช่วยดูรายละเอียดที่เหมาะกับคุณ</p></div><div class="audience-grid">
-      <article><span>01 / PROJECTS</span><h3>โครงการ</h3><p>วางแผนวัสดุสำหรับโครงการบ้าน อาคาร หรือพื้นที่เชิงพาณิชย์ พร้อมสอบถามขนาด ปริมาณ และการจัดส่ง</p><a href={contact.line} target="_blank" rel="noopener noreferrer">ปรึกษาโครงการ ↗</a></article>
-      <article><span>02 / DEALERS</span><h3>ดีลเลอร์และร้านค้า</h3><p>สอบถามรายการสินค้า ราคาและเงื่อนไขขายส่ง เพื่อวางแผนจัดซื้อสำหรับร้านค้าและการจำหน่ายต่อ</p><a href={contact.line} target="_blank" rel="noopener noreferrer">สอบถามขายส่ง ↗</a></article>
-      <article><span>03 / CONTRACTORS</span><h3>ผู้รับเหมา</h3><p>เลือกวัสดุให้เหมาะกับหน้างาน สอบถามจำนวนที่ต้องใช้ และวางแผนการจัดส่งร่วมกับทีมงาน</p><a href={contact.line} target="_blank" rel="noopener noreferrer">ปรึกษางานก่อสร้าง ↗</a></article>
-    </div><a class="audience-catalog" href="/catalog/">ดูรายการและราคาในแคตตาล็อก <span>↗</span></a></div></section>
-    <BusinessServices />
+    <section class="trade-hero">
+      <div class="trade-wrap">
+        <p class="trade-label">WHOLESALE &amp; BECOME A DEALER</p>
+        <h1>สั่งไม้เข้าโครงการ<br />หรือรับไปขายที่ร้าน</h1>
+        <p class="lead">บอกชนิดไม้ จำนวน และจังหวัดปลายทาง ทีมขายจะช่วยเช็กขนาดที่มี เสนอราคาตามยอดสั่งซื้อ และวางแผนส่งถึงหน้างาน</p>
+        <div class="trade-actions">
+          <a class="trade-button" href="/quote/">ขอราคาส่งตามจำนวน ↗</a>
+          <a class="trade-outline" href="#dealer">สนใจเป็นดีลเลอร์ ↓</a>
+        </div>
+      </div>
+    </section>
+    <section class="trade-wrap range" aria-labelledby="range-title">
+      <p class="trade-label">01 / WHOLESALE</p>
+      <h2 id="range-title">เลือกไม้ให้ตรงงาน แล้วเทียบราคา</h2>
+      <p>ดูราคาอ้างอิงแต่ละขนาด หรือเลือกชนิดไม้เพื่อเริ่มขอใบเสนอราคาสำหรับยอดสั่งซื้อของคุณ</p>
+      <div class="trade-grid">
+        {materials.map(({key,name,image}) => {
+          const range = ranges[key as keyof typeof ranges];
+          return <article data-brand={key}>
+            <a class="range-photo" href={range.price}>
+              <img src={'/story/images/' + image} alt="" width="720" height="480" />
+              <h3>{name}</h3>
+            </a>
+            <p>{range.use}</p>
+            <div class="range-links">
+              <a href={range.price}>ดูขนาดและราคา</a>
+              <a href={'/quote/?product=' + encodeURIComponent(name + ' ')}>ขอราคาส่ง ↗</a>
+            </div>
+          </article>;
+        })}
+      </div>
+      <div class="project-plan">
+        <div>
+          <h3>มีแค่ขนาดพื้นที่ ก็เริ่มวางงบได้</h3>
+          <p>ลองคำนวณจำนวนแผ่นจากพื้นที่ก่อน แล้วนำยอดค่าไม้ไปประเมินค่าขนส่งตามจังหวัดและความยาวไม้</p>
+          <div class="trade-actions">
+            <a href="/wood-calculator/">คำนวณจำนวนไม้ ↗</a>
+            <a href="#delivery">ประเมินค่าขนส่ง ↓</a>
+          </div>
+        </div>
+        <div>
+          <h3>มีรายการไม้แล้ว ส่งให้ทีมขายดูได้เลย</h3>
+          <p>แจ้งชนิดไม้ ขนาด จำนวน และวันใช้งาน หากต้องตัดตามความยาวหรืออัดน้ำยา CCA สำหรับงานภายนอก ให้ทีมขายเช็กบริการที่มีในแต่ละสาขาก่อนสั่ง</p>
+          <a href={contact.line} target="_blank" rel="noopener noreferrer">ส่งรายการไม้ทาง LINE ↗</a>
+        </div>
+      </div>
+    </section>
+    <section id="dealer" aria-labelledby="dealer-title">
+      <img src="/story/images/profile-showroom.webp" loading="lazy" width="1200" height="800" alt="ตัวอย่างการจัดแสดงผลิตภัณฑ์ไม้ในร้าน" />
+      <div>
+        <p class="trade-label">BECOME A DEALER</p>
+        <h2 id="dealer-title">เพิ่มสินค้าในร้าน<br />เริ่มจากงานที่ลูกค้าถามหา</h2>
+        <p>ถ้าลูกค้าส่วนใหญ่เป็นช่างตกแต่ง ลองเริ่มจากไม้สนสำหรับผนังและฝ้า ถ้าลูกค้ากำลังทำสวนหรือรีโนเวตระเบียง ลองเพิ่มไม้ไผ่สำหรับพื้นและระแนง</p>
+        <h3>คุยกับทีมขายก่อนเปิดบิลแรก</h3>
+        <ul>
+          <li>บอกชื่อร้าน จังหวัด และกลุ่มลูกค้าหลัก</li>
+          <li>เลือกชนิดไม้ที่สนใจ คุยเรื่องราคาส่งและยอดสั่งซื้อ</li>
+          <li>เช็กขนาดที่มีและค่าจัดส่งถึงร้านก่อนตัดสินใจ</li>
+        </ul>
+        <div class="trade-actions">
+          <a class="trade-button" href={contact.line} target="_blank" rel="noopener noreferrer">คุยเรื่องสมัครดีลเลอร์ทาง LINE ↗</a>
+          <a href={dealerEmail}>ขอเงื่อนไขทางอีเมล ↗</a>
+        </div>
+      </div>
+    </section>
     <section class="delivery" id="delivery"><div class="service-wrap"><div class="delivery-heading"><div><div class="section-index">02 <span>/ จัดส่งทั่วไทย</span></div><h2>คำนวณค่าขนส่ง<br />โดยประมาณ</h2><p>เลือกจังหวัดและมูลค่าคำสั่งซื้อ เพื่อดูอัตราขนส่งสำหรับสินค้าขนาด 3 และ 6 เมตร</p></div><div class="delivery-caption">DELIVERY ESTIMATE<br /><span>อัตราสำหรับประกอบการวางแผน</span></div></div>
       <div class="calculator"><div class="calculator-top"><div><p class="calculator-kicker">DELIVERY CALCULATOR</p><h3>ข้อมูลการจัดส่ง</h3><p>กรอกข้อมูลทั้ง 2 ช่องเพื่อดูค่าขนส่ง</p></div><span>01 / 02</span></div>
       <div class="calculator-fields"><div><label for="province">จังหวัดปลายทาง</label><select id="province" disabled><option value="">กำลังโหลดจังหวัด…</option></select></div><div><label for="amount">มูลค่าคำสั่งซื้อ</label><select id="amount" disabled><option value="">กำลังโหลดช่วงยอดสั่งซื้อ…</option></select></div></div>
@@ -34,7 +97,73 @@ import BusinessServices from '../components/BusinessServices.astro';
       <div class="delivery-results" id="delivery-results" hidden aria-live="polite"><article><div class="result-top"><span>ขนาด 3 เมตร</span><small>รถ 4 ล้อ</small></div><p>ค่าขนส่งโดยประมาณ</p><strong id="rate-4">—</strong><small id="rate-4-note"></small></article><article><div class="result-top"><span>ขนาด 6 เมตร</span><small>รถ 6 ล้อ</small></div><p>ค่าขนส่งโดยประมาณ</p><strong id="rate-6">—</strong><small>จัดส่งโดยรถบรรทุก 6 ล้อ</small></article></div>
       <div class="delivery-notes"><p>คำสั่งซื้อ 100,000 บาทขึ้นไปไม่สามารถขนส่งด้วยรถ 4 ล้อได้ กรุณาติดต่อฝ่ายขายเพื่อยืนยันการจัดส่งด้วยรถ 6 ล้อ</p><p>อัตราจาก Wix CMS ณ 11 ธ.ค. 2569 เป็นข้อมูลสำหรับประมาณการ ราคาและเงื่อนไขอาจเปลี่ยนแปลง โปรดตรวจสอบกับทีมงานก่อนสั่งซื้อ</p></div></div>
     </div></section>
-    <ActionBand variant="service" />
+    <section class="trade-close">
+      <div class="trade-wrap">
+        <div><h2>ขอราคาไม้พร้อมค่าจัดส่ง</h2>
+          <p>ทีมขายช่วยยืนยันราคาและรอบรถ พร้อมประสานการแพ็กไม้เพื่อป้องกันพื้นผิวระหว่างขนส่งทั่วประเทศ</p>
+        </div>
+        <div class="trade-actions">
+          <a class="trade-button" href="/quote/">ขอใบเสนอราคา ↗</a>
+          <a href="/contact/">ติดต่อสาขาใกล้คุณ ↗</a>
+        </div>
+      </div>
+    </section>
   </main>
   <SiteFooter />
 </body></html>
+<style>
+  .trade-wrap { width:min(88%,1240px); margin:auto }
+  .trade-hero {
+    background:linear-gradient(90deg,#031c46fa,#052755df 36%,#08254933 82%),url('/story/images/profile-warehouse.webp') center/cover;
+    color:white; padding:clamp(76px,9vw,145px) 0;
+  }
+  .trade-label { font-size:12px; letter-spacing:.12em; font-weight:700; margin:0 0 14px; color:#094bcc }
+  .trade-hero .trade-label,#dealer .trade-label { color:#ffda95 }
+  h1 { margin:0; font-size:clamp(36px,5vw,76px); line-height:1.24; text-wrap:balance }
+  .lead { max-width:520px; font-size:clamp(16px,1.4vw,20px); line-height:1.8; margin:24px 0; color:#eef5ff }
+  .trade-actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px }
+  .trade-actions a,.project-plan a,.range-links a { display:inline-flex; align-items:center; min-height:44px; font-size:15px; font-weight:600 }
+  .trade-actions a:hover,.project-plan a:hover,.range-links a:hover { text-decoration:underline; text-underline-offset:4px }
+  .trade-button,.trade-outline { padding:13px 20px; border-radius:7px }
+  .trade-button { color:#062960; background:#ffda95 }
+  .trade-outline { border:1px solid #ffffff99 }
+  .range { padding-block:clamp(48px,6vw,90px) }
+  .range h2,#dealer h2,.trade-close h2 { font-size:clamp(28px,3.3vw,48px); line-height:1.3; margin:0; text-wrap:balance }
+  .range p:not(.trade-label),#dealer p:not(.trade-label),.trade-close p { line-height:1.8; margin:12px 0 18px }
+  .range p:not(.trade-label) { color:#425c74 }
+  .trade-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin:34px 0 56px }
+  .trade-grid article { display:flex; flex-direction:column; color:var(--material-accent); border-bottom:2px solid var(--material-accent) }
+  .range-photo { display:grid; background:var(--material-accent); border-radius:12px; overflow:hidden }
+  .range-photo img,.range-photo h3 { grid-area:1/1 }
+  .range-photo img { width:100%; height:auto; aspect-ratio:1.55; object-fit:cover }
+  .range-photo h3 { display:flex; align-items:end; padding:20px; margin:0; color:white; font-size:30px; background:linear-gradient(transparent 32%,#041322db); z-index:1 }
+  .range-links { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-top:auto; padding-bottom:10px }
+  .project-plan { display:grid; grid-template-columns:1fr 1fr; gap:6%; padding:clamp(20px,4vw,52px); background:#e8f0fa }
+  .project-plan h3,#dealer h3 { margin:0; font-size:clamp(20px,2vw,26px); line-height:1.4 }
+  .project-plan a { color:#0748b4 }
+  #dealer { background:#062e67; color:white; display:grid; grid-template-columns:45% 1fr; scroll-margin-top:105px }
+  #dealer img { width:100%; height:100%; min-height:0; object-fit:cover }
+  #dealer > div { padding:clamp(40px,5vw,80px) 6vw clamp(40px,5vw,80px) 5vw; max-width:830px }
+  #dealer p:not(.trade-label),#dealer ul,.trade-close p { color:#e3edfc }
+  #dealer h3 { margin-top:28px }
+  #dealer ul { padding-left:20px; line-height:1.8; margin:12px 0 24px }
+  #dealer li::marker { color:#ffda95 }
+  .trade-close { background:#073178; color:white; padding:54px 0 }
+  .trade-close .trade-wrap { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px }
+  .trade-close h2 { font-size:clamp(26px,3vw,38px) }
+  .trade-close p { max-width:600px; margin-bottom:0 }
+  @media(max-width:900px) {
+    #dealer,.project-plan { grid-template-columns:1fr; gap:0 }
+    #dealer img { height:clamp(220px,45vw,365px) }
+    .project-plan > div+div { border-top:1px solid #b8cbe0; padding-top:24px; margin-top:20px }
+    .trade-grid { gap:16px }
+  }
+  @media(max-width:720px) {
+    .trade-grid { grid-template-columns:1fr; gap:28px; margin-bottom:36px }
+    .trade-hero { background-image:linear-gradient(90deg,#041e47f5,#052755a6),url('/story/images/profile-warehouse.webp'); padding-block:60px }
+    .trade-actions { gap:10px 16px }
+    .trade-label { letter-spacing:.06em; font-size:11px }
+    .range-photo img { aspect-ratio:2 }
+    .trade-actions a { justify-content:center }
+  }
+</style>

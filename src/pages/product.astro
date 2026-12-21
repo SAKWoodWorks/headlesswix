@@ -1,0 +1,29 @@
+---
+import { contact } from '../data/contact';
+import SiteFonts from '../components/SiteFonts.astro';
+import ActionBand from '../components/ActionBand.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import LiveProductView from '../components/storefront/LiveProductView';
+---
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} />
+  <meta name="description" content="รายละเอียดสินค้า SAK WoodWorks จากแคตตาล็อก Wix" />
+  <title>รายละเอียดสินค้า | SAK WoodWorks</title>
+  <SiteFonts />
+  <link rel="stylesheet" href="/story/products.css" />
+  <link rel="stylesheet" href="/story/product-detail.css" />
+  <link rel="stylesheet" href="/story/live-data.css" />
+</head>
+<body>
+  <a class="skip-link" href="#product">ข้ามไปยังรายละเอียดสินค้า</a>
+  <SiteHeader current="pine" />
+  <LiveProductView client:load lineUrl={contact.line} />
+  <ActionBand variant="contact" />
+  <SiteFooter />
+</body>
+</html>

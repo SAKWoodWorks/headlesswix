@@ -33,10 +33,10 @@ const id = (raw: Raw | undefined): string => raw?._id ?? raw?.id ?? "";
 // numbers); MEDIA_ITEMS_INFO → the gallery; MIN_PRICE_VARIANT + DISCOUNT_INFO → the cheapest variant
 // with its discounted price and the discount rule names: a card's real price and the direct-add
 // variant id, no per-product fetch.
-export const LIST_FIELDS = ["CURRENCY", "MEDIA_ITEMS_INFO", "MIN_PRICE_VARIANT", "DISCOUNT_INFO"] as const;
+export const LIST_FIELDS = ["CURRENCY", "MEDIA_ITEMS_INFO", "MIN_PRICE_VARIANT", "DISCOUNT_INFO", "DIRECT_CATEGORIES_INFO"] as const;
 // The detail read adds the HTML description, the variants (VARIANT_OPTION_CHOICE_NAMES — without it
 // variantsInfo is null), the info sections with HTML bodies, each variant's plan prices
-// (SUBSCRIPTION_PRICES_INFO), and the category path (BREADCRUMBS_INFO, DIRECT_CATEGORIES_INFO).
+// (SUBSCRIPTION_PRICES_INFO), and the category path (BREADCRUMBS_INFO).
 export const DETAIL_FIELDS = [
   ...LIST_FIELDS,
   "PLAIN_DESCRIPTION",
@@ -45,7 +45,6 @@ export const DETAIL_FIELDS = [
   "INFO_SECTION_PLAIN_DESCRIPTION",
   "SUBSCRIPTION_PRICES_INFO",
   "BREADCRUMBS_INFO",
-  "DIRECT_CATEGORIES_INFO",
   // the gallery image linked to each option choice (the dashboard's "image per colour"); variant
   // media is derived from it at creation only, so the choice is the source of truth
   "PRODUCT_CHOICES_MEDIA_REFERENCES",
@@ -390,6 +389,7 @@ export function toSummary(raw: Raw, imgSrc: ImgSrc, mediaKey: MediaKey): Product
   const hasSubscriptions = visibleSubscriptions(raw).length > 0;
   return {
     id: id(raw),
+    categoryIds: ((raw.directCategoriesInfo?.categories ?? []) as Raw[]).map((c) => id(c)).filter(Boolean),
     slug: raw.slug ?? "",
     name: raw.name ?? "",
     price,
@@ -583,7 +583,6 @@ export function toDetail(raw: Raw, imgSrc: ImgSrc, mediaKey: MediaKey): ProductD
     // De-duplicated on media identity, then resolved once at one size.
     gallery: mediaEntries(raw, mediaKey).map((m) => imgSrc(m, 1200, 1200)).filter(Boolean),
     breadcrumbs: toBreadcrumbs(raw.breadcrumbsInfo),
-    categoryIds: ((raw.directCategoriesInfo?.categories ?? []) as Raw[]).map((c) => id(c)).filter(Boolean),
     options: toOptions(raw, imgSrc),
     modifiers: toModifiers(raw),
     variants,

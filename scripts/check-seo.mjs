@@ -10,7 +10,7 @@ const canonical = new Set(), titles = new Set(), descriptions = new Set(), index
 const alternates = new Map();
 for(const file of readdirSync(dir,{recursive:true}).filter(file=>file.endsWith('.html'))) {
   const html=read(file);
-  if(/http-equiv="refresh"/i.test(html) || /^(404\.html|(?:cart|account|wix-test)[/\\])/.test(file)) continue;
+  if(/http-equiv="refresh"/i.test(html) || /^(?:404\.html|(?:cart|account|wix-test|product)[/\\]|blog[/\\]read[/\\])/.test(file)) continue;
   const check=(name,pattern)=>{
     const values=[...html.matchAll(pattern)];
     if(values.length!==1 || !values[0]?.[1]) errors.push(file+' '+name);

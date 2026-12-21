@@ -1,0 +1,92 @@
+---
+type Board = { thicknessMm:number; widthMm:number; lengthMm:number; pricePiece:number; priceSqm:number; priceSqmReview?:object };
+type Clip = { label:string; grooveMm?:number; pricePiece:number };
+interface Props {
+  collections: {
+    label:string;
+    items:Board[] | Clip[];
+    edgeNotes?:{ lengthMm:number; description:string }[];
+  }[];
+}
+const [wood, accessories] = Astro.props.collections;
+const boards = wood.items as Board[];
+const clips = accessories?.items as Clip[] | undefined;
+const groups = new Map<string, Board[]>();
+for (const board of boards) {
+  const size = board.thicknessMm + ' × ' + board.widthMm;
+  if (!groups.has(size)) groups.set(size, []);
+  groups.get(size)!.push(board);
+}
+const money = new Intl.NumberFormat('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+---
+<div class="bamboo-prices">
+  <div class="heading">
+    <h2>ขนาดและราคา</h2>
+    <label><span>หนา × กว้าง (มม.)</span>
+      <select data-size-filter>
+        <option value="">ทุกขนาด</option>
+        {[...groups.keys()].map(size => <option value={size}>{size}</option>)}
+      </select>
+    </label>
+  </div>
+  <table aria-label={wood.label}>
+    <thead><tr><th>หนา × กว้าง</th><th>ยาว</th><th>บาท/แผ่น</th><th>บาท/ตร.ม.</th></tr></thead>
+    {[...groups].map(([size, rows]) => (
+      <tbody data-size={size}>
+        {rows.map((b,index) => <tr>
+          {index === 0 && <th scope="rowgroup" rowspan={rows.length}>{size}</th>}
+          <td>{b.lengthMm.toLocaleString('en-US')}</td>
+          <td>{b.pricePiece.toLocaleString('en-US')}</td>
+          <td>{money.format(b.priceSqm)}{b.priceSqmReview && <strong>*</strong>}</td>
+        </tr>)}
+      </tbody>
+    ))}
+  </table>
+  <p class="note">ขนาดทั้งหมดเป็นมิลลิเมตร</p>
+  {boards.some(b => b.priceSqmReview) && <p class="note">* โปรดยืนยันราคาต่อตารางเมตรกับทีมขายก่อนสั่งซื้อ</p>}
+  {wood.edgeNotes?.map(note => <p><b>{note.lengthMm.toLocaleString('en-US')} <span>มม.</span></b> — <span>{note.description}</span></p>)}
+  {clips && <><h3>{accessories.label}</h3>
+    {clips.map(c => <div class="clip"><div><span>{c.label}</span>
+      {c.grooveMm && <> · <span>ร่อง</span> {c.grooveMm} <span>มม.</span></>}
+    </div><b>{c.pricePiece} <span>บาท/ชิ้น</span></b></div>)}
+  </>}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.bamboo-prices').forEach(group => {
+    const size = group.querySelector<HTMLSelectElement>('[data-size-filter]');
+    size?.addEventListener('change', () => {
+      for (const rows of group.querySelectorAll<HTMLTableSectionElement>('tbody[data-size]')) {
+        rows.hidden = !!size.value && size.value !== rows.dataset.size;
+      }
+    });
+  });
+</script>
+<style>
+  .bamboo-prices { min-width:0; overflow-x:auto; }
+  .heading,.clip { display:flex; gap:10px; align-items:center; justify-content:space-between; }
+  h2 { font-size:clamp(22px,2.5vw,32px); margin:8px 0; }
+  h3 { margin:26px 0 0; font-size:20px; }
+  p { line-height:1.65; margin:10px 0; }
+  .heading { flex-wrap:wrap; margin-bottom:18px; }
+  .heading h2 { margin-bottom:0; }
+  select { margin-left:8px; padding:10px; border-radius:8px; border:1px solid #899780; background:white; font:inherit; color:inherit; }
+  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; background:white; }
+  th,td { padding:13px 18px; text-align:right; border-bottom:1px solid #dae1d5; }
+  th:first-child { text-align:left; }
+  thead { background:var(--bamboo-green); color:white; }
+  tbody th { background:var(--material-tint); vertical-align:middle; white-space:nowrap; }
+  tbody + tbody { border-top:2px solid #c3cebc; }
+  tbody tr:hover { background:#f6ecdf; }
+  strong { color:#805731; }
+  .note { font-size:14px; color:#4e5e46; }
+  .clip { padding:16px 0; border-bottom:1px solid #d3dbcd; }
+  .clip b { white-space:nowrap; }
+  @media(max-width:800px) {
+    th,td { padding:12px 4px; font-size:clamp(12px,3.35vw,16px); }
+    th:first-child { padding-left:7px; }
+    td:last-child,th:last-child { padding-right:7px; }
+    thead th { overflow-wrap:anywhere; }
+    label { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    select { margin:0; }
+  }
+</style>

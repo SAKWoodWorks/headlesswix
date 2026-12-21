@@ -121,22 +121,6 @@
       animation: wakeFlow 1.8s linear infinite;
     }
 
-    /* Custom Range Input Reset for Scene 2 Interactive Drag */
-    input[type="range"].ring-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      background: transparent;
-      cursor: ew-resize;
-    }
-    input[type="range"].ring-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 44px;
-      height: 44px;
-      border-radius: 9999px;
-      background: transparent;
-      cursor: ew-resize;
-    }
-
     /* Hide Scrollbar in Horizontal Tabs on Mobile */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -147,6 +131,7 @@
     }
   </style>
   <link rel="stylesheet" href="/story/prototype-brand.css">
+  <link rel="stylesheet" href="/story/material-colors.css">
   <link rel="stylesheet" href="/story/product-menu.css">
   <link rel="stylesheet" href="/story/home-projects.css">
   <link rel="stylesheet" href="/story/social-links.css">
@@ -221,18 +206,12 @@
 
   <!-- =====================================================================
        SCENE 1: ARCTIC FOREST AERIAL -> TIMBER LOG STACK -> 120-YR RINGS
-       Sticky Track Height: 300vh | Viewport: 100vh
+       The railway follows the log track in normal document flow.
        ===================================================================== -->
-  <section id="scene-origin" class="dev-sticky-track relative h-[300vh] bg-pine-900">
-    <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
-
-      <!-- Dev Layer Tag -->
-      <div class="dev-layer-badge absolute top-20 left-4 z-40 px-3 py-1 rounded-lg bg-cyan-950/90 border border-cyan-400 text-cyan-300 font-mono text-[11px]">
-        SCENE 1 STICKY (height: 300vh) • 3-Layer Mist Zoom (.webp + CSS scale)
-      </div>
-
+  <section id="scene-origin" class="relative isolate h-screen bg-pine-900">
+    <div class="relative h-full w-full overflow-hidden flex items-center justify-center">
       <!-- LAYER 1A: Aerial Russian Snow-Covered Pine Forest Panorama -->
-      <div id="s1-layer-forest" class="absolute inset-0 w-full h-full will-change-transform origin-center">
+      <div id="s1-layer-forest" class="absolute inset-0 w-full h-full">
         <svg class="w-full h-full object-cover" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
           <defs>
             <linearGradient id="arcticSky" x1="0" y1="0" x2="0" y2="1">
@@ -300,8 +279,37 @@
         <div class="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-slate-950/20 to-slate-950/65"></div>
       </div>
 
-      <!-- LAYER 1B: Harvested Timber Log Stack in Arctic Snow (Appears at 35% - 75% scroll) -->
-      <div id="s1-layer-logs" class="absolute inset-0 w-full h-full flex items-center justify-center opacity-0 pointer-events-none will-change-transform">
+      <!-- Gentle Snowfall Particle Canvas -->
+      <canvas id="snow-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-30"></canvas>
+
+      <!-- STAGE 1 TEXT: Opening Aerial Forest Headline -->
+      <div id="s1-text-1" class="absolute inset-x-4 z-30 text-center max-w-4xl mx-auto pointer-events-none">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-amber-200 text-xs font-mono uppercase tracking-widest mb-4">
+          <span>❄️</span>
+          <span data-i18n="s1_badge">ARCTIC NORTHERN CONIFER • VOLOGDA, RUSSIA</span>
+        </div>
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold text-white tracking-tight drop-shadow-lg leading-tight">
+          Live Materials for Life
+        </h1>
+        <p class="mt-4 text-base sm:text-xl text-slate-100/95 max-w-2xl mx-auto font-light leading-relaxed" data-i18n="s1_sub1">
+          จากป่าสนหิมะขั้วโลกเหนือแห่งรัสเซีย รากเหง้าความแกร่งของไม้สนโตช้า 80–150 ปี ที่ธรรมชาติสร้างขึ้นเพื่ออยู่คู่สถาปัตยกรรมชั่วลูกชั่วหลาน
+        </p>
+        <a href="/products/" class="home-hero-product-link pointer-events-auto mx-auto mt-5 flex w-fit items-center justify-center gap-3 rounded-full border border-white/45 bg-slate-950/20 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/15">เลือกดูสินค้าไม้ของเรา <span aria-hidden="true">↗</span></a>
+        <div class="mt-10 inline-flex flex-col items-center gap-2 text-white/80 text-xs font-mono">
+          <div class="w-6 h-10 rounded-full border-2 border-white/50 flex justify-center p-1">
+            <div class="w-1.5 h-2.5 rounded-full bg-amber-300 animate-bounce"></div>
+          </div>
+          <span data-i18n="scroll_hint">เลื่อนลงเพื่อดูขอนไม้</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="scene-logs" class="relative h-screen">
+    <div class="relative h-full w-full">
+      <!-- Timber stack -->
+      <div id="s1-layer-logs" class="absolute inset-0 w-full flex items-center justify-center overflow-hidden pointer-events-none">
         <div class="absolute inset-0 bg-gradient-to-b from-slate-900/90 via-slate-800/80 to-slate-950/95"></div>
         <!-- Stacked Snow-Covered Pine Logs Illustration -->
         <svg class="relative w-full h-full max-w-6xl" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet">
@@ -343,104 +351,40 @@
         </svg>
       </div>
 
-      <!-- LAYER 1C: Macro 120-Year Hero Scots Pine Cross-Section (Zooms to fill center at 60%-100%) -->
-      <div id="s1-layer-macro-ring" class="relative z-20 flex items-center justify-center opacity-0 pointer-events-none will-change-transform">
-        <canvas id="hero-ring-canvas" width="560" height="560" class="w-[290px] h-[290px] sm:w-[430px] sm:h-[430px] drop-shadow-[0_25px_60px_rgba(0,0,0,0.75)]"></canvas>
-      </div>
-
-      <!-- Soft Arctic Mist Cloud Overlay (Bridges Zoom Stages Smoothly) -->
-      <div id="s1-mist" class="absolute inset-0 bg-white pointer-events-none opacity-0 z-25"></div>
-
-      <!-- Gentle Snowfall Particle Canvas -->
-      <canvas id="snow-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-30"></canvas>
-
-      <!-- STAGE 1 TEXT: Opening Aerial Forest Headline -->
-      <div id="s1-text-1" class="absolute inset-x-4 z-30 text-center max-w-4xl mx-auto pointer-events-none transition-opacity">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-amber-200 text-xs font-mono uppercase tracking-widest mb-4">
-          <span>❄️</span>
-          <span data-i18n="s1_badge">ARCTIC NORTHERN CONIFER • VOLOGDA, RUSSIA</span>
-        </div>
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold text-white tracking-tight drop-shadow-lg leading-tight">
-          Live Materials for Life
-        </h1>
-        <p class="mt-4 text-base sm:text-xl text-slate-100/95 max-w-2xl mx-auto font-light leading-relaxed" data-i18n="s1_sub1">
-          จากป่าสนหิมะขั้วโลกเหนือแห่งรัสเซีย รากเหง้าความแกร่งของไม้สนโตช้า 80–150 ปี ที่ธรรมชาติสร้างขึ้นเพื่ออยู่คู่สถาปัตยกรรมชั่วลูกชั่วหลาน
-        </p>
-        <div class="mt-10 inline-flex flex-col items-center gap-2 text-white/80 text-xs font-mono">
-          <div class="w-6 h-10 rounded-full border-2 border-white/50 flex justify-center p-1">
-            <div class="w-1.5 h-2.5 rounded-full bg-amber-300 animate-bounce"></div>
-          </div>
-          <span data-i18n="scroll_hint">ไถเมาส์ลงเพื่อซูมเข้าสู่แก่นไม้ (SCROLL TO ZOOM)</span>
-        </div>
-      </div>
-
       <!-- STAGE 2 TEXT: Timber Log Stacks Caption -->
-      <div id="s1-text-2" class="absolute bottom-12 inset-x-4 z-30 text-center max-w-2xl mx-auto opacity-0 pointer-events-none">
+      <div id="s1-text-2" class="absolute bottom-12 inset-x-4 z-30 text-center max-w-2xl mx-auto pointer-events-none">
         <div class="bg-slate-950/75 backdrop-blur-xl border border-white/15 rounded-2xl px-6 py-4 shadow-2xl">
           <div class="text-amber-300 font-mono text-xs uppercase tracking-widest mb-1">VOLOGDA • ARKHANGELSK • KARELIYA • MURMANSK</div>
           <h2 class="text-xl sm:text-2xl font-bold text-white" data-i18n="s1_stage2_title">คัดเฉพาะไม้สนเขตหนาวจัดระดับอาร์กติก</h2>
           <p class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="s1_stage2_desc">
-            Scots Pine และ Norway Spruce ที่เติบโตฝ่าอุณหภูมิติดลบยาวนานนับศตวรรษ ก่อนเข้าสู่การซูมพิสูจน์ระดับวงปี
+            Scots Pine และ Norway Spruce ที่เติบโตฝ่าอุณหภูมิติดลบยาวนานนับศตวรรษ ลองสังเกตความถี่ของวงปีที่หน้าตัดไม้ด้านล่าง
           </p>
-        </div>
-      </div>
-
-      <!-- STAGE 3 TEXT: Macro Rings Reveal -->
-      <div id="s1-text-3" class="absolute bottom-10 inset-x-4 z-30 text-center max-w-xl mx-auto opacity-0 pointer-events-none">
-        <div class="bg-slate-950/85 backdrop-blur-xl border border-amber-400/40 rounded-2xl px-6 py-3.5 shadow-2xl">
-          <span class="text-amber-300 font-mono text-xs font-bold" data-i18n="s1_stage3_label">120+ TIGHT ANNUAL RINGS • วงปีอัดแน่นดุจวิศวกรรมธรรมชาติ</span>
         </div>
       </div>
 
     </div>
   </section>
 
-  <!-- =====================================================================
-       SCENE 2: FIBER SCIENCE — SLIDE-UP SPLIT LOG COMPARISON
-       Left: Northern Conifer (80-150 Yrs) | Right slides UP: NZ Conifer (20-30 Yrs)
-       Sticky Track Height: 250vh
-       ===================================================================== -->
-  <section id="scene-fiber" class="dev-sticky-track relative h-[250vh] bg-slate-950">
-    <div class="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between">
+  <section id="scene-fiber" class="relative">
+    <div id="s1-macro-split-backdrop" class="absolute inset-0 z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+      <div class="s1-compare-backdrop-cold absolute inset-0"></div>
+      <div class="s1-compare-backdrop-warm absolute inset-0"></div>
+      <div class="s1-compare-backdrop-divider absolute inset-y-0 left-1/2"></div>
+    </div>
 
-      <!-- Dev Layer Tag -->
-      <div class="dev-layer-badge absolute top-20 left-4 z-40 px-3 py-1 rounded-lg bg-cyan-950/90 border border-cyan-400 text-cyan-300 font-mono text-[11px]">
-        SCENE 2 STICKY (height: 250vh) • Fixed split background + sliding comparison cards
-      </div>
-
-      <!-- SPLIT BLURRED CLIMATE BACKGROUNDS -->
-      <div class="absolute inset-0 flex">
-        <!-- Left Backdrop: Blurred Arctic Snow Pine Forest -->
-        <div class="w-full h-full relative overflow-hidden" style="background: radial-gradient(circle at 30% 40%, #37515F 0%, #172730 60%, #0D171D 100%);">
-          <div class="absolute -top-16 -left-16 w-96 h-96 rounded-full bg-sky-200/15 blur-3xl"></div>
-          <div class="absolute bottom-10 left-1/4 w-80 h-80 rounded-full bg-slate-200/10 blur-3xl"></div>
-        </div>
-      </div>
-
-      <!-- Fixed right backdrop -->
-      <div id="s2-right-backdrop" class="absolute inset-0 pointer-events-none" style="clip-path: inset(0 0 0 50%); background: radial-gradient(circle at 72% 38%, #4F6F3A 0%, #263B1D 62%, #142010 100%);">
-        <div class="absolute top-12 right-16 w-96 h-96 rounded-full bg-amber-300/20 blur-3xl"></div>
-        <div class="absolute bottom-10 right-1/4 w-80 h-80 rounded-full bg-lime-400/15 blur-3xl"></div>
-      </div>
-
-      <!-- TOP HEADING -->
-      <div class="relative z-20 pt-20 sm:pt-24 px-4 text-center max-w-4xl mx-auto">
+    <div id="s1-layer-macro-ring" class="sticky top-0 h-screen z-20 flex flex-col" role="region" aria-labelledby="s1-compare-title">
+      <div class="s1-compare-heading relative z-20 px-4 text-center max-w-4xl mx-auto">
         <div class="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-amber-300 mb-1.5" data-i18n="s2_kicker">
           02 / FIBER DENSITY SCIENCE — พิสูจน์ความต่างระดับเส้นใย
         </div>
-        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white tracking-tight" data-i18n="s2_title">สายพันธุ์เดียวกัน...
-แต่ความเหนียวแกร่งต่างกันคนละขั้ว</h2>
+        <h2 id="s1-compare-title" class="text-2xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white tracking-tight" data-i18n="s2_title">สายพันธุ์เดียวกัน... แต่ความเหนียวแกร่งต่างกันคนละขั้ว</h2>
         <p class="mt-2 text-xs sm:text-sm text-slate-200/90 max-w-2xl mx-auto leading-relaxed" data-i18n="s2_subtitle">
           ต้นสนอาร์กติกค่อยๆ ดูดซึมสารอาหารอย่างช้าๆ สม่ำเสมอฝ่าความหนาวเหน็บ ไม่เร่งโต เส้นใยจึงสานตัวอัดแน่นกว่าไม้สนที่เร่งปลูกในเขตอบอุ่นอย่างเทียบไม่ติด
         </p>
       </div>
-
-      <!-- CENTER STAGE: SPLIT LOG CROSS-SECTION + INFOGRAPHIC CARDS -->
-      <div class="relative z-20 flex-1 flex items-center justify-center px-4">
-        <div class="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-4 lg:gap-6">
-
-          <!-- LEFT INFOGRAPHIC CARD: Northern Conifer Pros -->
-          <div id="s2-card-left" class="lg:col-span-4 order-2 lg:order-1 bg-slate-950/75 backdrop-blur-xl border border-emerald-400/35 rounded-2xl p-4 sm:p-5 text-white shadow-2xl">
+      <div class="s1-compare-layout relative z-20 flex-1 min-h-0 px-4">
+        <div class="s1-compare-grid w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-4 lg:gap-6">
+          <div id="s2-card-left" class="s1-compare-side lg:col-span-4 order-2 lg:order-1 bg-slate-950/75 backdrop-blur-xl border border-emerald-400/35 rounded-2xl p-4 sm:p-5 text-white shadow-2xl">
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-mono font-bold">✓ NORTHERN CONIFER</span>
               <span class="text-xs font-mono text-amber-300 font-bold">80–150 YEARS</span>
@@ -452,35 +396,13 @@
               <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span data-i18n="s2_l3">เหมาะที่สุด: งานโครงสร้างและภายนอก (Structure & Exterior)</span></li>
             </ul>
           </div>
-
-          <!-- CENTER LOG SPLIT COMPARATOR -->
-          <div class="lg:col-span-4 order-1 lg:order-2 flex flex-col items-center justify-center">
-            <div id="ring-compare-box" class="relative w-[240px] h-[240px] sm:w-[320px] sm:h-[320px] select-none">
-              <!-- Base Left Log: Dense 120-Year Northern Conifer -->
-              <canvas id="compare-arctic-canvas" width="440" height="440" class="absolute inset-0 w-full h-full drop-shadow-2xl"></canvas>
-
-              <!-- Right log with manual comparison slider -->
-              <div id="s2-nz-log-wrapper" class="absolute inset-0 w-full h-full" style="clip-path: inset(0 0 0 50%);">
-                <canvas id="compare-nz-canvas" width="440" height="440" class="w-full h-full drop-shadow-2xl"></canvas>
-              </div>
-
-              <!-- Vertical Split Divider Line & Drag Handle -->
-              <div id="s2-divider-line" class="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_12px_rgba(255,255,255,0.9)] pointer-events-none" style="left: 50%;">
-                <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white text-slate-950 shadow-xl flex items-center justify-center font-mono text-xs font-bold border-2 border-amber-400">
-                  ⇄
-                </div>
-              </div>
-
-              <!-- Interactive Range Input Overlay for Manual Dragging -->
-              <input id="ring-drag-input" type="range" min="15" max="85" value="50" aria-label="ลากเปรียบเทียบวงปีไม้" class="ring-slider absolute inset-0 w-full h-full z-30 opacity-0 cursor-ew-resize" oninput="handleManualRingSplit(this.value)" />
-            </div>
-            <div id="s2-drag-caption" class="mt-2 text-[11px] font-mono text-amber-200/90 bg-slate-950/60 px-3 py-1 rounded-full border border-white/10">
-              ⇄ ลากเส้นแบ่งซ้าย-ขวา เพื่อเทียบความถี่วงปีไม้จริง
+          <div class="s1-compare-center lg:col-span-4 order-1 lg:order-2 flex flex-col items-center justify-center">
+            <div id="ring-compare-box" class="relative select-none pointer-events-none" role="img" aria-label="หน้าตัดไม้สนเขตหนาววงปีถี่ทางซ้าย และไม้สนปลูกเร่งโตวงปีห่างทางขวา">
+              <div class="ring-source"></div>
+              <div class="ring-half ring-warm"></div>
             </div>
           </div>
-
-          <!-- RIGHT INFOGRAPHIC CARD: Warm-Climate Fast-Grown Conifer Cons -->
-          <div id="s2-card-right" class="lg:col-span-4 order-3 bg-slate-950/75 backdrop-blur-xl border border-rose-400/30 rounded-2xl p-4 sm:p-5 text-white shadow-2xl">
+          <div id="s2-card-right" class="s1-compare-side lg:col-span-4 order-3 bg-slate-950/75 backdrop-blur-xl border border-rose-400/30 rounded-2xl p-4 sm:p-5 text-white shadow-2xl">
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 text-[11px] font-mono font-bold">✕ PLANTATION PINE</span>
               <span class="text-xs font-mono text-slate-300 font-bold">20–30 YEARS</span>
@@ -492,12 +414,9 @@
               <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span><span data-i18n="s2_r3">เหมาะสำหรับ: งานชั่วคราวและลังไม้ (Temporary & Packaging)</span></li>
             </ul>
           </div>
-
         </div>
       </div>
-
-      <!-- Bottom Scroll Cue -->
-      <div class="relative z-20 pb-4 text-center text-[11px] font-mono text-slate-300/80">
+      <div class="s1-compare-scroll-cue relative z-20 pb-3 text-center text-[11px] font-mono text-slate-200/80">
         ↓ ไถลงต่อเพื่อติดตามเส้นทางขนส่ง 75 วัน จากขั้วโลกเหนือสู่ไทย
       </div>
     </div>
@@ -507,18 +426,18 @@
        SCENE 3: 75-DAY ARCTIC-TO-THAILAND JOURNEY (FULL-SCREEN TOP-TO-BOTTOM)
        Phase 3A: Snowy Railway + Train moves TOP -> BOTTOM (+9,000 km)
        Phase 3B: Deep Ocean + FCL Container Ship moves TOP -> BOTTOM (+7,232 km)
-       Sticky Track Height: 300vh
+       Independent railway and sea tracks, 200vh each
        ===================================================================== -->
-  <section id="scene-journey" class="dev-sticky-track relative h-[300vh] bg-slate-100">
-    <div class="sticky top-0 h-screen w-full overflow-hidden">
+  <section id="scene-journey" class="dev-sticky-track relative h-[200vh] bg-slate-100">
+    <div class="sticky top-0 h-screen w-full">
 
       <!-- Dev Layer Tag -->
       <div class="dev-layer-badge absolute top-20 left-4 z-40 px-3 py-1 rounded-lg bg-cyan-950/90 border border-cyan-400 text-cyan-300 font-mono text-[11px]">
-        SCENE 3 STICKY (height: 300vh) • Top-to-Bottom Vector Motion (North → South)
+        SCENE 3A STICKY (height: 200vh) • Top-to-Bottom Vector Motion (North → South)
       </div>
 
       <!-- ===============================================================
-           PHASE 3A: FULL-SCREEN SNOWY ARCTIC RAILWAY (0.00 -> 0.52)
+           PHASE 3A: FULL-SCREEN SNOWY ARCTIC RAILWAY
            =============================================================== -->
       <div id="s3-rail-scene" class="absolute inset-0 w-full h-full bg-slate-50 overflow-hidden">
         <!-- Subtle Snow Terrain & Pine Shadows -->
@@ -614,10 +533,13 @@
         </div>
       </div>
 
-      <!-- ===============================================================
-           PHASE 3B: FULL-SCREEN DEEP OCEAN MARITIME FCL (0.48 -> 1.00)
-           =============================================================== -->
-      <div id="s3-sea-scene" class="absolute inset-0 w-full h-full overflow-hidden opacity-0 pointer-events-none" style="background: radial-gradient(circle at 50% 45%, #0F3558 0%, #082038 60%, #041222 100%);">
+    </div>
+  </section>
+
+  <section id="scene-sea" class="dev-sticky-track relative h-[200vh]">
+    <div class="sticky top-0 h-screen w-full">
+      <!-- PHASE 3B: FULL-SCREEN DEEP OCEAN MARITIME FCL -->
+      <div id="s3-sea-scene" class="absolute inset-0 w-full h-full overflow-hidden" style="background: radial-gradient(circle at 50% 45%, #0F3558 0%, #082038 60%, #041222 100%);">
         <!-- Ocean Swell Lines & Center Ship Wake -->
         <svg class="absolute inset-0 w-full h-full object-cover" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
           <g stroke="rgba(125, 211, 252, 0.1)" stroke-width="1.5" fill="none">
@@ -699,7 +621,7 @@
        No hidden popups needed to view rooms! Clicking any dock moves the truck
        and swaps the interactive hotspot room + floating 3D plank + blueprint card
        ===================================================================== -->
-  <section id="scene-warehouse" class="relative bg-stone-100 py-20 sm:py-24 px-4 sm:px-6 border-t border-stone-200">
+  <section id="scene-warehouse" data-brand="pine">
     <div class="max-w-7xl mx-auto">
 
       <!-- Dev Layer Tag -->
@@ -721,109 +643,35 @@
         <a href="/products/" class="inline-flex mt-5 px-5 py-3 rounded-xl bg-blue-700 text-white font-semibold text-sm">ดูสินค้าทั้งหมด ↗</a>
       </div>
 
-      <!-- ===============================================================
-           UPPER TIER: 4-DOCK WAREHOUSE ARCHITECTURE + ANIMATED TRUCK
-           =============================================================== -->
-      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xl p-4 sm:p-6 mb-6 relative overflow-hidden">
-        <!-- Warehouse Roof Fascia Header -->
-        <div class="bg-slate-900 text-white rounded-2xl px-4 sm:px-6 py-3 mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-            <span class="font-display font-bold text-xs sm:text-sm tracking-wide">SAK WOODWORKS DISTRIBUTION CENTER — SELECT DOCK (01–04)</span>
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <filter id="plank-cutout" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -6 -6 -6 18 -0.24" />
+        </filter>
+      </svg>
+      <div class="dock-catalog">
+      <div class="dock-panorama">
+        <div class="dock-yard">
+          <div class="dock-bays" role="group" aria-label="เลือกช่องโกดังเพื่อดูวัสดุ">
+            <button type="button" class="dock-card" id="dock-btn-0" aria-pressed="true" onclick="selectDock(0)">
+              <span>Dock 01<strong>Northern Conifer</strong></span>
+            </button>
+            <button type="button" class="dock-card" id="dock-btn-1" aria-pressed="false" onclick="selectDock(1)">
+              <span>Dock 02<strong>Thai Teak</strong></span>
+            </button>
+            <button type="button" class="dock-card" id="dock-btn-2" aria-pressed="false" onclick="selectDock(2)">
+              <span>Dock 03<strong>Fused Bamboo</strong></span>
+            </button>
+            <button type="button" class="dock-card" id="dock-btn-3" aria-pressed="false" onclick="selectDock(3)">
+              <span>Dock 04<strong>Tropical Hardwoods</strong></span>
+            </button>
+            <div class="dock-truck" aria-hidden="true"></div>
           </div>
-          <span class="text-[11px] font-mono text-amber-300">คลิกที่ช่องโกดังเพื่อย้ายรถเทียบท่าและสลับแคตตาล็อก</span>
-        </div>
-
-        <!-- 4 Interactive Loading Docks Grid -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 relative">
-          <!-- Dock 01 -->
-          <button type="button" onclick="selectDock(0)" id="dock-btn-0" class="dock-card group text-left rounded-2xl p-3.5 sm:p-4 border-2 border-amber-500 bg-amber-50/70 shadow-md transition-all relative overflow-hidden">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[11px] font-bold text-amber-800">DOCK 01 • HERO</span>
-              <span class="dock-led w-2.5 h-2.5 rounded-full bg-amber-500 shadow-[0_0_10px_#f59e0b]"></span>
-            </div>
-            <div class="font-display font-bold text-sm sm:text-base text-slate-900">Northern Conifer</div>
-            <div class="text-xs text-slate-600 mt-0.5">ไม้สนรัสเซีย 80–150 ปี</div>
-            <!-- Loading Bay Shutter Visual -->
-            <div class="mt-3 h-16 rounded-xl bg-slate-900 border border-slate-700 relative flex items-end justify-center p-1.5 overflow-hidden">
-              <div class="dock-glow absolute inset-x-0 top-0 h-2 bg-amber-400 shadow-[0_4px_18px_#fbbf24]"></div>
-              <!-- Mini Container Truck Parked Inside Active Dock -->
-              <div class="dock-truck transition-all duration-500 flex flex-col items-center">
-                <div class="w-12 h-8 rounded-t bg-blue-700 border border-blue-400 flex items-center justify-center text-[9px] font-mono font-bold text-white">SAK</div>
-                <div class="w-14 h-3 rounded-b bg-slate-700 flex justify-between px-1.5 items-center">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-                </div>
-              </div>
-            </div>
-          </button>
-
-          <!-- Dock 02 -->
-          <button type="button" onclick="selectDock(1)" id="dock-btn-1" class="dock-card group text-left rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 bg-slate-50 hover:border-amber-300 transition-all relative overflow-hidden">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[11px] font-bold text-slate-500">DOCK 02 • SINCE 1955</span>
-              <span class="dock-led w-2.5 h-2.5 rounded-full bg-slate-300"></span>
-            </div>
-            <div class="font-display font-bold text-sm sm:text-base text-slate-900">Thai Teak</div>
-            <div class="text-xs text-slate-600 mt-0.5">ไม้สักทองล้านนา อ.อ.ป. 70+ ปี</div>
-            <div class="mt-3 h-16 rounded-xl bg-slate-800 border border-slate-700 relative flex items-end justify-center p-1.5 overflow-hidden">
-              <div class="dock-glow hidden absolute inset-x-0 top-0 h-2 bg-amber-400 shadow-[0_4px_18px_#fbbf24]"></div>
-              <div class="dock-truck opacity-25 translate-y-6 transition-all duration-500 flex flex-col items-center">
-                <div class="w-12 h-8 rounded-t bg-amber-700 border border-amber-400 flex items-center justify-center text-[9px] font-mono font-bold text-white">TEAK</div>
-                <div class="w-14 h-3 rounded-b bg-slate-700 flex justify-between px-1.5 items-center">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-                </div>
-              </div>
-            </div>
-          </button>
-
-          <!-- Dock 03 -->
-          <button type="button" onclick="selectDock(2)" id="dock-btn-2" class="dock-card group text-left rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 bg-slate-50 hover:border-amber-300 transition-all relative overflow-hidden">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[11px] font-bold text-slate-500">DOCK 03 • ENGINEERED</span>
-              <span class="dock-led w-2.5 h-2.5 rounded-full bg-slate-300"></span>
-            </div>
-            <div class="font-display font-bold text-sm sm:text-base text-slate-900">Fused Bamboo</div>
-            <div class="text-xs text-slate-600 mt-0.5">ไม้ไผ่อัด 2,400 ตัน ทนแดดฝน</div>
-            <div class="mt-3 h-16 rounded-xl bg-slate-800 border border-slate-700 relative flex items-end justify-center p-1.5 overflow-hidden">
-              <div class="dock-glow hidden absolute inset-x-0 top-0 h-2 bg-amber-400 shadow-[0_4px_18px_#fbbf24]"></div>
-              <div class="dock-truck opacity-25 translate-y-6 transition-all duration-500 flex flex-col items-center">
-                <div class="w-12 h-8 rounded-t bg-emerald-800 border border-emerald-400 flex items-center justify-center text-[9px] font-mono font-bold text-white">BAMBOO</div>
-                <div class="w-14 h-3 rounded-b bg-slate-700 flex justify-between px-1.5 items-center">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-                </div>
-              </div>
-            </div>
-          </button>
-
-          <!-- Dock 04 -->
-          <button type="button" onclick="selectDock(3)" id="dock-btn-3" class="dock-card group text-left rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 bg-slate-50 hover:border-amber-300 transition-all relative overflow-hidden">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[11px] font-bold text-slate-500">DOCK 04 • ASIAN SELECT</span>
-              <span class="dock-led w-2.5 h-2.5 rounded-full bg-slate-300"></span>
-            </div>
-            <div class="font-display font-bold text-sm sm:text-base text-slate-900">Tropical Hardwoods</div>
-            <div class="text-xs text-slate-600 mt-0.5">ไม้เนื้อแข็งเอเชียคัดพิเศษ 9 ชนิด</div>
-            <div class="mt-3 h-16 rounded-xl bg-slate-800 border border-slate-700 relative flex items-end justify-center p-1.5 overflow-hidden">
-              <div class="dock-glow hidden absolute inset-x-0 top-0 h-2 bg-amber-400 shadow-[0_4px_18px_#fbbf24]"></div>
-              <div class="dock-truck opacity-25 translate-y-6 transition-all duration-500 flex flex-col items-center">
-                <div class="w-12 h-8 rounded-t bg-rose-900 border border-rose-400 flex items-center justify-center text-[9px] font-mono font-bold text-white">HARDWD</div>
-                <div class="w-14 h-3 rounded-b bg-slate-700 flex justify-between px-1.5 items-center">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-                </div>
-              </div>
-            </div>
-          </button>
         </div>
       </div>
-
       <!-- ===============================================================
            LOWER TIER: CONNECTED OPEN SHOWCASE (ARCHITECTURAL ROOM + BLUEPRINT SPEC)
            =============================================================== -->
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl p-4 sm:p-7">
+      <div class="dock-details bg-white rounded-3xl border border-slate-200 shadow-2xl p-4 sm:p-7">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
           <!-- LEFT 7 COLS: INTERACTIVE ARCHITECTURAL SPACE WITH '+' HOTSPOTS -->
@@ -848,7 +696,7 @@
             </div>
 
           </div>
-          <div class="dock-selection lg:col-span-5">
+          <div class="dock-selection blueprint-grid lg:col-span-5">
             <div aria-live="polite" aria-atomic="true">
               <p id="hotspot-active-part"></p>
               <h4 id="hotspot-active-product"></h4>
@@ -861,11 +709,12 @@
             </div>
 
 
-            <button type="button" onclick="openSpecModal()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold">
-              ดูรายการสินค้าย่อย →
-            </button>
+            <div class="dock-actions">
+              <a id="dock-product-link" href="/pine/" class="dock-product-link">ดูสินค้าไม้สน →</a>
+              <a href="{{SALES_LINE}}" target="_blank" rel="noopener noreferrer">ติดต่อ LINE ↗</a>
+            </div>
           </div>
-          <div class="dock-spec lg:col-span-12">
+          <div class="dock-spec lg:col-span-12" hidden>
             <!-- Dark Navy Blueprint Engineering Spec Card -->
             <div class="blueprint-grid rounded-3xl border border-sky-400/25 py-6 px-5 sm:px-6 text-white grid lg:grid-cols-[3fr_2fr] gap-6 items-center">
               <div>
@@ -912,31 +761,30 @@
       </div>
 
     </div>
+    </div>
   </section>
-
-
 
   <!-- =====================================================================
        SCENE 5: INDUSTRIAL SCALE, 200+ RETAIL PARTNERS & CONVERSION FOOTER
        ===================================================================== -->
   <!-- HOME_FAQ -->
-  <section id="scene-scale" class="relative bg-pine-900 text-white py-20 sm:py-24 px-4 sm:px-6 overflow-hidden">
+  <section id="scene-scale" class="relative text-white py-20 sm:py-24 px-4 sm:px-6">
     <!-- Subtle Industrial Timber Yard Background Graphic -->
     <div class="absolute inset-0 opacity-20 pointer-events-none" style="background: radial-gradient(circle at 20% 20%, #D9A05B 0%, transparent 45%), radial-gradient(circle at 80% 75%, #1E3A5F 0%, transparent 50%);"></div>
 
     <div class="relative z-10 max-w-7xl mx-auto">
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <div class="text-xs font-mono uppercase tracking-widest text-amber-300 mb-2">05 • GLOBAL SOURCING & NATIONWIDE NETWORK</div>
+        <div class="text-xs font-mono uppercase tracking-widest text-amber-300 mb-2">WHY OUR PARTNERS TRUST US</div>
         <h2 class="text-3xl sm:text-5xl font-display font-extrabold tracking-tight" data-i18n="s5_title">
-          สต็อกระดับอุตสาหกรรม ส่งตรงกว่า 200 จุดจำหน่ายทั่วไทย
+          พันธมิตรที่เติบโตไปด้วยกัน
         </h2>
         <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="s5_desc">
-          ครบวงจรตั้งแต่การคัดไม้จากป่า โรงอบไม้มาตรฐาน Vologda Plants 1 & 2 ระบบอัดน้ำยา VPV Impregnation ไปจนถึงคลังสินค้าและโชว์รูมพร้อมจัดส่งทั่วประเทศ
+          ร้านค้าและคู่ค้าของเราเลือก SAK WoodWorks เพื่อส่งต่อวัสดุไม้คุณภาพให้กับลูกค้าและโครงการทั่วประเทศ
         </p>
       </div>
 
       <!-- Animated Statistical Proof Cards -->
-      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-12">
+      <div class="home-stat-cards grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-12" hidden aria-hidden="true">
         <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl p-5 text-center">
           <div class="text-3xl sm:text-4xl font-display font-extrabold text-amber-300"><span class="stat-counter" data-target="70">0</span>+ ปี</div>
           <div class="text-xs sm:text-sm text-slate-200 font-medium mt-1">มรดกงานไม้สักไทย</div>
@@ -967,7 +815,7 @@
       <!-- Modern Trade & Conglomerate Partners Strip -->
       <div class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 mb-12">
         <div class="text-center text-xs font-mono uppercase tracking-widest text-slate-400 mb-5">
-          STRATEGIC DISTRIBUTION PARTNERS — วางจำหน่ายในห้างวัสดุก่อสร้างชั้นนำและตัวแทนกว่า 30 รายทั่วไทย
+          พันธมิตรและร้านค้าที่ร่วมส่งต่อสินค้า SAK WoodWorks
         </div>
         <div class="home-partner-slider" aria-label="พันธมิตรของเรา" tabindex="0">
           <div class="home-partner-track">
@@ -1015,45 +863,9 @@
             </div>
           </div>
         </div>
-        <a class="home-partners-more" href="/company-profile/#partners">ดูพันธมิตรเพิ่มเติม ↗</a>
+        <a class="home-partners-more" href="/about/#partners">ดูพันธมิตรเพิ่มเติม ↗</a>
       </div>
 
-      <div class="home-shopping"><p class="home-shopping-kicker">WHERE TO SHOP</p><h3>เลือกซื้อผ่านช่องทางออนไลน์</h3><p>ค้นหาสินค้า SAK WoodWorks ผ่านร้านค้าและแพลตฟอร์มที่ร่วมจำหน่าย</p><div class="home-shopping-links"><a href="https://shopee.co.th/sakwoodworks" target="_blank" rel="noopener noreferrer">Shopee <span>↗</span></a><a href="https://www.lazada.co.th/shop/sak-woodworks/" target="_blank" rel="noopener noreferrer">Lazada <span>↗</span></a><a href="https://www.thaiwatsadu.com/th/brand/SAK%20WOODWORKS" target="_blank" rel="noopener noreferrer">ไทวัสดุ <span>↗</span></a><a href="https://www.homepro.co.th/search?searchtype=&amp;q=sak+woodworks" target="_blank" rel="noopener noreferrer">HomePro <span>↗</span></a></div></div>
-
-      <!-- Final Conversion Banner & 3-Domain Ecosystem -->
-      <div class="bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 rounded-3xl p-6 sm:p-10 text-slate-950 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6">
-        <div class="max-w-2xl text-center lg:text-left">
-          <div class="text-xs font-mono font-bold uppercase tracking-wider text-slate-900/80">YOUR PARTNER FOR MASTERPIECE PROJECTS</div>
-          <h3 class="text-2xl sm:text-4xl font-display font-extrabold mt-1">ต้องการเทียบเนื้อไม้จริงก่อนสเปกเข้าโครงการ?</h3>
-          <p class="text-sm sm:text-base text-slate-900/85 mt-2">
-            ขอรับชุดตัวอย่างไม้จริง (Sample Box) สำหรับสถาปนิก ผู้รับเหมา และเจ้าของบ้าน หรือทักฝ่ายขายเพื่อเช็กสต็อกและราคาส่งหน้าโรงงานได้ทันที
-          </p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full sm:w-auto">
-          <button type="button" onclick="openContactModal()" class="px-6 py-3.5 rounded-2xl bg-slate-950 hover:bg-slate-900 text-white font-bold text-sm shadow-xl transition">
-            📦 ขอชุดตัวอย่างไม้จริง (Sample Box)
-          </button>
-          <a href="{{SALES_LINE}}" target="_blank" rel="noopener noreferrer" class="rounded-2xl text-sm">ติดต่อฝ่ายขายผ่าน LINE</a>
-        </div>
-      </div>
-
-      <div class="home-social"><!-- SOCIAL_LINKS --></div>
-
-      <!-- Footer Domain Architecture -->
-      <div class="mt-14 pt-8 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-400">
-        <div>
-          <div class="text-white font-bold text-sm">SAK WoodWorks (Corporate Hub)</div>
-          <div class="mt-1">sakwoodworks.com — Timber that lasts, Beauty that endures.</div>
-        </div>
-        <div>
-          <div class="text-amber-300 font-bold text-sm">Northern Conifer Specialist</div>
-          <div class="mt-1">sakww.com • {{SALES_EMAIL}} (ไม้สนรัสเซีย Vologda S4S)</div>
-        </div>
-        <div>
-          <div class="text-amber-300 font-bold text-sm">Heritage Thai Teak Specialist</div>
-          <div class="mt-1">sakwood.com • info@sakwood.com (ไม้สักทอง อ.อ.ป. ตั้งแต่ปี 1955)</div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1171,106 +983,6 @@
        JAVASCRIPT ENGINE: SCROLLYTELLING, PROCEDURAL RINGS, 4-DOCK & DEV GUIDE
        ===================================================================== -->
   <script>
-    /* ---------------------------------------------------------------------
-       1. PROCEDURAL WOOD CROSS-SECTION RENDERER (120-YR TIGHT VS 25-YR WIDE)
-       Draws ultra-crisp, realistic timber annual rings on HTML5 Canvas
-       --------------------------------------------------------------------- */
-    function drawWoodCrossSection(canvasId, options) {
-      const canvas = document.getElementById(canvasId);
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
-      const cx = w / 2;
-      const cy = h / 2;
-      const maxR = (w / 2) - 18;
-
-      ctx.clearRect(0, 0, w, h);
-
-      // 1. Rough Natural Bark Outer Ring
-      ctx.save();
-      ctx.beginPath();
-      const barkSteps = 140;
-      for (let i = 0; i <= barkSteps; i++) {
-        const angle = (i / barkSteps) * Math.PI * 2;
-        const jitter = Math.sin(i * 7) * 3.5 + Math.cos(i * 13) * 2.5;
-        const r = maxR + jitter;
-        const x = cx + Math.cos(angle) * r;
-        const y = cy + Math.sin(angle) * r;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.fillStyle = options.barkColor || '#4A2C14';
-      ctx.fill();
-
-      // 2. Inner Sapwood & Heartwood Base Fill
-      ctx.beginPath();
-      for (let i = 0; i <= barkSteps; i++) {
-        const angle = (i / barkSteps) * Math.PI * 2;
-        const jitter = Math.sin(i * 7) * 2.2;
-        const r = (maxR - 14) + jitter;
-        const x = cx + Math.cos(angle) * r;
-        const y = cy + Math.sin(angle) * r;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      const woodGrad = ctx.createRadialGradient(cx, cy, 6, cx, cy, maxR - 12);
-      woodGrad.addColorStop(0, options.heartColor);
-      woodGrad.addColorStop(0.55, options.midColor);
-      woodGrad.addColorStop(1, options.sapColor);
-      ctx.fillStyle = woodGrad;
-      ctx.fill();
-
-      // 3. Concentric Annual Growth Rings (Tight 75+ rings vs Loose 14 rings)
-      const ringCount = options.ringCount;
-      const innerLimit = maxR - 18;
-      for (let rIdx = 1; rIdx <= ringCount; rIdx++) {
-        const ratio = rIdx / ringCount;
-        const baseRadius = ratio * innerLimit;
-        ctx.beginPath();
-        const segs = 100;
-        for (let s = 0; s <= segs; s++) {
-          const a = (s / segs) * Math.PI * 2;
-          const organicWave =
-            Math.sin(a * 3 + rIdx * 0.15) * (options.waviness * ratio) +
-            Math.cos(a * 5 - rIdx * 0.1) * (options.waviness * 0.6 * ratio);
-          const rr = baseRadius + organicWave;
-          const x = cx + Math.cos(a) * rr;
-          const y = cy + Math.sin(a) * rr;
-          if (s === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.closePath();
-        ctx.strokeStyle = options.ringColor;
-        ctx.lineWidth = options.ringWidth;
-        ctx.stroke();
-      }
-
-      // 4. Subtle Medullary Rays & Natural Checks
-      ctx.strokeStyle = 'rgba(92, 51, 23, 0.16)';
-      ctx.lineWidth = 1;
-      for (let k = 0; k < 28; k++) {
-        const a = (k / 28) * Math.PI * 2;
-        ctx.beginPath();
-        ctx.moveTo(cx + Math.cos(a) * 8, cy + Math.sin(a) * 8);
-        ctx.lineTo(cx + Math.cos(a) * (innerLimit * 0.92), cy + Math.sin(a) * (innerLimit * 0.92));
-        ctx.stroke();
-      }
-
-      // 5. Optional Heat-Branded SAK Stamp
-      if (options.showBrandStamp) {
-        ctx.fillStyle = 'rgba(58, 30, 10, 0.72)';
-        ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('SAK', cx - innerLimit * 0.48, cy + 4);
-        ctx.font = '600 8px "JetBrains Mono", monospace';
-        ctx.fillText('WOODWORKS', cx - innerLimit * 0.48, cy + 16);
-      }
-      ctx.restore();
-    }
-
     /* ---------------------------------------------------------------------
        2. LIGHTWEIGHT SNOWFALL CANVAS FOR SCENE 1
        --------------------------------------------------------------------- */
@@ -1707,27 +1419,17 @@
       const d = DOCK_DATA[index];
       document.getElementById('teak-page-link').hidden = index !== 1;
       document.getElementById('bamboo-page-link').hidden = index !== 2;
-
-      // Update 4 Dock Selector Buttons & Truck Position
-      document.querySelectorAll('.dock-card').forEach((btn, idx) => {
-        const led = btn.querySelector('.dock-led');
-        const glow = btn.querySelector('.dock-glow');
-        const truck = btn.querySelector('.dock-truck');
-        if (idx === index) {
-          btn.className = 'dock-card group text-left rounded-2xl p-3.5 sm:p-4 border-2 border-amber-500 bg-amber-50/80 shadow-md transition-all relative overflow-hidden';
-          led.className = 'dock-led w-2.5 h-2.5 rounded-full bg-amber-500 shadow-[0_0_10px_#f59e0b]';
-          glow.classList.remove('hidden');
-          truck.classList.remove('opacity-25', 'translate-y-6');
-          truck.classList.add('opacity-100', 'translate-y-0');
-        } else {
-          btn.className = 'dock-card group text-left rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 bg-slate-50 hover:border-amber-300 transition-all relative overflow-hidden';
-          led.className = 'dock-led w-2.5 h-2.5 rounded-full bg-slate-300';
-          glow.classList.add('hidden');
-          truck.classList.add('opacity-25', 'translate-y-6');
-          truck.classList.remove('opacity-100', 'translate-y-0');
-        }
+      const productLink = document.getElementById('dock-product-link');
+      const productPages = ['/pine/', '/teak/', '/fusedbamboo/', '/products/'];
+      const productLabels = ['ดูสินค้าไม้สน →', 'ดูสินค้าไม้สัก →', 'ดูสินค้าไม้ไผ่ →', 'ดูสินค้าทั้งหมด →'];
+      productLink.href = productPages[index];
+      productLink.textContent = productLabels[index];
+      const bays = document.querySelector('.dock-bays');
+      document.getElementById('scene-warehouse').dataset.brand = ['pine', 'teak', 'bamboo', 'hardwood'][index];
+      bays.style.setProperty('--dock', index);
+      bays.querySelectorAll('.dock-card').forEach((button, idx) => {
+        button.setAttribute('aria-pressed', String(idx === index));
       });
-
       // Update Showcase Header & Artwork
       document.getElementById('showcase-dock-tag').textContent = d.dockCode;
       document.getElementById('showcase-room-title').textContent = d.roomTitleTH;
@@ -1766,6 +1468,17 @@
         <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-[11px] text-slate-100">${p}</span>
       `).join('');
     }
+
+    // Only align the catalog on an explicit dock selection, never on page load.
+    const dockCatalog = document.querySelector('.dock-catalog');
+    dockCatalog.addEventListener('click', event => {
+      if (!event.target.closest('.dock-card')) return;
+      const bounds = dockCatalog.getBoundingClientRect();
+      const top = document.querySelector('.home-top-nav').getBoundingClientRect().bottom + 8;
+      const bottom = window.innerHeight - 12;
+      if (bounds.top >= top && bounds.bottom <= bottom) return;
+      window.scrollBy({ top: bounds.top - top, behavior: reduceJourneyMotion.matches ? 'instant' : 'smooth' });
+    });
 
     const hotspotPopup = document.getElementById('hotspot-popup');
     document.addEventListener('click', event => {
@@ -1808,51 +1521,43 @@
        4. SCROLLYTELLING ANIMATION ENGINE (60FPS REQUESTANIMATIONFRAME)
        --------------------------------------------------------------------- */
     const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
-    let manualSplitPct = 50;
-
-    function handleManualRingSplit(val) {
-      manualSplitPct = Number(val);
-      const nzWrap = document.getElementById('s2-nz-log-wrapper');
-      const divLine = document.getElementById('s2-divider-line');
-      nzWrap.style.clipPath = `inset(0 0 0 ${manualSplitPct}%)`;
-      divLine.style.left = `${manualSplitPct}%`;
+    function smoothFade(value) {
+      const t = clamp(value, 0, 1);
+      return t * t * (3 - 2 * t);
     }
-
     function getStickyProgress(sectionEl) {
       const rect = sectionEl.getBoundingClientRect();
-      const scrollable = sectionEl.offsetHeight - window.innerHeight;
+      const scrollable = sectionEl.offsetHeight - sectionEl.firstElementChild.offsetHeight;
       if (scrollable <= 0) return 0;
       return clamp(-rect.top / scrollable, 0, 1);
     }
 
     // Cache DOM Elements for Smooth Scroll Updates
-    let elS1, elS2, elS3, elS4, elS5;
-    let s1Forest, s1Logs, s1Macro, s1Mist, s1T1, s1T2, s1T3;
-    let s2CardL, s2CardR;
-    let s3RailScene, s3SeaScene, s3Train, s3Ship, s3RailCopy, s3SeaCopy;
+    let elS1, elS3, elS4, elS5;
+    let comparison, comparisonPanel, comparisonHeading, s1CompareBox, logPhoto, logCaption, ringSlot;
+    let seaTrack, s3Train, s3Ship, s3RailCopy, s3SeaCopy;
     const reduceJourneyMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let ringCircle, ringNum, ringPct;
 
     function cacheElements() {
       elS1 = document.getElementById('scene-origin');
-      elS2 = document.getElementById('scene-fiber');
       elS3 = document.getElementById('scene-journey');
       elS4 = document.getElementById('scene-warehouse');
       elS5 = document.getElementById('scene-scale');
 
-      s1Forest = document.getElementById('s1-layer-forest');
-      s1Logs = document.getElementById('s1-layer-logs');
-      s1Macro = document.getElementById('s1-layer-macro-ring');
-      s1Mist = document.getElementById('s1-mist');
-      s1T1 = document.getElementById('s1-text-1');
-      s1T2 = document.getElementById('s1-text-2');
-      s1T3 = document.getElementById('s1-text-3');
+      comparison = document.getElementById('scene-fiber');
+      comparisonPanel = document.getElementById('s1-layer-macro-ring');
+      comparisonHeading = comparisonPanel.querySelector('.s1-compare-heading');
+      const header = document.querySelector('header.fixed');
+      new ResizeObserver(([entry]) => {
+        comparisonPanel.style.setProperty('--home-header-height', entry.borderBoxSize[0].blockSize + 'px');
+      }).observe(header, { box: 'border-box' });
+      s1CompareBox = document.getElementById('ring-compare-box');
+      ringSlot = s1CompareBox.parentElement;
+      logPhoto = document.getElementById('s1-layer-logs');
+      logCaption = document.getElementById('s1-text-2');
 
-      s2CardL = document.getElementById('s2-card-left');
-      s2CardR = document.getElementById('s2-card-right');
-
-      s3RailScene = document.getElementById('s3-rail-scene');
-      s3SeaScene = document.getElementById('s3-sea-scene');
+      seaTrack = document.getElementById('scene-sea');
       s3Train = document.getElementById('s3-train-vehicle');
       s3Ship = document.getElementById('s3-ship-vehicle');
       s3RailCopy = document.getElementById('s3-rail-copy');
@@ -1861,6 +1566,47 @@
       ringCircle = document.getElementById('progress-ring-circle');
       ringNum = document.getElementById('progress-scene-num');
       ringPct = document.getElementById('progress-pct');
+    }
+
+    let lastHeadingOpacity;
+    function updateComparisonHeading(progress, holdProgress) {
+      // Reveal as the zoom settles, then fade in place before the panel slides under the menu.
+      const reveal = reduceJourneyMotion.matches ? 1 : smoothFade((progress - 0.86) / 0.12);
+      const opacity = reveal * (1 - smoothFade((holdProgress - 0.4) / 0.6));
+      if (opacity === lastHeadingOpacity) return;
+      comparisonHeading.style.opacity = opacity;
+      lastHeadingOpacity = opacity;
+    }
+
+    let lastLogState;
+    function updateLogFace(progress, panelHeight) {
+      const reduced = reduceJourneyMotion.matches;
+      const turn = reduced ? 1 : smoothFade(progress);
+      const state = reduced ? 'static' : progress === 0 ? 'stack' : progress === 1 ? 'split' : 'moving';
+      if (state !== 'moving' && state === lastLogState) return turn;
+      lastLogState = state;
+      const split = reduced ? 1 : smoothFade((progress - 0.54) / 0.38);
+      if (!reduced && progress > 0 && progress < 1 && s1CompareBox.offsetWidth) {
+        // logs.webp is 16:9. Its central log spans 46% of the uncropped photo.
+        const photo = logPhoto.getBoundingClientRect();
+        const slot = ringSlot.getBoundingClientRect();
+        const diameter = Math.max(photo.width, photo.height * 16 / 9) * 0.46;
+        const scale = 1 + (diameter / s1CompareBox.offsetWidth - 1) * (1 - turn);
+        const sourceY = photo.bottom - photo.height / 2 + progress * panelHeight;
+        const targetY = slot.top + slot.height / 2 + (progress - 1) * panelHeight;
+        const y = sourceY + (targetY - sourceY) * turn - (slot.top + slot.height / 2);
+        s1CompareBox.style.transform = `translateY(${y}px) scale(${scale})`;
+      } else {
+        s1CompareBox.style.transform = '';
+      }
+      s1CompareBox.style.visibility = !reduced && progress === 0 ? 'hidden' : '';
+      s1CompareBox.style.setProperty('--ring-angle', (turn * 120).toFixed(2) + 'deg');
+      s1CompareBox.style.setProperty('--split', split);
+      logPhoto.style.setProperty('--stack', reduced ? 1 : 1 - smoothFade(progress / 0.24));
+      logCaption.style.opacity = reduced ? 1 : 1 - smoothFade(progress / 0.16);
+      comparison.style.setProperty('--details', reduced ? 1 : smoothFade((progress - 0.68) / 0.24));
+      comparisonHeading.style.transform = reduced ? '' : `translateY(${Math.max(-0.2, progress - 1) * panelHeight}px)`;
+      return turn;
     }
 
     let ticking = false;
@@ -1875,78 +1621,54 @@
       ringCircle.style.strokeDashoffset = (circumference * (1 - globalProgress)).toFixed(1);
       ringPct.textContent = `${Math.round(globalProgress * 100)}%`;
 
-      // --- SCENE 1: AERIAL FOREST -> LOG STACKS -> 120-YR MACRO RINGS ---
-      const p1 = getStickyProgress(elS1);
+      // Move the same log face from the stack into the comparison as the panels scroll.
       isScene1Visible = elS1.getBoundingClientRect().bottom > 0;
-
-      // Stage 1: Aerial Forest scales from 1.0 to 2.35
-      const forestScale = 1 + p1 * 1.45;
-      s1Forest.style.transform = `scale(${forestScale.toFixed(3)})`;
-      s1T1.style.opacity = clamp(1 - p1 * 3.4, 0, 1).toFixed(2);
-
-      // Mist flash around p1 = 0.34 to mask transition into log stacks
-      const mistPeak1 = Math.max(0, 1 - Math.abs(p1 - 0.34) / 0.12) * 0.55;
-      s1Mist.style.opacity = mistPeak1.toFixed(2);
-
-      // Stage 2: Log Stacks appear (0.28 -> 0.78)
-      const logsOpacity = p1 < 0.26 ? 0 : p1 < 0.42 ? (p1 - 0.26) / 0.16 : p1 < 0.72 ? 1 : clamp(1 - (p1 - 0.72) / 0.18, 0, 1);
-      const logsScale = 0.9 + p1 * 0.55;
-      s1Logs.style.opacity = logsOpacity.toFixed(2);
-      s1Logs.style.transform = `scale(${logsScale.toFixed(3)})`;
-      s1T2.style.opacity = (p1 > 0.33 && p1 < 0.66 ? 1 : 0);
-
-      // Stage 3: Hero 120-Yr Cross Section zooms in (0.55 -> 1.00)
-      const macroProgress = clamp((p1 - 0.52) / 0.48, 0, 1);
-      const macroScale = 0.42 + macroProgress * 0.82;
-      s1Macro.style.opacity = clamp((p1 - 0.50) / 0.2, 0, 1).toFixed(2);
-      s1Macro.style.transform = `scale(${macroScale.toFixed(3)})`;
-      s1T3.style.opacity = (p1 > 0.72 ? clamp((p1 - 0.72) / 0.15, 0, 1) : 0);
-
-      // Only the comparison cards move inside the pinned scene.
-      const p2 = getStickyProgress(elS2);
-      const stacked = window.innerWidth < 1024;
-      const enter = clamp(p2 / 0.32, 0, 1);
-      const swap = stacked ? clamp((p2 - 0.5) / 0.25, 0, 1) : 0;
-      const travel = reduceJourneyMotion.matches ? 0 : vh * 0.36;
-      s2CardL.style.opacity = String(enter * Math.max(0, 1 - swap * 2));
-      s2CardR.style.opacity = String(stacked ? Math.max(0, swap * 2 - 1) : enter);
-      s2CardL.style.transform = 'translateY(' + ((1 - enter) * travel) + 'px)';
-      s2CardR.style.transform = 'translateY(' + ((1 - (stacked ? swap : enter)) * travel) + 'px)';
+      const {top: comparisonTop, height: sceneHeight} = comparison.getBoundingClientRect();
+      const panelHeight = comparisonPanel.offsetHeight;
+      const catalogRect = dockCatalog.getBoundingClientRect();
+      document.body.classList.toggle('dock-at-screen-edge', catalogRect.top < vh && catalogRect.bottom > vh - 96);
+      const ringProgress = clamp(1 - comparisonTop / panelHeight, 0, 1);
+      const holdProgress = clamp(-comparisonTop / Math.max(1, sceneHeight - panelHeight), 0, 1);
+      const turn = updateLogFace(ringProgress, panelHeight);
+      updateComparisonHeading(ringProgress, holdProgress);
 
       // --- SCENE 3: TOP-TO-BOTTOM TRAIN & FCL SHIP ---
-      const p3 = getStickyProgress(elS3);
-      // Phase 3A: 0.00 -> 0.52 (Train glides from top -420px down to +vh)
-      const railProg = clamp(p3 / 0.52, 0, 1);
-      const trainY = -420 + railProg * (vh + 520);
+      const railProgress = getStickyProgress(elS3);
+      const seaProgress = getStickyProgress(seaTrack);
+      // Phase 3A: rail is established first; then the train and its copy enter together.
+      const railProg = clamp((railProgress - 0.08) / 0.92, 0, 1);
+      const trainHeight = s3Train.offsetHeight;
+      // The clipped train starts 6% below the top of its image.
+      const trainY = -trainHeight + railProg * (vh + trainHeight * 0.94);
       s3Train.style.transform = `translate(-50%, ${trainY.toFixed(1)}px)`;
       // Follow the vehicle until the copy reaches its centred resting position.
       const mobileJourney = window.innerWidth < 768;
-      const railCopyY = Math.min(0, trainY - vh * (mobileJourney ? 0.21 : 0.20));
+      const railCopyY = Math.min(0, trainY + trainHeight * 0.5 - vh * (mobileJourney ? 0.51 : 0.50));
       s3RailCopy.style.transform = reduceJourneyMotion.matches ? '' : `translateY(${railCopyY.toFixed(1)}px)`;
+      s3RailCopy.style.opacity = smoothFade(railProgress / 0.16).toFixed(3);
 
-      // Phase 3B Crossfade around 0.48 -> 0.56
-      const seaAlpha = clamp((p3 - 0.47) / 0.09, 0, 1);
-      s3SeaScene.style.opacity = seaAlpha.toFixed(2);
-
-      // Phase 3B Ship glides TOP -> BOTTOM (0.50 -> 1.00)
-      const seaProg = clamp((p3 - 0.50) / 0.50, 0, 1);
+      // Reveal the bow with the first strip of sea, then sail through the pinned scene.
+      const seaEntry = clamp(1 - seaTrack.getBoundingClientRect().top / vh, 0, 1);
+      s3SeaCopy.style.opacity = smoothFade((seaEntry - 0.72) / 0.28).toFixed(3);
       const shipHeight = s3Ship.offsetHeight;
-      const shipY = -shipHeight + seaProg * (vh + shipHeight);
+      const bowStart = -shipHeight + vh * (mobileJourney ? 0.08 : 0.15);
+      const shipY = bowStart + seaEntry * vh * 0.86 + seaProgress * (vh * 0.14 - bowStart);
       s3Ship.style.transform = `translate(-50%, ${shipY.toFixed(1)}px)`;
       const seaCopyY = Math.min(0, shipY + shipHeight * 0.5 - vh * 0.5);
       s3SeaCopy.style.transform = reduceJourneyMotion.matches ? '' : `translateY(${seaCopyY.toFixed(1)}px)`;
 
       // Determine Active Scene for Chapter Dots & Dev HUD
-      const r2 = elS2.getBoundingClientRect();
-      const r3 = elS3.getBoundingClientRect();
-      const r4 = elS4.getBoundingClientRect();
       const r5 = elS5.getBoundingClientRect();
 
-      let activeChapter = 1;
-      let hudSceneName = 'Scene 1: Arctic Origin';
-      let hudProg = p1;
-      let hudCss = `forest: scale(${forestScale.toFixed(2)}) | ring: scale(${macroScale.toFixed(2)})`;
-      let hudTip = '💡 <b>หลักการฉากที่ 1:</b> วางรูป `.webp` 3 ชั้นในกรอบ `position: sticky; height: 100vh` แล้วคูณค่า `scrollProgress` เข้ากับ `scale()` เพื่อซูมจากป่ามุมสูง → กองซุง → วงปีไม้';
+      let activeChapter = comparisonTop <= vh * 0.5 ? 2 : 1;
+      let hudSceneName = comparisonTop <= vh * 0.5 ? 'Scene 2: Ring Comparison' : 'Scene 1: Arctic Origin';
+      let hudProg = ringProgress;
+      let hudCss = 'Normal scroll';
+      let hudTip = 'ภาพป่า กองขอนไม้ และหน้าตัดไม้เลื่อนต่อกันตามหน้าเว็บ';
+      if (comparisonTop <= vh * 0.5) {
+        hudCss = 'Ring rotation: ' + Math.round(turn * 120) + '°';
+        hudTip = 'หน้าตัดไม้ทั้งสองฝั่งหมุนพร้อมกันโดยเส้นแบ่งอยู่ตรงกลาง';
+      }
 
       if (r5.top < vh * 0.55) {
         activeChapter = 5;
@@ -1954,24 +1676,19 @@
         hudProg = 1;
         hudCss = 'IntersectionObserver -> Counter Up';
         hudTip = '💡 <b>หลักการฉากที่ 5:</b> ใช้ `IntersectionObserver` สั่งวิ่งตัวเลข 70+ ปี และ 200+ สาขาครั้งเดียวเมื่อไถมาถึง ไม่กินสเปกเครื่อง';
-      } else if (r4.top < vh * 0.55) {
+      } else if (elS4.getBoundingClientRect().top <= vh * 0.5) {
         activeChapter = 4;
         hudSceneName = `Scene 4: 4-Dock (#0${activeDockIndex + 1})`;
         hudProg = 1;
         hudCss = `Active Dock: 0${activeDockIndex + 1} | Open Showcase`;
         hudTip = '💡 <b>หลักการฉากที่ 4:</b> ไม่ซ่อนรูปบ้านใน Pop-up! กางห้องจริง + ปุ่มพิกัด `+` โชว์คู่แผ่นไม้ `.webp` พื้นหลังใสที่ลอยซ้อนทับการ์ดสเปกพิมพ์เขียว';
-      } else if (r3.top <= 40) {
+      } else if (elS3.getBoundingClientRect().top <= vh * 0.5) {
         activeChapter = 3;
-        hudSceneName = p3 < 0.5 ? 'Scene 3A: Arctic Train' : 'Scene 3B: FCL Cargo Ship';
-        hudProg = p3;
-        hudCss = p3 < 0.5 ? `train: translateY(${Math.round(trainY)}px)` : `ship: translateY(${Math.round(shipY)}px)`;
+        const onRail = seaTrack.getBoundingClientRect().top > vh * 0.5;
+        hudSceneName = onRail ? 'Scene 3A: Arctic Train' : 'Scene 3B: FCL Cargo Ship';
+        hudProg = onRail ? railProgress : seaProgress;
+        hudCss = onRail ? `train: translateY(${Math.round(trainY)}px)` : `ship: translateY(${Math.round(shipY)}px)`;
         hudTip = '💡 <b>หลักการฉากที่ 3:</b> ใช้รูปรถไฟและเรือมุมบน 90° (`.webp` พื้นใส) เลื่อนค่า `translateY` จากติดลบลงมาด้านล่าง ล้อทิศทางจากขั้วโลกเหนือสู่ไทย';
-      } else if (r2.top <= 40) {
-        activeChapter = 2;
-        hudSceneName = 'Scene 2: Ring Comparison';
-        hudProg = p2;
-        hudCss = 'Ring split: ' + manualSplitPct + '%';
-        hudTip = 'เลื่อนเพื่อแสดงกรอบข้อมูล หรือลากเส้นแบ่งเพื่อเทียบวงปีไม้';
       }
 
       ringNum.textContent = `0${Math.min(activeChapter, 4)}/04`;
@@ -2000,6 +1717,7 @@
       }
     }, { passive: true });
 
+    reduceJourneyMotion.addEventListener('change', onScrollFrame);
     window.addEventListener('resize', () => {
       resizeSnowCanvas();
       onScrollFrame();
@@ -2067,8 +1785,8 @@
               <p>ซ้อนรูป 3 ชั้นไว้กลางจอ เมื่อไถลงให้ขยาย <code class="text-amber-300">scale(1 → 2.4)</code> แล้วใช้แผ่นสีขาวจางๆ (<code class="text-amber-300">opacity: 0 → 0.55 → 0</code>) เป็นม่านหมอกหิมะกลบรอยต่อจังหวะเปลี่ยนภาพ</p>
             </div>
             <div class="bg-slate-800/80 border border-white/10 rounded-2xl p-4">
-              <div class="text-cyan-300 font-mono font-bold mb-1">ฉากที่ 2: สไลด์ครึ่งวงปีไม้สนนิวซีแลนด์จากด้านล่าง</div>
-              <p>ซีกซ้าย (สนรัสเซีย) ตรึงนิ่งอยู่กับที่ ซีกขวา (สนปลูก 20–30 ปี) ใช้ <code class="text-amber-300">clip-path: inset(0 0 0 50%)</code> และเลื่อน <code class="text-amber-300">translateY(105% → 0%)</code> ขึ้นมาประกบ จากนั้นเปิด <code class="text-amber-300">&lt;input type="range"&gt;</code> ให้ผู้ใช้ลากเทียบเองได้</p>
+              <div class="text-cyan-300 font-mono font-bold mb-1">ฉากที่ 2 การหมุนหน้าตัดไม้</div>
+              <p>แบ่งภาพซ้ายขวาเท่ากัน แล้วหมุนลายไม้ทั้งสองฝั่งตามเข็มนาฬิกาพร้อมกันตามระยะเลื่อนหน้า</p>
             </div>
           </div>`
       },
@@ -2305,11 +2023,6 @@ gsap.fromTo("#s3-train-vehicle",
 
     // The supplied prototype references initApp but does not define it.
     function initApp() {
-      const tight = { heartColor: '#bd8350', midColor: '#d9aa76', sapColor: '#ebc897', ringColor: 'rgba(108,58,28,.55)', ringWidth: 1, ringCount: 85, waviness: 3, showBrandStamp: true };
-      const wide = { heartColor: '#c39261', midColor: '#dfbd8d', sapColor: '#f0d7ad', ringColor: 'rgba(115,70,39,.55)', ringWidth: 2, ringCount: 18, waviness: 4 };
-      drawWoodCrossSection('hero-ring-canvas', tight);
-      drawWoodCrossSection('compare-arctic-canvas', tight);
-      drawWoodCrossSection('compare-nz-canvas', wide);
       selectDock(location.hash === '#dock-btn-2' ? 2 : 0);
       initStatCounters();
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) initSnowCanvas();

@@ -26,7 +26,7 @@ const titles = {
   teak:'ไม้สักไทย ไม้พื้น ปาร์เก้ และไม้กรุผนัง',
   catalog:'แคตตาล็อกราคาไม้สนและไม้สักสำหรับผู้รับเหมาและดีลเลอร์',
   services:'ขายส่งไม้สนและไม้สัก พร้อมคำนวณค่าจัดส่ง',
-  'company-profile':'ข้อมูลบริษัท สัก วู้ดเวิร์คส์ จำกัด',
+  about:'ประวัติและข้อมูลบริษัท สัก วู้ดเวิร์คส์ จำกัด',
   contact:'ติดต่อสาขาปทุมธานี จันทบุรี เชียงใหม่ และค้นหาตัวแทนจำหน่าย',
 };
 const images = { '':'forest', about:'logs', 'company-profile':'profile-warehouse', services:'truck', teak:'room-teak', products:'plank-pine', contact:'profile-showroom', pine:'forest-cold', blog:'room-teak', catalog:'warehouse' };
@@ -78,11 +78,17 @@ export const siteMetadata = {
       for (const {pathname} of pages) {
         const route = pathname.replace(/^\/|\/$/g,'');
         if (route.endsWith('.csv')) continue;
+        const clientRoutedContent = route === 'blog/read' || route === 'product';
         const privatePage = /^(account|cart|wix-test|404)(\/|$)/.test(route);
         const file = new URL(route === '404' ? '404.html' : route ? route+'/index.html' : 'index.html',dir);
         let html = await readFile(file,'utf8');
         html = html.replace('</head>','<link rel="icon" type="image/png" href="/brand/sak-logo.png"></head>');
-        if (privatePage || route==='map') { await writeFile(file,html); continue; }
+        if (clientRoutedContent) {
+          html = html.replace(/<meta[^>]*name="robots"[^>]*>/, '<meta name="robots" content="noindex,follow">');
+          await writeFile(file,html);
+          continue;
+        }
+        if (privatePage || route==='map' || route==='company-profile') { await writeFile(file,html); continue; }
         const base = slugs.get(route) || (route ? '/'+route+'/' : '/');
         html = html.replace(/href="\/(blog|products)\/([a-f0-9-]{36})\//g,(match,group,id)=> {
           const dest=slugs.get(group+'/'+id);

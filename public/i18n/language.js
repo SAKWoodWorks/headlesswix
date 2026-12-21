@@ -1,13 +1,13 @@
 import { localized } from './terms.js';
 
-const supported = ['th', 'en', 'ru'];
+const supported = ['th', 'en'];
 const pageLanguage = document.documentElement.lang;
 const alternates = new Map([...document.querySelectorAll('link[hreflang]')].map(link =>
   [link.hreflang, new URL(link.href).pathname]));
 const buttons = [...document.querySelectorAll('[data-language]')];
 const dropdown = document.querySelector('.site-languages details');
 const trigger = dropdown.querySelector('summary');
-const languageLabels = { th: 'เลือกภาษา: ไทย', en: 'Select language: English', ru: 'Выбор языка: Русский' };
+const languageLabels = { th: 'เลือกภาษา: ไทย', en: 'Select language: English' };
 
 function closeLanguages() {
   dropdown.open = false;
@@ -115,7 +115,7 @@ async function select(next, remember) {
     document.documentElement.lang = next;
     render(document.documentElement);
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === next)));
-    trigger.querySelector('.language-code').textContent = { th: 'ไทย', en: 'English', ru: 'Русский' }[next];
+    trigger.querySelector('.language-code').textContent = { th: 'ไทย', en: 'English' }[next];
     trigger.setAttribute('aria-label', languageLabels[next]);
     if (remember) {
       try { localStorage.setItem(storedKey,next); } catch {}
@@ -123,7 +123,7 @@ async function select(next, remember) {
     if (next !== 'th') observe();
   } catch {
     if (ticket !== request) return;
-    const messages = { th:'โหลดภาษาไม่สำเร็จ กรุณาลองอีกครั้ง', en:'Unable to load language. Please try again.', ru:'Не удалось загрузить язык. Попробуйте ещё раз.' };
+    const messages = { th:'โหลดภาษาไม่สำเร็จ กรุณาลองอีกครั้ง', en:'Unable to load language. Please try again.' };
     const status = document.querySelector('.language-status');
     if (status) status.textContent = messages[next];
   }
@@ -138,6 +138,6 @@ for (const button of buttons) {
 }
 let initial;
 try { initial = localStorage.getItem(storedKey); } catch {}
-if (pageLanguage === 'en' || pageLanguage === 'ru') {
+if (pageLanguage === 'en') {
   select(pageLanguage, false);
 } else if (supported.includes(initial) && initial !== 'th') select(initial, false);

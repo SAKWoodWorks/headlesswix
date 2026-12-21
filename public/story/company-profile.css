@@ -144,3 +144,7 @@
   .profile-columns { grid-template-columns: 1fr; gap: 18px; }
   .profile-band .profile-contact-inner { display: block; }
 }
+
+/* Company profile material additions */
+@media (min-width: 981px) { .profile-material-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 701px) { .profile-other-grid { grid-template-columns: minmax(0, 1fr); max-width: 960px; } .profile-other-grid article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } .profile-other-grid img { height: 280px; } }

@@ -27,10 +27,15 @@ const entries = [...document.querySelectorAll('.directory article')].map(card =>
     iconAnchor: isBranch ? [18, 18] : [8, 8]
   });
   const pin = L.marker(coords, { icon, title: name, alt: name, zIndexOffset: isBranch ? 1000 : 0 });
-  pin.on('add', () => pin.getElement().setAttribute('aria-label', name));
+  pin.on('add', () => {
+    const marker = pin.getElement();
+    marker.setAttribute('aria-label', name);
+    if (!isBranch) marker.setAttribute('translate', 'no');
+  });
   const popup = document.createElement('div');
   const title = document.createElement('strong');
   title.textContent = name;
+  if (!isBranch) title.setAttribute('translate', 'no');
   popup.append(title, document.createElement('br'), card.querySelector('a').cloneNode(true));
   pin.bindPopup(popup);
   const button = card.querySelector('button');

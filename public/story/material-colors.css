@@ -1,0 +1,12 @@
+:root {
+  --pine-blue: #164aa4;
+  --teak-deep: #072b31;
+  --teak-gold: #d1ae8b;
+  --teak-cream: #efede7;
+  --bamboo-green: #384631;
+  --bamboo-gold: #c0976c;
+  --bamboo-ink: #221f1f;
+}
+[data-brand="pine"] { --material-accent:var(--pine-blue); --material-detail:white; --material-tint:#f3f7ff }
+[data-brand="teak"] { --material-accent:var(--teak-deep); --material-detail:var(--teak-gold); --material-tint:var(--teak-cream) }
+[data-brand="bamboo"] { --material-accent:var(--bamboo-green); --material-detail:var(--bamboo-gold); --material-tint:#f3f4ef }

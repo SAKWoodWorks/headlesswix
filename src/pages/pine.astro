@@ -1,46 +1,9 @@
 ---
 import SiteFonts from '../components/SiteFonts.astro';
-import CatalogHelp from '../components/CatalogHelp.astro';
 import ActionBand from '../components/ActionBand.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import { pineCategories } from '../data/pine-categories';
-import details from '../data/product-details.json';
-const specs = new Map(details.products.map(item => [item.id, item]));
-function measurements(name: string, id: string) {
-  const dimensions = name.match(/(\d+(?:\.\d+)?)\s*(มม\.|ซม\.)\s*[x×]\s*(\d+(?:\.\d+)?)\s*(มม\.|ซม\.)\s*[x×]\s*(\d+(?:\.\d+)?)\s*(เมตร|ม\.|ซม\.)/i);
-  if (!dimensions) {
-    const widths = specs.get(id)?.options.find(option => option.name === 'กว้าง')?.choices
-      .filter(choice => /^\d+ซม\.$/.test(choice)).map(choice => parseInt(choice, 10) * 10);
-    return { 'data-width': widths?.join(',') };
-  }
-  return {
-    'data-thickness': Number((Number(dimensions[1]) * (dimensions[2] === 'ซม.' ? 10 : 1)).toFixed(3)),
-    'data-width': Number(dimensions[3]) * (dimensions[4] === 'ซม.' ? 10 : 1),
-    'data-length': Number(dimensions[5]) * (dimensions[6] === 'ซม.' ? 10 : 1000),
-  };
-}
-import catalog from '../data/products.json';
-const { products } = catalog;
-const categoryOrder = [
-  ['80ce5539-1913-6c16-1e87-f44a53ce32b9', 'ไม้แปรรูป'],
-  ['952f4d7d-83e8-62fc-509e-f1c312a446a0', 'ไม้ฝา'],
-  ['25fd91c7-6e46-4607-5990-648909d41809', 'ไม้โครง'],
-  ['9d443d3d-ac25-8d02-c990-20c0df61c508', 'ไม้พื้น'],
-  ['176c75b7-03a4-8621-af7d-68fa7dfd7b4a', 'ไม้ระแนง/ไม้กระดาน'],
-  ['2db46769-1ba8-e14a-e3bf-4dcf8a0a1b0e', 'ไม้บัว'],
-  ['fa72794b-e8d4-534e-71ce-9668b971e308', 'ไม้สนประสาน'],
-  ['625e6f2d-3783-22d8-ea4e-50077997fe76', 'OSB'],
-  ['c22857aa-e416-7598-211f-74235def3739', 'ประตู'],
-];
-const categories = categoryOrder.flatMap(([id, name]) => catalog.categories.some(category => category.id === id) ? [{ id, name }] : []);
-// Products assigned to multiple categories appear in each matching group.
-const groups = categories.map(category => ({
-  ...category,
-  products: products.filter(product => product.categories.includes(category.id)),
-}));
-const uncategorized = products.filter(product => !categories.some(category => product.categories.includes(category.id)));
-if (uncategorized.length) groups.push({ id: 'other', name: 'สินค้าอื่น ๆ', products: uncategorized });
+import LiveCatalog from '../components/storefront/LiveCatalog';
 ---
 <!doctype html>
 <html lang="th">
@@ -48,48 +11,73 @@ if (uncategorized.length) groups.push({ id: 'other', name: 'สินค้า�
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} />
-  <meta name="description" content="สำรวจสินค้าวัสดุไม้จาก SAK WoodWorks ค้นหาและเลือกดูตามหมวดหมู่" />
+  <meta name="description" content="ดูสินค้าไม้สนจากแคตตาล็อก Wix ของ SAK WoodWorks" />
   <title>สินค้าไม้สน | SAK WoodWorks</title>
   <SiteFonts />
-  <link rel="stylesheet" href="/story/products.css" /><link rel="stylesheet" href="/story/company-details.css" />
-  <script src="/story/products.js" defer></script>
+  <link rel="stylesheet" href="/story/products.css" />
+  <link rel="stylesheet" href="/story/company-details.css" />
+  <link rel="stylesheet" href="/story/live-data.css" />
 </head>
 <body>
   <a class="skip-link" href="#catalog">ข้ามไปยังรายการสินค้า</a>
   <SiteHeader current="pine" />
   <main>
     <section class="hero"><div class="hero-inner"><div class="hero-copy"><p class="breadcrumb"><a href="/">หน้าหลัก</a><span>/</span><a href="/products/">สินค้า</a><span>/</span>ไม้สน</p><p class="eyebrow">SAK WOODWORKS / PRODUCT COLLECTION</p><h1>ผลิตภัณฑ์ไม้สน</h1><p class="hero-description">สำรวจผลิตภัณฑ์ไม้สำหรับทุกไอเดีย<br />จากงานตกแต่งไปจนถึงงานก่อสร้าง</p><a class="hero-link" href="#catalog">เลือกดูสินค้าทั้งหมด <span>↓</span></a> <a class="hero-link" href="/russianpine/">ไม้สนจากรัสเซีย <span>→</span></a></div><div class="hero-aside"><span>วัสดุสำหรับทุกพื้นที่</span><strong>Live Materials<br />for Life.</strong></div></div></section>
-    <section class="material-details"><div class="material-details-wrap"><p class="material-details-kicker">PINE / MATERIAL GUIDE</p><h2>รู้จักไม้สนก่อนเลือกใช้</h2><div class="material-details-grid"><article><h3>ลักษณะและลวดลาย</h3><p>ไม้สนมีโทนสีอ่อนและลวดลายธรรมชาติ เหมาะกับงานที่ต้องการบรรยากาศเรียบง่ายและอบอุ่น</p></article><article><h3>การแปรรูป</h3><p>ผลิตภัณฑ์มีทั้งไม้แปรรูปและไม้ขึ้นรูป ควรเลือกขนาดและหน้าตัดให้เหมาะกับการติดตั้ง</p></article><article><h3>เลือกให้เหมาะกับงาน</h3><p>ใช้ได้ในงานตกแต่ง ผนัง ฝ้า เฟอร์นิเจอร์ และงานก่อสร้าง โดยงานภายนอกควรสอบถามชนิดไม้และการอัดน้ำยาที่เหมาะสม</p></article></div></div></section>
-    <section id="categories" class="pine-categories"><div class="pine-categories-inner"><p class="section-label">EXPLORE BY CATEGORY</p><h2>เลือกดูไม้สนตามหมวดหมู่</h2><p>เลือกประเภทสินค้าที่เหมาะกับงานของคุณ</p><div class="pine-category-grid">{pineCategories.map(category => { const items = products.filter(product => product.categories.includes(category.id)); return <a class="pine-category-card" href={`/pine/${category.slug}/`}>{items[0]?.image && <img src={items[0].image} alt="" loading="lazy" />}<div><h3>{category.name}</h3><span>{items.length} รายการ</span><b aria-hidden="true">↗</b></div></a>; })}</div></div></section>
+    <section class="material-details"><div class="material-details-wrap"><p class="material-details-kicker">SAK WOODWORKS / PINE MATERIAL GUIDE</p><h2>รู้จักไม้สนก่อนเลือกใช้</h2><div class="material-details-grid"><article><h3>ลักษณะและลวดลาย</h3><p>ไม้สนมีโทนสีอ่อนและลวดลายธรรมชาติ เหมาะกับงานที่ต้องการบรรยากาศเรียบง่ายและอบอุ่น</p></article><article><h3>อบแห้งและแปรรูป</h3><p>ไม้สนจากรัสเซียผ่านกระบวนการอบแห้งในเตาอุตสาหกรรมและไสเรียบตามรายการสินค้า ช่วยเตรียมวัสดุให้พร้อมสำหรับขั้นตอนติดตั้ง</p></article><article><h3>เลือกให้เหมาะกับงาน</h3><p>ใช้ได้ในงานตกแต่ง ผนัง ฝ้า เฟอร์นิเจอร์ และงานก่อสร้าง โดยงานภายนอกควรสอบถามชนิดไม้และการอัดน้ำยาที่เหมาะสม</p></article></div></div></section>
+    <section class="pine-benefits" aria-labelledby="pine-benefits-title">
+      <div class="benefits-inner">
+        <img src="/story/images/plank-pine.webp" width="1400" height="788" loading="lazy" alt="แผ่นไม้สนสีอ่อนที่เห็นลายไม้และตาไม้ชัดเจน" />
+        <div>
+          <h2 id="pine-benefits-title">ข้อดีของไม้สน</h2>
+          <ul>
+            <li>
+              <h3>น้ำหนักเบา ยกเข้าหน้างานสะดวก</h3>
+              <p>เมื่อเทียบกับไม้เนื้อแข็งหลายชนิดที่มีขนาดเท่ากัน ไม้สนมีน้ำหนักน้อยกว่า จึงยกและจัดแนวแผ่นได้ง่ายขึ้นเมื่อติดตั้งผนังหรือฝ้า</p>
+            </li>
+            <li>
+              <h3>ตัด เจาะ และขัดแต่งง่าย</h3>
+              <p>เนื้อไม้ค่อนข้างอ่อน จึงตัดเข้ามุมหรือเจาะรูประกอบได้สะดวก เหมาะกับงานทำชั้นวางของและเฟอร์นิเจอร์ให้พอดีกับพื้นที่</p>
+            </li>
+            <li>
+              <h3>เลือกโชว์ลายไม้หรือเปลี่ยนสีได้</h3>
+              <p>เคลือบใสเพื่อเน้นลายและตาไม้ หรือทาสีทึบให้เข้ากับห้อง หากต้องการย้อมสี ลองกับเศษไม้ก่อนเพราะแต่ละส่วนอาจดูดสีต่างกัน</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
     <section id="catalog" class="catalog"><div class="catalog-inner">
-      <div class="catalog-heading"><div><p class="section-label">OUR COLLECTION</p><h2>สินค้าไม้สน</h2><p>เลือกประเภทวัสดุหรือค้นหาสินค้าที่คุณต้องการ</p></div><span class="snapshot">ข้อมูลจาก Wix ณ 11 ธ.ค. 2569<br />ตรวจสอบรายละเอียดล่าสุดที่เว็บไซต์หลัก</span></div>
-      <div class="catalog-layout"><aside class="filters" aria-label="กรองสินค้าตามหมวด"><div class="filter-title"><h3>หมวดสินค้า</h3><span>{categories.length} หมวด</span></div><div class="category-list"><button class="category active" type="button" data-category="all" aria-pressed="true"><span>สินค้าทั้งหมด</span><b>{products.length}</b></button>{categories.map((category) => { const count=products.filter((product) => product.categories.includes(category.id)).length; return <button class="category" type="button" data-category={category.id} aria-pressed="false"><span>{category.name}</span><b>{count}</b></button>; })}</div><CatalogHelp /></aside>
-      <div class="results"><div class="toolbar"><div class="search-wrap"><label for="product-search">ค้นหาสินค้า</label><div class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="product-search" placeholder="ค้นหาชื่อสินค้า เช่น ไม้สน, OSB" autocomplete="off" /></div></div><p class="result-count" aria-live="polite">พบ <strong id="result-count">{products.length}</strong> รายการ</p></div>
-        <fieldset class="spec-filters">
-          <legend>กรองตามขนาดและราคาอ้างอิง</legend>
-          {['ความหนา (มม.)','ความกว้าง (มม.)','ความยาว (มม.)'].map((label, i) =>
-            <label>{label}<select data-spec={['thickness','width','length'][i]}><option value="">ทั้งหมด</option></select></label>)}
-          <label>ราคาต่ำสุด (บาท)<input type="number" min="0" id="min-price" /></label>
-          <label>ราคาสูงสุด (บาท)<input type="number" min="0" id="max-price" /></label>
-          <button type="button" id="clear-specs">ล้างตัวกรอง</button>
-        </fieldset>
-        <div class="product-grid" id="product-grid">{groups.map((group, groupIndex) => <>
-          {group.products.length > 0 && <div class="product-group-heading" data-group-heading={group.id}><h3>{group.name}</h3><span>{group.products.length} รายการ</span></div>}
-          {group.products.map((product, index) => <article class="product-card" {...measurements(product.name, product.id)} data-low={specs.get(product.id)?.price?.minValue?.amount} data-high={specs.get(product.id)?.price?.maxValue?.amount} data-id={product.id} data-group={group.id} data-name={product.name.toLocaleLowerCase('th')}><a class="product-image" href={`/products/${product.id}/`} aria-label={`ดูรายละเอียด ${product.name}`}><img src={product.image ?? ''} alt={product.name} width="600" height="600" loading={groupIndex === 0 && index < 6 ? 'eager' : 'lazy'} decoding="async" /></a><div class="product-info"><p class="product-category">{group.name}</p><h3><a href={`/products/${product.id}/`}>{product.name}</a></h3><p>{specs.get(product.id)?.price?.minValue?.formattedAmount}{specs.get(product.id)?.price?.minValue?.amount !== specs.get(product.id)?.price?.maxValue?.amount && " +"}</p><a class="product-link" href={`/products/${product.id}/`}>ดูรายละเอียด <span>↗</span></a></div></article>)}
-        </>)}</div>
-        <div class="empty" id="empty-state" hidden><h3>ไม่พบสินค้าที่ค้นหา</h3><p>ลองเปลี่ยนคำค้นหรือเลือกหมวดสินค้าอื่น</p><button type="button" id="reset-filters">ล้างตัวกรอง</button></div>
-      </div></div>
+      <div class="catalog-heading"><div><p class="section-label">OUR COLLECTION</p><h2>สินค้าไม้สน</h2><p>รายการ ราคา และสถานะสินค้าจาก Wix Store</p></div><span class="snapshot">ดึงข้อมูลล่าสุดเมื่อเปิดหน้านี้<br />ข้อมูลจาก Wix</span></div>
+      <LiveCatalog client:load />
     </div></section>
     <ActionBand variant="contact" />
   </main>
   <SiteFooter />
 </body>
 </html>
-
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const catalog = document.getElementById('catalog');
+  if (header && catalog) {
+    const syncHeaderHeight = () => {
+      catalog.style.setProperty('--pine-header-height', header.offsetHeight + 'px');
+    };
+    syncHeaderHeight();
+    new ResizeObserver(syncHeaderHeight).observe(header);
+  }
+</script>
 <style>
-  .pine-categories {background:#edf3fa;scroll-margin-top:90px}.pine-categories-inner {width:min(88%,1360px);margin:auto;padding:75px 0}.pine-categories h2 {font-size:clamp(28px,3vw,42px);margin:0}.pine-categories-inner > p:not(.section-label) {color:#667c92}.pine-category-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}.pine-category-card {background:white;border:1px solid #dce6f1;display:flex;align-items:center;min-width:0;transition:border-color .2s}.pine-category-card:hover {border-color:#094bcc}.pine-category-card img {width:105px;height:105px;object-fit:contain}.pine-category-card div {flex:1;padding:16px;position:relative}.pine-category-card h3 {font-size:16px;margin:0 0 5px}.pine-category-card span {font-size:12px;color:#667c92}.pine-category-card b {position:absolute;right:16px;top:16px;color:#094bcc}@media(max-width:767px){.pine-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pine-category-card{display:block}.pine-category-card img{width:100%;height:110px}.pine-category-card h3{font-size:14px}}@media(max-width:360px){.pine-category-grid{grid-template-columns:1fr}}
-  .spec-filters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;min-width:0;border:1px solid #c9d7e6;margin:0 0 24px;padding:16px}
-  .spec-filters label {display:grid;gap:6px;font-size:14px}
-  .spec-filters :is(input,select,button) {min-width:0;width:100%;padding:10px;border:1px solid #aec1d5;background:white;font:inherit}
-  .spec-filters button {align-self:end;color:#094bcc}
+  .pine-benefits { background:#edf4ff; color:#073178; padding:clamp(40px,5vw,76px) 0 }
+  .benefits-inner { width:min(88%,1200px); margin:auto; display:grid; grid-template-columns:4fr 5fr; align-items:center; gap:6% }
+  .pine-benefits img { width:100%; height:auto; mix-blend-mode:multiply }
+  .pine-benefits h2 { font-size:clamp(28px,3.5vw,44px); line-height:1.3; margin:0 0 24px }
+  .pine-benefits ul { margin:0; padding:0; list-style:none; display:grid; gap:20px }
+  .pine-benefits li { position:relative; padding-left:32px }
+  .pine-benefits li::before { content:'✓'; position:absolute; left:0; top:2px; width:22px; line-height:22px; border-radius:50%; text-align:center; color:white; background:#164aa4; font-size:14px }
+  .pine-benefits h3 { font-size:19px; line-height:1.45; margin:0 }
+  .pine-benefits p { margin:5px 0 0; color:#354e68; font-size:15px; line-height:1.75 }
+  @media(max-width:767px) {
+    .benefits-inner { grid-template-columns:1fr; gap:20px }
+    .pine-benefits img { max-width:310px; justify-self:center }
+  }
 </style>
