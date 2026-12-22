@@ -35,7 +35,11 @@ dropdown.addEventListener('toggle', () => {
 });
 const storedKey = 'sak-language';
 const attributes = ['placeholder', 'aria-label', 'title', 'alt', 'content'];
-const ignored = 'script,style,template,noscript,[translate="no"],[data-wix-content],code,pre';
+const isBlogPage = /^\/blog(?:\/|$)/.test(location.pathname);
+const ignored = [
+  'script', 'style', 'template', 'noscript', '[translate="no"]', '[data-wix-content]', 'code', 'pre',
+  ...(isBlogPage ? ['main', 'title', 'meta[name="description"]'] : []),
+].join(',');
 const originals = new WeakMap();
 const files = new Map();
 let language = 'th';
@@ -117,12 +121,14 @@ async function select(next, remember) {
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === next)));
     trigger.querySelector('.language-code').textContent = { th: 'ไทย', en: 'English', ru: 'Русский' }[next];
     trigger.setAttribute('aria-label', languageLabels[next]);
+    document.documentElement.removeAttribute('data-language-pending');
     if (remember) {
       try { localStorage.setItem(storedKey,next); } catch {}
     }
     if (next !== 'th') observe();
   } catch {
     if (ticket !== request) return;
+    document.documentElement.removeAttribute('data-language-pending');
     const messages = { th:'โหลดภาษาไม่สำเร็จ กรุณาลองอีกครั้ง', en:'Unable to load language. Please try again.', ru:'Не удалось загрузить язык. Попробуйте ещё раз.' };
     const status = document.querySelector('.language-status');
     if (status) status.textContent = messages[next];
