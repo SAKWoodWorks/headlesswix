@@ -1,5 +1,6 @@
 import { useProductDetail } from '../hooks/storefront/useProductDetail';
 import './shopping.css';
+import { languagePath } from '../i18n/paths';
 
 export default function Purchase({ id, slug }: { id: string; slug: string }) {
   const item = useProductDetail({ slug });
@@ -12,7 +13,7 @@ export default function Purchase({ id, slug }: { id: string; slug: string }) {
     if (!item.canAdd || item.adding) return;
     try {
       await item.add();
-      window.location.assign('/cart/');
+      window.location.assign(languagePath('/cart/'));
     } catch {
       // The product store publishes errors to the alert below.
     }

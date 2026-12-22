@@ -1,6 +1,5 @@
 ---
 import { materials } from '../data/materials';
-import { contact } from '../data/contact';
 const { current = '', home = false } = Astro.props;
 const aboutLinks = [
   ['/about/', 'ประวัติและข้อมูลบริษัท', 'about'],
@@ -9,7 +8,7 @@ const aboutLinks = [
 ];
 ---
 <div class="product-nav">
-  <a class="product-parent" href="/products/" aria-current={current === 'products' ? 'page' : undefined}>สินค้า</a>
+  <a class="product-parent" href="/products/" data-i18n-key="nav.products" aria-current={current === 'products' ? 'page' : undefined}>สินค้า</a>
   <details>
     <summary aria-label="เมนูย่อยสินค้า"><span aria-hidden="true">▾</span></summary>
     <div class="product-children material-menu">
@@ -26,7 +25,7 @@ const aboutLinks = [
   </details>
 </div>
 <div class={home ? "home-secondary-links" : "secondary-links"}>
-  <a href="/services/" aria-current={current === 'services' ? 'page' : undefined}>บริการขายส่ง</a>
+  <a href="/services/" data-i18n-key="nav.wholesale" aria-current={current === 'services' ? 'page' : undefined}>บริการขายส่ง</a>
   <details class="contact-nav about-nav">
     <summary>เกี่ยวกับเรา <span aria-hidden="true">▾</span></summary>
     <div class="product-children">
@@ -34,16 +33,10 @@ const aboutLinks = [
       <a href="/sak-woodworks-profile.pdf" download>ดาวน์โหลด Company Profile (PDF) ↓</a>
     </div>
   </details>
-  <a href="/blog/" aria-current={current === 'blog' ? 'page' : undefined}>บทความ</a>
+  <a href="/blog/" data-i18n-key="nav.blog" aria-current={current === 'blog' ? 'page' : undefined}>บทความ</a>
 </div>
 <div class="contact-catalog-links">
-    <details class="contact-nav">
-      <summary>ติดต่อเรา <span aria-hidden="true">▾</span></summary>
-      <div class="product-children">
-        <a href="/contact/" aria-current={current === 'contact' ? 'page' : undefined}>ติดต่อทุกสาขาและแผนที่</a>
-        <a href={contact.line} target="_blank" rel="noopener noreferrer">สอบถามผ่าน LINE ↗</a>
-      </div>
-    </details>
-    <a class="catalog-nav-link" href="/catalog/" aria-current={current === 'catalog' ? 'page' : undefined}>แคตตาล็อก</a>
-  </div>
+  <a href="/contact/" class="contact-nav-link" data-i18n-key="nav.contact" aria-current={current === 'contact' ? 'page' : undefined}>ติดต่อเรา</a>
+  <a class="catalog-nav-link" href="/catalog/" data-i18n-key="nav.catalog" aria-current={current === 'catalog' ? 'page' : undefined}>แคตตาล็อก</a>
+</div>
 <style>.secondary-links { display:contents }</style>

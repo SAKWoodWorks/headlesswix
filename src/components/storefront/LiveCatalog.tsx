@@ -42,8 +42,9 @@ export default function LiveCatalog({ initialCategoryId = null, showCategories =
       {showCategories && <aside className="filters" aria-label="กรองสินค้าตามหมวด">
         <div className="filter-title"><h3>หมวดสินค้า</h3><span>{categories.length} หมวด</span></div>
         <div className="category-list">
-          <button className={`category ${shop.activeCategoryId === null ? "active" : ""}`} type="button" aria-pressed={shop.activeCategoryId === null} onClick={() => shop.setActiveCategoryId(null)}><span>สินค้าทั้งหมด</span></button>
-          {categories.map((category) => <button key={category.id} className={`category ${shop.activeCategoryId === category.id ? "active" : ""}`} type="button" aria-pressed={shop.activeCategoryId === category.id} onClick={() => shop.setActiveCategoryId(category.id)}><span>{category.name}</span></button>)}
+          <a className={`category ${shop.activeCategoryId === null ? "active" : ""}`} href="/pine/#catalog" aria-current="page"><span>สินค้าทั้งหมด</span></a>
+          {pineCategories.map((category) => <a key={category.id} className="category" href={`/pine/${category.slug}/`}><span>{category.name}</span></a>)}
+          {shop.categories.filter(category => !pineGroups.some(pine => pine.id === category.id)).map(category => <button key={category.id} className={`category ${shop.activeCategoryId === category.id ? "active" : ""}`} type="button" aria-pressed={shop.activeCategoryId === category.id} onClick={() => shop.setActiveCategoryId(category.id)}><span>{category.name}</span></button>)}
         </div>
       </aside>}
       <div className="results">

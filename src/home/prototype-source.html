@@ -294,7 +294,7 @@
         <p class="mt-4 text-base sm:text-xl text-slate-100/95 max-w-2xl mx-auto font-light leading-relaxed" data-i18n="s1_sub1">
           จากป่าสนหิมะขั้วโลกเหนือแห่งรัสเซีย รากเหง้าความแกร่งของไม้สนโตช้า 80–150 ปี ที่ธรรมชาติสร้างขึ้นเพื่ออยู่คู่สถาปัตยกรรมชั่วลูกชั่วหลาน
         </p>
-        <a href="/products/" class="home-hero-product-link pointer-events-auto mx-auto mt-5 flex w-fit items-center justify-center gap-3 rounded-full border border-white/45 bg-slate-950/20 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/15">เลือกดูสินค้าไม้ของเรา <span aria-hidden="true">↗</span></a>
+        <a href="/products/" class="home-hero-product-link pointer-events-auto mx-auto mt-6 flex min-h-14 w-fit items-center justify-center gap-3 rounded-xl border border-amber-200 bg-amber-400 px-7 py-4 text-base font-bold text-slate-950 shadow-lg shadow-slate-950/30 transition hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-200">เลือกดูสินค้าไม้ของเรา <span aria-hidden="true">↗</span></a>
         <div class="mt-10 inline-flex flex-col items-center gap-2 text-white/80 text-xs font-mono">
           <div class="w-6 h-10 rounded-full border-2 border-white/50 flex justify-center p-1">
             <div class="w-1.5 h-2.5 rounded-full bg-amber-300 animate-bounce"></div>
@@ -905,10 +905,10 @@
         </div>
         <button onclick="closeContactModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center">✕</button>
       </div>
-      <form onsubmit="submitSampleForm(event)" class="mt-4 space-y-3.5 text-sm">
+      <form action="/api/lead" method="post" onsubmit="submitSampleForm(event)" class="mt-4 space-y-3.5 text-sm">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">กลุ่มไม้ที่สนใจ (เลือกได้ทันที)</label>
-          <select id="contact-wood-select" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 bg-white font-medium">
+          <select id="contact-wood-select" name="product" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 bg-white font-medium">
             <option>Northern Conifer — ไม้สนรัสเซียอบแห้ง S4S (sakww.com)</option>
             <option>Thai Teak — ไม้สักไทย อ.อ.ป. (sakwood.com)</option>
             <option>Fused Bamboo — ไม้ไผ่อัดความหนาแน่นสูงสำหรับภายนอก</option>
@@ -919,22 +919,23 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อ / บริษัท / สตูดิโอออกแบบ</label>
-            <input type="text" required placeholder="เช่น คุณวิศรุต / Studio Lanna" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5" />
+            <input type="text" name="name" required maxlength="90" autocomplete="name" placeholder="เช่น คุณวิศรุต / Studio Lanna" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">เบอร์โทร หรือ LINE ID</label>
-            <input type="text" required placeholder="08x-xxx-xxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5" />
+            <input type="text" name="contact" required maxlength="120" placeholder="08x-xxx-xxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5" />
           </div>
         </div>
         <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex items-center justify-between gap-3">
           <div class="text-xs text-emerald-950">
             <a href="{{SALES_LINE}}" target="_blank" rel="noopener noreferrer">เปิด LINE</a><br/>
-            <span class="font-mono">{{SALES_EMAIL}}</span> • <span class="font-mono">info@sakwood.com</span>
+            <span class="font-mono">{{SALES_EMAIL}}</span>
           </div>
           <button type="button" onclick="copyTextToClipboard('{{SALES_EMAIL}}', 'คัดลอกอีเมลฝ่ายขาย {{SALES_EMAIL}} แล้ว')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0">
             คัดลอกอีเมล
           </button>
         </div>
+        <label style="position:absolute;left:-10000px" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
         <button type="submit" class="w-full py-3 rounded-xl bg-slate-950 hover:bg-slate-800 text-amber-300 font-bold text-sm transition">
           ส่งคำขอชุดตัวอย่างไม้จริง →
         </button>
@@ -1569,10 +1570,10 @@
     }
 
     let lastHeadingOpacity;
-    function updateComparisonHeading(progress, holdProgress) {
-      // Reveal as the zoom settles, then fade in place before the panel slides under the menu.
-      const reveal = reduceJourneyMotion.matches ? 1 : smoothFade((progress - 0.86) / 0.12);
-      const opacity = reveal * (1 - smoothFade((holdProgress - 0.4) / 0.6));
+    function updateComparisonHeading(progress) {
+      // Reveal as the zoom settles, then fade during the final part before the train scene.
+      const reveal = reduceJourneyMotion.matches ? 1 : smoothFade((progress - 0.72) / 0.12);
+      const opacity = reveal * (1 - smoothFade((progress - 0.9) / 0.1));
       if (opacity === lastHeadingOpacity) return;
       comparisonHeading.style.opacity = opacity;
       lastHeadingOpacity = opacity;
@@ -1623,20 +1624,19 @@
 
       // Move the same log face from the stack into the comparison as the panels scroll.
       isScene1Visible = elS1.getBoundingClientRect().bottom > 0;
-      const {top: comparisonTop, height: sceneHeight} = comparison.getBoundingClientRect();
+      const {top: comparisonTop} = comparison.getBoundingClientRect();
       const panelHeight = comparisonPanel.offsetHeight;
       const catalogRect = dockCatalog.getBoundingClientRect();
       document.body.classList.toggle('dock-at-screen-edge', catalogRect.top < vh && catalogRect.bottom > vh - 96);
       const ringProgress = clamp(1 - comparisonTop / panelHeight, 0, 1);
-      const holdProgress = clamp(-comparisonTop / Math.max(1, sceneHeight - panelHeight), 0, 1);
       const turn = updateLogFace(ringProgress, panelHeight);
-      updateComparisonHeading(ringProgress, holdProgress);
+      updateComparisonHeading(ringProgress);
 
       // --- SCENE 3: TOP-TO-BOTTOM TRAIN & FCL SHIP ---
       const railProgress = getStickyProgress(elS3);
       const seaProgress = getStickyProgress(seaTrack);
-      // Phase 3A: rail is established first; then the train and its copy enter together.
-      const railProg = clamp((railProgress - 0.08) / 0.92, 0, 1);
+      // Start the train moving as soon as the rail scene enters the viewport.
+      const railProg = railProgress;
       const trainHeight = s3Train.offsetHeight;
       // The clipped train starts 6% below the top of its image.
       const trainY = -trainHeight + railProg * (vh + trainHeight * 0.94);
@@ -1917,11 +1917,36 @@ gsap.fromTo("#s3-train-vehicle",
       if (modal) modal.classList.add('hidden');
     }
 
-    function submitSampleForm(event) {
+    async function submitSampleForm(event) {
       event.preventDefault();
-      closeContactModal();
-      event.target.reset();
-      showToast('ส่งคำขอชุดตัวอย่างไม้จริงสำเร็จ! ทีมฝ่ายขาย SAK WoodWorks จะติดต่อกลับโดยเร็ว');
+      const form = event.currentTarget;
+      const submit = form.querySelector('button[type="submit"]');
+      const originalLabel = submit.textContent;
+      submit.disabled = true;
+      submit.textContent = 'กำลังส่งคำขอ…';
+      try {
+        const response = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'sample',
+            product: form.elements.namedItem('product').value,
+            name: form.elements.namedItem('name').value.trim(),
+            contact: form.elements.namedItem('contact').value.trim(),
+            website: form.elements.namedItem('website').value,
+          }),
+        });
+        const result = await response.json().catch(() => null);
+        if (!response.ok || result?.ok !== true) throw new Error(result?.message || 'ส่งคำขอไม่สำเร็จ');
+        closeContactModal();
+        form.reset();
+        showToast('ส่งคำขอถึงฝ่ายขายที่ info@sakww.com แล้วครับ');
+      } catch (error) {
+        showToast(error instanceof Error ? error.message + ' กรุณาลองอีกครั้ง หรือเปิด LINE ด้านล่าง' : 'ส่งไม่สำเร็จ กรุณาลองอีกครั้ง หรือเปิด LINE ด้านล่าง');
+      } finally {
+        submit.disabled = false;
+        submit.textContent = originalLabel;
+      }
     }
 
     // Safe iFrame-compatible clipboard copy using document.execCommand('copy')

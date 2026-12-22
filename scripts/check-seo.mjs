@@ -10,7 +10,7 @@ const canonical = new Set(), titles = new Set(), descriptions = new Set(), index
 const alternates = new Map();
 for(const file of readdirSync(dir,{recursive:true}).filter(file=>file.endsWith('.html'))) {
   const html=read(file);
-  if(/http-equiv="refresh"/i.test(html) || /^(?:404\.html|(?:cart|account|wix-test|product)[/\\]|blog[/\\]read[/\\])/.test(file)) continue;
+  if(/http-equiv="refresh"/i.test(html) || /^(?:404\.html|(?:(?:en|ru)[/\\])?(?:cart|account|wix-test|product)[/\\]|blog[/\\]read[/\\]|(?:en|ru)[/\\]blog[/\\][^/\\]+[/\\])/.test(file)) continue;
   const check=(name,pattern)=>{
     const values=[...html.matchAll(pattern)];
     if(values.length!==1 || !values[0]?.[1]) errors.push(file+' '+name);
@@ -19,9 +19,11 @@ for(const file of readdirSync(dir,{recursive:true}).filter(file=>file.endsWith('
   const url=check('canonical',/<link rel="canonical" href="([^"]*)"/g);
   const title=check('title',/<title[^>]*>(.*?)<\/title>/gs);
   const description=check('description',/<meta name="description" content="([^"]*)"/g);
+  const lang = html.match(/<html[^>]*\blang="([^"]+)"/)?.[1];
   for(const [set,value] of [[canonical,url],[titles,title],[descriptions,description]]) {
-    if(set.has(value)) errors.push(file+' duplicate '+value?.slice(0,60));
-    set.add(value);
+    const key = set === canonical ? value : lang + ':' + value;
+    if(set.has(key)) errors.push(file+' duplicate '+value?.slice(0,60));
+    set.add(key);
   }
   if(!url)continue;
   if(!html.includes('property="og:url" content="'+url+'"') || !html.includes('name="twitter:card"'))errors.push(file+' social metadata');

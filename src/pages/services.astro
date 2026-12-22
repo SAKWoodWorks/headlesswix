@@ -9,8 +9,7 @@ const ranges = {
   teak: { use:'พื้น ปาร์เก้ บันได และงานตกแต่ง', price:'/catalog/#teak-catalog' },
   bamboo: { use:'พื้นระเบียง ไม้ฝา และระแนงบังตา', price:'/fusedbamboo/#catalog' },
 };
-const dealerEmail = 'mailto:' + contact.email + '?subject=' + encodeURIComponent('สนใจเป็นตัวแทนจำหน่าย SAK WoodWorks') +
-  '&body=' + encodeURIComponent('สนใจรับสินค้าไปจำหน่าย ขอรายละเอียดราคาส่ง ยอดสั่งซื้อ และการจัดส่ง\nชื่อร้าน / บริษัท: \nจังหวัด: \nกลุ่มลูกค้า: \nสินค้าที่สนใจ: \nชื่อและเบอร์ติดต่อ: ');
+const dealerQuote = '/quote/?product=' + encodeURIComponent('สนใจสมัครเป็นตัวแทนจำหน่าย SAK WoodWorks');
 ---
 <!doctype html>
 <html lang="th">
@@ -86,7 +85,7 @@ const dealerEmail = 'mailto:' + contact.email + '?subject=' + encodeURIComponent
         </ul>
         <div class="trade-actions">
           <a class="trade-button" href={contact.line} target="_blank" rel="noopener noreferrer">คุยเรื่องสมัครดีลเลอร์ทาง LINE ↗</a>
-          <a href={dealerEmail}>ขอเงื่อนไขทางอีเมล ↗</a>
+          <a href={dealerQuote}>ขอเงื่อนไขทางอีเมล ↗</a>
         </div>
       </div>
     </section>

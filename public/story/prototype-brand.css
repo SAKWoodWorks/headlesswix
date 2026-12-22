@@ -20,7 +20,7 @@
 #s1-layer-logs::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#08243b24}
 #s1-layer-logs>svg,#s1-layer-logs>div{display:none}
 /* Keep the comparison still while the heading fades before the railway. */
-#scene-fiber { height:120vh; overflow-x:clip; }
+#scene-fiber { height:100vh; overflow-x:clip; }
 #s1-layer-macro-ring {
   padding:calc(var(--home-header-height,112px) + clamp(12px,2vh,24px)) clamp(14px,4vw,56px) 18px;
 }
@@ -110,6 +110,24 @@ header .home-top-nav {
   font-weight:500;
 }
 .home-menu-links > .contact-catalog-links { gap:8px }
+
+.home-hero-product-link { position:relative; }
+@media(prefers-reduced-motion:no-preference) {
+  .home-hero-product-link::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    box-shadow:0 0 0 3px #fcd34d;
+    pointer-events:none;
+    animation:home-product-pulse 2.8s ease-out infinite;
+  }
+  @keyframes home-product-pulse {
+    0% { opacity:.65; transform:scale(1); }
+    48%, 100% { opacity:0; transform:scale(1.10,1.28); }
+  }
+}
+
 @media (max-width:1000px) {
   .home-top-nav .home-menu-links { order:1; width:100%; margin:0; row-gap:4px }
   header .home-top-nav > div:last-child { margin-left:auto; width:auto }
@@ -159,7 +177,6 @@ header .home-top-nav {
 
 .home-top-nav .home-catalog-action { display:none }
 @media(max-width:1100px) {
-  .home-top-nav .home-products-action,
   .home-top-nav #main-menu-links .contact-catalog-links > .catalog-nav-link { display:none }
   .home-top-nav .home-catalog-action { display:flex; white-space:nowrap }
 }
@@ -205,8 +222,7 @@ header .home-top-nav {
   .story-progress { transform:scale(.8); }
 }
 
-.home-hero-product-link { text-decoration:none; text-shadow:0 1px 10px #071b32c7; }
-.home-hero-product-link:hover { color:#fff; }
+.home-hero-product-link { text-decoration:none; }
 
 /* Extend just the photos into the previous scene. The foreground stays in place. */
 #s1-layer-logs, #s1-macro-split-backdrop, #scene-journey > .sticky::before,
@@ -380,4 +396,16 @@ header .home-top-nav {
 @media(max-width:1200px) {
   .dock-at-screen-edge .story-progress,
   .dock-at-screen-edge .quick-contact:not([open]):not(:focus-within) { visibility:hidden; }
+}
+
+@media(orientation:landscape) and (max-height:480px) {
+  #s1-text-1 { top:clamp(112px,30vh,124px); transform:none; }
+  #s1-text-1 > div:first-child {
+    max-width:100%; flex-wrap:wrap; justify-content:center; gap:6px;
+    margin-bottom:8px; padding:5px 10px; font-size:10px; line-height:1.2;
+  }
+  #s1-text-1 h1 { font-size:clamp(28px,8vh,40px); line-height:1.08; margin:6px 0; }
+  #s1-text-1 [data-i18n="s1_sub1"] { margin-top:6px; font-size:13px; line-height:1.4; }
+  #s1-text-1 .home-hero-product-link { margin-top:10px; min-height:42px; padding:9px 18px; font-size:14px; }
+  #s1-text-1 > .mt-10 { display:none; }
 }

@@ -1,7 +1,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { posts, products, slugs, redirects, redirectRules } from './seo-routes.mjs';
+import { posts, products, slugs, redirects, redirectRules, localizedRoutes } from './seo-routes.mjs';
 import { branches, contact } from '../src/data/contact.ts';
-import { localizePage, languages, translatedRoutes } from './seo-languages.mjs';
+import { browserCatalog, localizePage, languages, localeUrl } from './seo-languages.mjs';
 
 const origin = new URL(process.env.PUBLIC_SITE_URL || 'https://www.sakwoodworks.com');
 const analyticsId = process.env.PUBLIC_GA4_ID;
@@ -75,20 +75,23 @@ export const siteMetadata = {
     'astro:build:done': async ({dir,pages}) => {
       const urls = [];
       const rules = redirectRules();
+      const routes = localizedRoutes(pages.map(({ pathname }) => pathname));
+      await mkdir(new URL('i18n/', dir), { recursive: true });
+      for (const lang of ['en', 'ru']) {
+        await writeFile(new URL('i18n/' + lang + '-runtime.json', dir), JSON.stringify({
+          ...browserCatalog(lang), routes: Object.fromEntries(routes),
+        }));
+      }
       for (const {pathname} of pages) {
         const route = pathname.replace(/^\/|\/$/g,'');
         if (route.endsWith('.csv')) continue;
         const clientRoutedContent = route === 'blog/read' || route === 'product';
-        const privatePage = /^(account|cart|wix-test|404)(\/|$)/.test(route);
+        const privatePage = /^(account|cart)(\/|$)/.test(route);
         const file = new URL(route === '404' ? '404.html' : route ? route+'/index.html' : 'index.html',dir);
         let html = await readFile(file,'utf8');
         html = html.replace('</head>','<link rel="icon" type="image/png" href="/brand/sak-logo.png"></head>');
-        if (clientRoutedContent) {
-          html = html.replace(/<meta[^>]*name="robots"[^>]*>/, '<meta name="robots" content="noindex,follow">');
-          await writeFile(file,html);
-          continue;
-        }
-        if (privatePage || route==='map' || route==='company-profile') { await writeFile(file,html); continue; }
+        if (['404', 'map', 'wix-test', 'company-profile', 'account/callback'].includes(route)) { await writeFile(file,html); continue; }
+        if (clientRoutedContent) html = html.replace(/<meta[^>]*name="robots"[^>]*>/, '<meta name="robots" content="noindex,follow">');
         const base = slugs.get(route) || (route ? '/'+route+'/' : '/');
         html = html.replace(/href="\/(blog|products)\/([a-f0-9-]{36})\//g,(match,group,id)=> {
           const dest=slugs.get(group+'/'+id);
@@ -105,12 +108,21 @@ export const siteMetadata = {
           route==='pine' ? 'เลือกไม้สนรัสเซียสำหรับงานโครงสร้าง พื้น ฝ้า และผนัง ดูขนาด ราคา รูปตัวอย่าง และเปรียบเทียบไม้สนแต่ละประเภทจาก SAK WoodWorks' :
           original || title+' ดูรายละเอียดและติดต่อทีมงาน SAK WoodWorks');
         const image=absolute(product?.image || post?.cover || post?.blocks.find(b=>b.image?.id)?.image?.url || '/story/images/'+(images[group]||'room-pine')+'.webp');
-        const langs=translatedRoutes.has(route)?languages:['th'];
+        const wixArticle = group === 'blog' && Boolean(id);
+        const langs = languages;
         for (const lang of langs) {
-          const path=lang==='th'?base:'/'+lang+base;
+          const path=localeUrl(lang,base);
           const url=absolute(path);
-          const localized=localizePage(lang,route,html,title,summary);
+          const localized=localizePage(lang,route,base,routes,html,title,summary);
           const name=localized.title, desc=localized.summary;
+          if (privatePage || clientRoutedContent || (wixArticle && lang !== 'th')) {
+            const output = wixArticle && lang !== 'th'
+              ? localized.html.replace(/<meta[^>]*name="robots"[^>]*>/, '<meta name="robots" content="noindex,follow">')
+                .replace('</head>', '<link rel="canonical" href="' + escape(absolute(base)) + '"></head>')
+              : localized.html;
+            await emit(dir,path,output);
+            continue;
+          }
           const tags=[
             '<link rel="canonical" href="'+escape(url)+'">',
             '<meta name="description" content="'+escape(desc)+'">',
@@ -122,7 +134,7 @@ export const siteMetadata = {
           if (/^G-[A-Z0-9]{6,16}$/.test(analyticsId || '')) {
             tags.push(`<script>if(location.origin===${JSON.stringify(origin.origin)}){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${analyticsId}');const analytics=document.createElement('script');analytics.async=true;analytics.src='https://www.googletagmanager.com/gtag/js?id=${analyticsId}';document.head.append(analytics)}</script>`);
           }
-          if(langs.length>1) for(const l of [...langs,'x-default']) tags.push('<link rel="alternate" hreflang="'+l+'" href="'+absolute(l==='th'||l==='x-default'?base:'/'+l+base)+'">');
+          if(!wixArticle) for(const l of [...langs,'x-default']) tags.push('<link rel="alternate" hreflang="'+l+'" href="'+absolute(localeUrl(l==='x-default'?'th':l,base))+'">');
           const output=localized.html.replace(meta,'').replace(/(<title[^>]*>).*?<\/title>/s,(_,opening)=>opening+escape(name)+'</title>').replace('</head>',()=>tags.join('\n')+'</head>');
           await emit(dir,path,output);
           if(!/<meta[^>]*name="robots"[^>]*noindex/i.test(output)) urls.push('<url><loc>'+escape(url)+'</loc></url>');

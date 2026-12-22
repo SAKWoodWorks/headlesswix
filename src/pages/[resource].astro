@@ -5,16 +5,10 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteFonts from '../components/SiteFonts.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { collection, projects } from '../data/customer-projects';
+import { resourcePages } from '../data/resource-pages';
 
 export function getStaticPaths() {
-  return Object.entries({
-    quote: 'ขอใบเสนอราคา',
-    portfolio: 'ผลงานลูกค้า',
-    faq: 'คำถามที่พบบ่อย',
-    downloads: 'ดาวน์โหลดเอกสาร',
-    privacy: 'นโยบายความเป็นส่วนตัว',
-    terms: 'เงื่อนไขการใช้บริการ',
-  }).map(([resource, title]) => ({ params: { resource }, props: { title } }));
+  return Object.entries(resourcePages).map(([resource, title]) => ({ params: { resource }, props: { title } }));
 }
 const { resource } = Astro.params;
 const { title } = Astro.props;
@@ -48,7 +42,7 @@ const { title } = Astro.props;
       {resource === 'privacy' && <article class="reading">
         <p>บริษัท สัก วู้ดเวิร์คส์ จำกัด ใช้ข้อมูลที่คุณให้เพื่อแนะนำสินค้า จัดทำใบเสนอราคา และดำเนินการตามคำสั่งซื้อ</p>
         <h2>การขอใบเสนอราคา</h2>
-        <p>แบบฟอร์มเตรียมชื่อ ช่องทางติดต่อ รายการไม้ และจังหวัดจัดส่งในเบราว์เซอร์ของคุณ ทีมงานจะได้รับข้อมูลเมื่อคุณส่งข้อความผ่านอีเมลหรือ LINE</p>
+        <p>แบบฟอร์มขอใบเสนอราคาและขอชุดตัวอย่างจะส่งชื่อ ช่องทางติดต่อ และรายละเอียดที่กรอกไปยังอีเมลฝ่ายขาย info@sakww.com ผ่านบริการส่งอีเมล เพื่อให้ทีมงานพิจารณาและติดต่อกลับ หากส่งไม่สำเร็จ คุณสามารถเลือกเปิดอีเมลหรือส่งข้อความผ่าน LINE ได้</p>
         <h2>บัญชี ตะกร้า และการชำระเงิน</h2>
         <p>เว็บไซต์บันทึกภาษาที่เลือกและข้อมูลเซสชันไว้ในเบราว์เซอร์ บริการของ Wix ใช้ข้อมูลเซสชันเพื่อเชื่อมบัญชีและตะกร้า และรับข้อมูลติดต่อกับที่อยู่จัดส่งเมื่อคุณกรอกที่หน้าชำระเงิน</p>
         <p>คุณล้างข้อมูลเว็บไซต์ได้ในการตั้งค่าเบราว์เซอร์ การล้างข้อมูลอาจทำให้ต้องเข้าสู่ระบบใหม่หรือเข้าถึงตะกร้าเดิมไม่ได้</p>
@@ -80,16 +74,17 @@ const { title } = Astro.props;
         <a href="/pine-prices.csv" download>ราคาอ้างอิงไม้สน (CSV) ↓</a>
         <a href="/catalog/">เปิดแคตตาล็อกราคาไม้สนและไม้สัก →</a>
       </div>}
-      {resource === 'quote' && <form id="request-quote" autocomplete="on">
+      {resource === 'quote' && <form id="request-quote" action="/api/lead" method="post" autocomplete="on">
         <a href="/privacy/">นโยบายความเป็นส่วนตัว</a>
-        <label>ชื่อผู้ติดต่อ<input required autocomplete="name" maxlength="90" /></label>
-        <label>เบอร์โทรหรืออีเมล<input required maxlength="100" /></label>
-        <label>ชนิดไม้ ขนาด และจำนวน<textarea required rows="4" maxlength="450"></textarea></label>
-        <label>จังหวัดจัดส่ง<input required maxlength="80" /></label>
-        <button type="submit">ตรวจสอบข้อความ</button>
+        <label>ชื่อผู้ติดต่อ<input name="name" required autocomplete="name" maxlength="90" /></label>
+        <label>เบอร์โทรหรืออีเมล<input name="contact" required maxlength="100" /></label>
+        <label>รายละเอียดสินค้า/คำขอ (ชนิดไม้ ขนาด จำนวน หรือคำถาม)<textarea name="details" required rows="4" maxlength="450"></textarea></label>
+        <label>จังหวัดจัดส่ง<input name="province" required maxlength="80" /></label>
+        <label class="form-trap" style="position:absolute;left:-10000px" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <button type="submit">ส่งคำขอถึงฝ่ายขาย</button>
         <div hidden id="preview">
           <textarea readonly rows="7" aria-label="ข้อความขอใบเสนอราคา"></textarea>
-          <p>เลือกส่งอีเมล หรือคัดลอกข้อความแล้ววางใน LINE</p>
+          <p>ระบบจะส่งคำขอให้ฝ่ายขายอัตโนมัติ หากส่งไม่สำเร็จใช้ตัวเลือกด้านล่าง</p>
           <a id="email">เปิดอีเมล</a>
           <button type="button" id="copy">คัดลอกข้อความ</button>
           <a href={contact.line}>เปิด LINE</a>
@@ -106,22 +101,49 @@ const { title } = Astro.props;
 
   const form = document.querySelector<HTMLFormElement>('#request-quote');
   if (form) {
-    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('label input,label textarea')];
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('label:not(.form-trap) input,label:not(.form-trap) textarea')];
     const preview = form.querySelector<HTMLElement>('#preview')!;
     const output = preview.querySelector('textarea')!;
     const status = preview.querySelector('p[role]')!;
     fields[2].value = new URLSearchParams(location.search).get('product')?.slice(0, 450) || '';
-    form.oninput = () => { preview.hidden = true; };
-    form.onsubmit = event => {
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    form.oninput = () => { preview.hidden = true; status.textContent = ''; };
+    form.onsubmit = async event => {
       event.preventDefault();
       const blank = fields.find(field => !field.value.trim());
       if (blank) { blank.value = ''; form.reportValidity(); return; }
       output.value = fields.map(field => field.labels?.[0].innerText.trim() + ': ' + field.value.trim()).join('\n');
       preview.querySelector<HTMLAnchorElement>('#email')!.href =
         'mailto:' + contact.email + '?subject=SAK%20WoodWorks%20Quote&body=' + encodeURIComponent(output.value);
-      status.textContent = '';
       preview.hidden = false;
       output.focus();
+      status.textContent = 'กำลังส่งคำขอถึงฝ่ายขาย…';
+      submit.disabled = true;
+      try {
+        const response = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'quote',
+            name: fields[0].value.trim(),
+            contact: fields[1].value.trim(),
+            details: fields[2].value.trim(),
+            province: fields[3].value.trim(),
+            website: form.elements.namedItem('website') instanceof HTMLInputElement
+              ? (form.elements.namedItem('website') as HTMLInputElement).value
+              : '',
+          }),
+        });
+        const result = await response.json().catch(() => null) as { ok?: boolean; message?: string } | null;
+        if (!response.ok || result?.ok !== true) throw new Error(result?.message || 'ส่งอีเมลไม่สำเร็จ');
+        status.textContent = 'ส่งคำขอถึงฝ่ายขายที่ ' + contact.email + ' แล้ว';
+      } catch (error) {
+        status.textContent = error instanceof Error
+          ? error.message + ' — สามารถเปิดอีเมลหรือคัดลอกข้อความส่งทาง LINE ได้'
+          : 'ส่งอีเมลไม่สำเร็จ — สามารถเปิดอีเมลหรือคัดลอกข้อความส่งทาง LINE ได้';
+      } finally {
+        submit.disabled = false;
+      }
     };
     preview.querySelector<HTMLButtonElement>('#copy')!.onclick = async () => {
       try {

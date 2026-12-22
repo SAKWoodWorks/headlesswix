@@ -23,6 +23,8 @@ header.fixed .contact-nav summary:hover { color:#fcd34d }
 .site-header nav .contact-nav a:not([aria-current=page]) { display:block }
 
 .contact-catalog-links { display:flex; align-items:center; gap:12px }
+.site-header nav a.contact-nav-link { display:block }
+.contact-nav-link { white-space:nowrap }
 header nav .contact-catalog-links > .catalog-nav-link {
   display:inline-flex;
   align-items:center;
@@ -69,13 +71,13 @@ header.fixed .site-languages summary { color:#f4f7fb }
   min-width:150px; padding:4px; background:white; border:1px solid #d6e0e9;
   border-radius:10px; box-shadow:0 6px 20px #132c4526;
 }
-.language-options button {
+.language-options a {
   display:flex; align-items:center; gap:10px; width:100%; min-height:40px; padding:6px 10px;
   font:inherit; color:#17365a; background:transparent; border:0; border-radius:6px; cursor:pointer;
 }
-.language-options button:hover,.language-options button[aria-pressed="true"] { background:#eaf0fb }
-.language-options button[aria-pressed="true"]::after { content:'✓'; margin-left:auto; color:#094bcc }
-.site-languages :is(summary,button):focus-visible { outline:2px solid #efa843; outline-offset:1px }
+.language-options a:hover,.language-options a[aria-current="page"] { background:#eaf0fb }
+.language-options a[aria-current="page"]::after { content:'✓'; margin-left:auto; color:#094bcc }
+.site-languages :is(summary,a):focus-visible { outline:2px solid #efa843; outline-offset:1px }
 .site-header .header-inner { flex-wrap:wrap; row-gap:4px }
 .site-header nav { flex-wrap:wrap }
 @media(max-width:767px) { .site-header .language-bar { width:90% } }
@@ -85,10 +87,8 @@ html[lang="en"] .catalog-table-wrap:before { content:'Scroll to see all prices �
 html[lang="ru"] .catalog-table-wrap:before { content:'Прокрутите таблицу, чтобы увидеть все цены →' }
 html[lang="en"] .teak-table-wrap:after { content:'Scroll to see all sizes and prices →' }
 html[lang="ru"] .teak-table-wrap:after { content:'Прокрутите таблицу, чтобы увидеть размеры и цены →' }
-.language-status:empty { display:none }
-.language-status:not(:empty) { position:absolute; top:100%; right:0; z-index:10; padding:8px; width:210px; white-space:normal; background:white; color:#17365a; font-size:12px }
 /* Compact language selector shared by the home and inner-page headers. */
-.site-languages summary{gap:7px;min-height:30px;padding:0 4px;font-size:12px;font-weight:600;letter-spacing:0;transition:opacity .2s}.site-languages summary:hover{opacity:.7}.site-languages summary::after{width:5px;height:5px;margin:-3px 2px 0 2px}.site-languages .language-globe{width:16px;height:16px;flex:none}.language-options{top:calc(100% + 6px);min-width:148px;padding:5px;border-color:#e3e8ee;border-radius:8px;box-shadow:0 8px 24px #132c4520}.language-options button{min-height:38px;gap:9px;padding:6px 10px;font-size:12px;font-weight:500}.language-options button[aria-pressed="true"]{font-weight:700}.site-languages summary:focus-visible{outline-offset:3px}
+.site-languages summary{gap:7px;min-height:30px;padding:0 4px;font-size:12px;font-weight:600;letter-spacing:0;transition:opacity .2s}.site-languages summary:hover{opacity:.7}.site-languages summary::after{width:5px;height:5px;margin:-3px 2px 0 2px}.site-languages .language-globe{width:16px;height:16px;flex:none}.language-options{top:calc(100% + 6px);min-width:148px;padding:5px;border-color:#e3e8ee;border-radius:8px;box-shadow:0 8px 24px #132c4520}.language-options a{min-height:38px;gap:9px;padding:6px 10px;font-size:12px;font-weight:500}.language-options a[aria-current="page"]{font-weight:700}.site-languages summary:focus-visible{outline-offset:3px}
 .header-account-actions{display:flex;align-items:center;gap:15px;margin-right:16px;pointer-events:auto}.header-account-link{display:inline-flex;align-items:center;gap:5px;position:relative;color:#193a58;font:600 12px/1.3 system-ui,sans-serif;text-decoration:none}.header-account-link svg{width:17px;height:17px;flex:none}.header-account-link:hover{opacity:.7}.header-cart-count{display:grid;place-items:center;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:#1554c0;color:white;font:700 10px/1 system-ui,sans-serif}.header-cart-count[hidden]{display:none}header.fixed .header-account-link{color:#f4f7fb}header.fixed .header-cart-count{background:#f3bd79;color:#193246}@media(max-width:480px){.header-account-actions{gap:12px;margin-right:12px}.header-account-link span{display:none}}
 
 .contact-nav .product-children {
@@ -156,11 +156,6 @@ body :is(a[href^="https://line.me/"], .line-sample):hover {
 body a[href^="https://lin.ee/"] img {
   filter: hue-rotate(42deg);
 }
-body .contact-nav a[href^="https://line.me/"] {
-  width: 100%;
-  padding: 7px 10px;
-}
-
 .mobile-nav-toggle { display:none }
 @media(max-width:1100px) {
   header :is(.home-top-nav,.header-inner):has(.mobile-nav-toggle) {

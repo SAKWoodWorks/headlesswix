@@ -45,6 +45,22 @@ for (const [to, paths] of Object.entries(oldPages)) {
 
 // Only redirect the slashless URL. The directory contains the actual page.
 const exactRedirects = new Map(['russianpine', 'fusedbamboo', 'bamboodecking', 'bamboocladding', 'bambooslats'].map(slug => ['/' + slug, '/' + slug + '/']));
+export function localizedRoutes(pathnames) {
+  const routes = new Map();
+  for (const pathname of pathnames) {
+    const route = pathname.replace(/^\/|\/$/g, '');
+    if (route.endsWith('.csv') || ['404', 'map', 'wix-test', 'company-profile', 'account/callback'].includes(route)) continue;
+    const path = route ? '/' + route + '/' : '/';
+    const canonical = slugs.get(route) || path;
+    routes.set(path, canonical);
+    routes.set(canonical, canonical);
+  }
+  for (const [from, to] of redirects) {
+    if (routes.has(to)) routes.set(from + '/', to);
+  }
+  return routes;
+}
+
 export function redirectRules() {
   return [...exactRedirects, ...redirects].flatMap(([from,to]) => (exactRedirects.has(from) ? [''] : ['', '/']).map(suffix =>
     encodeURI(from + suffix) + ' ' + encodeURI(to) + ' 301')).join('\n') + '\n';

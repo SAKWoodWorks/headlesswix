@@ -67,7 +67,7 @@ export default function LiveProductView({ slug: initialSlug = "", fallback = nul
     if (!detail.canAdd || detail.adding) return;
     try {
       await detail.add();
-      window.location.assign("/cart/");
+      window.location.assign(languagePath("/cart/"));
     } catch {
       // The store exposes the purchase error below.
     }
@@ -116,3 +116,4 @@ export default function LiveProductView({ slug: initialSlug = "", fallback = nul
   </div></main>;
 }
 
+import { languagePath } from '../../i18n/paths';

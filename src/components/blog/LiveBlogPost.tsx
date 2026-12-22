@@ -68,12 +68,12 @@ export default function LiveBlogPost({ initialSlug = "" }: { initialSlug?: strin
           <div className="article-head"><div className="article-narrow">
             <p className="article-breadcrumb"><a href="/">หน้าหลัก</a> / <a href="/blog/">บทความ</a></p>
             <p className="blog-kicker">SAK WOODWORKS JOURNAL</p>
-            <h1>{post.title}</h1>
+            <h1 translate="no">{post.title}</h1>
             <div className="article-meta"><time dateTime={post.dateISO}>{formatDate(post.dateISO)}</time>{post.minutesToRead > 0 && <span>อ่าน {post.minutesToRead} นาที</span>}</div>
           </div></div>
-          {post.coverUrl && <div className="article-cover"><img src={post.coverUrl} alt={post.coverAlt || post.title} width="1200" height="675" fetchPriority="high" /></div>}
+          {post.coverUrl && <div className="article-cover"><img src={post.coverUrl} alt={post.coverAlt || post.title} translate="no" width="1200" height="675" fetchPriority="high" /></div>}
           <div className="article-narrow article-content">
-            {post.bodyHtml ? <div dangerouslySetInnerHTML={{ __html: post.bodyHtml }} /> : post.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            {post.bodyHtml ? <div translate="no" dangerouslySetInnerHTML={{ __html: post.bodyHtml }} /> : post.paragraphs.map((paragraph, index) => <p translate="no" key={index}>{paragraph}</p>)}
             <aside className="article-note">บทความนี้มาจาก Wix Blog ข้อมูลและราคาที่กล่าวถึงอาจเปลี่ยนแปลงได้</aside>
             <a className="article-back" href="/blog/">← กลับไปบทความทั้งหมด</a>
           </div>
@@ -81,8 +81,8 @@ export default function LiveBlogPost({ initialSlug = "" }: { initialSlug?: strin
         {related.length > 0 && <section className="blog-section related"><div className="blog-wrap">
           <p className="blog-kicker">KEEP READING</p><h2>อ่านเรื่องอื่นต่อ<span>.</span></h2>
           <div className="blog-grid">{related.map((item) => <article className="blog-card" key={item.id}>
-            <a href={postHref(item)} className="blog-card-image" tabIndex={-1} aria-hidden="true">{item.coverUrl ? <img src={item.coverUrl} alt={item.coverAlt} loading="lazy" /> : <span>SAK<br />WOODWORKS</span>}</a>
-            <div className="blog-card-body"><h3><a href={postHref(item)}>{item.title}</a></h3><a className="blog-read" href={postHref(item)}>อ่านบทความ <span>↗</span></a></div>
+            <a href={postHref(item)} className="blog-card-image" tabIndex={-1} aria-hidden="true">{item.coverUrl ? <img src={item.coverUrl} alt={item.coverAlt} translate="no" loading="lazy" /> : <span>SAK<br />WOODWORKS</span>}</a>
+            <div className="blog-card-body"><h3><a href={postHref(item)}><span translate="no">{item.title}</span></a></h3><a className="blog-read" href={postHref(item)}>อ่านบทความ <span>↗</span></a></div>
           </article>)}</div>
         </div></section>}
       </main>

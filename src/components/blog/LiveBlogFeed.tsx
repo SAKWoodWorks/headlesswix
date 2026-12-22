@@ -85,12 +85,12 @@ export default function LiveBlogFeed() {
           {visiblePosts.map((post, index) => (
             <article className="blog-card" key={post.id}>
               <a href={postHref(post)} className="blog-card-image" tabIndex={-1} aria-hidden="true">
-                {post.coverUrl ? <img src={post.coverUrl} alt={post.coverAlt} loading={index < 6 ? "eager" : "lazy"} /> : <span>SAK<br />WOODWORKS</span>}
+                {post.coverUrl ? <img src={post.coverUrl} alt={post.coverAlt} translate="no" loading={index < 6 ? "eager" : "lazy"} /> : <span>SAK<br />WOODWORKS</span>}
               </a>
               <div className="blog-card-body">
                 <div className="blog-card-meta"><time dateTime={post.dateISO}>{formatDate(post.dateISO)}</time><span>{post.minutesToRead > 0 ? `${post.minutesToRead} นาที` : "JOURNAL"}</span></div>
-                <h3><a href={postHref(post)}>{post.title}</a></h3>
-                <p>{post.excerpt}</p>
+                <h3><a href={postHref(post)}><span translate="no">{post.title}</span></a></h3>
+                <p translate="no">{post.excerpt}</p>
                 <a className="blog-read" href={postHref(post)}>อ่านบทความ <span>↗</span></a>
               </div>
             </article>

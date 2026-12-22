@@ -1,149 +1,109 @@
 import { localized } from './terms.js';
 
-const supported = ['th', 'en', 'ru'];
-const pageLanguage = document.documentElement.lang;
-const alternates = new Map([...document.querySelectorAll('link[hreflang]')].map(link =>
-  [link.hreflang, new URL(link.href).pathname]));
-const buttons = [...document.querySelectorAll('[data-language]')];
-const dropdown = document.querySelector('.site-languages details');
-const trigger = dropdown.querySelector('summary');
-const languageLabels = { th: 'เลือกภาษา: ไทย', en: 'Select language: English', ru: 'Выберите язык: русский' };
-
-function closeLanguages() {
-  dropdown.open = false;
-  trigger.focus();
-}
-document.addEventListener('click', event => {
-  if (!dropdown.contains(event.target)) dropdown.open = false;
-});
-dropdown.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && dropdown.open) closeLanguages();
-});
-dropdown.addEventListener('focusout', event => {
-  if (event.relatedTarget && !dropdown.contains(event.relatedTarget)) dropdown.open = false;
-});
-dropdown.addEventListener('toggle', () => {
-  if (dropdown.open) {
-    const options = dropdown.querySelector('.language-options');
+const lang = document.documentElement.lang;
+const menu = document.querySelector('.site-languages details');
+if (menu) {
+  for (const link of menu.querySelectorAll('[data-language]')) {
+    link.search = location.search;
+    link.hash = location.hash;
+  }
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  menu.addEventListener('toggle', () => {
+    if (!menu.open) return;
+    const options = menu.querySelector('.language-options');
     options.style.left = '';
     options.style.right = '';
     if (options.getBoundingClientRect().left < 4) {
       options.style.left = '0';
       options.style.right = 'auto';
     }
-  }
-});
-const storedKey = 'sak-language';
-const attributes = ['placeholder', 'aria-label', 'title', 'alt', 'content'];
-const isBlogPage = /^\/blog(?:\/|$)/.test(location.pathname);
-const ignored = [
-  'script', 'style', 'template', 'noscript', '[translate="no"]', '[data-wix-content]', 'code', 'pre',
-  ...(isBlogPage ? ['main', 'title', 'meta[name="description"]'] : []),
-].join(',');
-const originals = new WeakMap();
-const files = new Map();
-let language = 'th';
-let dictionary = {};
-let request = 0;
-
-function file(path) {
-  if (!files.has(path)) {
-    files.set(path, fetch(path).then(response => {
-      if (!response.ok) throw new Error('Language file unavailable');
-      return response.json();
-    }).catch(error => { files.delete(path); throw error; }));
-  }
-  return files.get(path);
-}
-
-function renderValue(node, key, current, write) {
-  if (!current.trim()) return;
-  const history = originals.get(node) || new Map();
-  const previous = history.get(key);
-  const source = previous && current === previous.display ? previous.source : current;
-  const trimmed = source.trim().replace(/\s+/g, ' ');
-  const translation = language === 'th' ? trimmed : localized(trimmed, language, dictionary);
-  const display = translation === trimmed ? source : source.replace(source.trim(), () => translation);
-  history.set(key, { source, display });
-  originals.set(node, history);
-  if (display !== current) write(display);
-}
-
-function render(node) {
-  if (node.nodeType === Node.TEXT_NODE) {
-    if (node.parentElement && !node.parentElement.closest(ignored)) {
-      renderValue(node, 'text', node.data, value => { node.data = value; });
-    }
-    return;
-  }
-  if (!(node instanceof Element) || node.closest(ignored)) return;
-  for (const attr of attributes) {
-    if (attr === 'content' && !node.matches('meta[name="description"]')) continue;
-    if (node.hasAttribute(attr)) renderValue(node, attr, node.getAttribute(attr), value => node.setAttribute(attr, value));
-  }
-  for (const child of node.childNodes) render(child);
-}
-
-const observer = new MutationObserver(records => {
-  for (const record of records) {
-    if (record.type === 'childList') record.addedNodes.forEach(render);
-    else render(record.target);
-  }
-});
-function observe() {
-  observer.observe(document.documentElement, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:attributes});
-}
-
-async function select(next, remember) {
-  if (!supported.includes(next)) return;
-  if (remember && alternates.has(next)) {
-    try { localStorage.setItem(storedKey,next); } catch {}
-    const target = alternates.get(next);
-    if (target !== location.pathname) {
-      location.assign(target + location.search + location.hash);
-      return;
-    }
-  }
-  const ticket = ++request;
-  try {
-    let translations = {};
-    if (next !== 'th') {
-      const assets = [file('/i18n/' + next + '/site.json')];
-      if (location.pathname === '/' && next === 'en') assets.push(file('/i18n/home-en.json'));
-      translations = Object.assign({}, ...await Promise.all(assets));
-    }
-    if (ticket !== request) return;
-    observer.disconnect();
-    language = next;
-    dictionary = translations;
-    document.documentElement.lang = next;
-    render(document.documentElement);
-    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === next)));
-    trigger.querySelector('.language-code').textContent = { th: 'ไทย', en: 'English', ru: 'Русский' }[next];
-    trigger.setAttribute('aria-label', languageLabels[next]);
-    document.documentElement.removeAttribute('data-language-pending');
-    if (remember) {
-      try { localStorage.setItem(storedKey,next); } catch {}
-    }
-    if (next !== 'th') observe();
-  } catch {
-    if (ticket !== request) return;
-    document.documentElement.removeAttribute('data-language-pending');
-    const messages = { th:'โหลดภาษาไม่สำเร็จ กรุณาลองอีกครั้ง', en:'Unable to load language. Please try again.', ru:'Не удалось загрузить язык. Попробуйте ещё раз.' };
-    const status = document.querySelector('.language-status');
-    if (status) status.textContent = messages[next];
-  }
-}
-for (const button of buttons) {
-  button.addEventListener('click', () => {
-    const status = document.querySelector('.language-status');
-    if (status) status.textContent = '';
-    closeLanguages();
-    select(button.dataset.language, true);
   });
 }
-let initial;
-try { initial = localStorage.getItem(storedKey); } catch {}
-if (supported.includes(pageLanguage) && pageLanguage !== 'th') {
-  select(pageLanguage, false);
-} else if (supported.includes(initial) && initial !== 'th') select(initial, false);
+
+const liveRegions = [...document.querySelectorAll(
+  'astro-island, #delivery, #map, #matches, #wood-calculator',
+)];
+if (['en', 'ru'].includes(lang) && liveRegions.length) {
+  localizeLiveRegions().catch(error => console.warn('Live translations unavailable:', error));
+}
+
+async function localizeLiveRegions() {
+  const response = await fetch('/i18n/' + lang + '-runtime.json');
+  if (!response.ok) throw new Error('Language file unavailable');
+  const { sources, messages, routes } = await response.json();
+  const originals = new WeakMap();
+  const attributes = ['placeholder', 'aria-label', 'title', 'alt', 'href'];
+  const skipped = 'script,style,template,noscript,code,pre,[translate="no"],[data-wix-content]';
+
+  function translate(node, key, value, write) {
+    if (!value?.trim()) return;
+    const previous = originals.get(node)?.[key];
+    if (previous === value) return;
+    const source = value.trim().replace(/\s+/g, ' ');
+    const messageKey = Object.hasOwn(sources, source) ? sources[source] : undefined;
+    const translated = messages[messageKey] ?? localized(source, lang, {});
+    if (translated === source) return;
+    const output = value.replace(value.trim(), () => translated);
+    const seen = originals.get(node) ?? {};
+    seen[key] = output;
+    originals.set(node, seen);
+    write(output);
+  }
+
+  function translateLink(link) {
+    const href = link.getAttribute('href');
+    if (!href?.startsWith('/') || href.startsWith('//')) return;
+    const [, pathname, suffix] = href.match(/^([^?#]*)(.*)$/);
+    let path;
+    try { path = decodeURI(pathname); } catch { return; }
+    const canonical = routes[path.endsWith('/') ? path : path + '/'];
+    if (canonical) link.setAttribute('href', encodeURI('/' + lang + canonical) + suffix);
+  }
+
+  function render(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      if (node.parentElement && !node.parentElement.closest(skipped + ',[lang="th"]')) {
+        translate(node, 'text', node.data, output => { node.data = output; });
+      }
+      return;
+    }
+    if (!(node instanceof Element) || node.closest(skipped)) return;
+    if (node.matches('a[href]')) translateLink(node);
+    if (!node.closest('[lang="th"]')) {
+      for (const attr of attributes) {
+        if (attr === 'href' || !node.hasAttribute(attr)) continue;
+        translate(node, attr, node.getAttribute(attr), output => node.setAttribute(attr, output));
+      }
+    }
+    node.childNodes.forEach(render);
+  }
+
+  function observe(region) {
+    render(region);
+    const observer = new MutationObserver(records => {
+      for (const record of records) {
+        if (record.type === 'childList') record.addedNodes.forEach(render);
+        else render(record.target);
+      }
+    });
+    observer.observe(region, {
+      subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes,
+    });
+  }
+
+  for (const region of liveRegions) {
+    if (region.matches('astro-island[ssr]')) {
+      region.addEventListener('astro:hydrate', () => observe(region), { once: true });
+    } else {
+      observe(region);
+    }
+  }
+}

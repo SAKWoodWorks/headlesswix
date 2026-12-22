@@ -5,5 +5,9 @@ import { siteMetadata } from './scripts/site-metadata.mjs';
 
 export default defineConfig({
   integrations: [react(), siteMetadata],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    optimizeDeps: { entries: ['src/pages/**/*.astro'] },
+    server: { watch: { ignored: ['**/tmp/**'] } },
+  },
 });
