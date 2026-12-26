@@ -1,3 +1,157 @@
+.teak-card-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+  margin-top:40px;
+}
+.teak-card {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  color:var(--teak-deep);
+  background:#fff;
+  border:1px solid #dedbd2;
+}
+.teak-card:hover { border-color:#826247; }
+.teak-card:focus-visible,
+.teak-related a:focus-visible { outline:2px solid var(--teak-deep); outline-offset:3px; }
+.teak-card img {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:3/2;
+  object-fit:cover;
+}
+.teak-card-body { flex:1; display:flex; flex-direction:column; padding:20px; }
+.teak-card-body h3 { margin:0; font-size:20px; line-height:1.4; }
+.teak-card-body p { margin:8px 0 18px; color:#435b59; font-size:14px; line-height:1.65; }
+.teak-card-link { display:flex; justify-content:space-between; gap:12px; margin-top:auto; padding-top:14px; border-top:1px solid #e4dfd7; font-size:13px; font-weight:700; }
+.teak-card:hover .teak-card-link { text-decoration:underline; text-underline-offset:3px; }
+
+.teak-applications #teak-catalog,
+.teak-card { scroll-margin-top:136px; }
+.teak-detail-hero { padding:36px 0 clamp(48px,7vw,96px); }
+.teak-detail-breadcrumb {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 10px;
+  color:#435b59;
+  font-size:13px;
+  margin-bottom:28px;
+}
+.teak-detail-breadcrumb a:hover { text-decoration:underline; text-underline-offset:3px; }
+.teak-detail-layout {
+  display:grid;
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  align-items:center;
+  gap:clamp(24px,5vw,72px);
+}
+.teak-detail-layout img {
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:8px;
+}
+.teak-detail-copy h1 {
+  margin:0;
+  font-size:clamp(36px,5vw,72px);
+  line-height:1.15;
+  letter-spacing:-.035em;
+  overflow-wrap:anywhere;
+}
+.teak-detail-copy p { color:#435b59; font-size:16px; line-height:1.75; margin:16px 0 25px; }
+.teak-detail-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; }
+.teak-detail-quote { font-size:14px; font-weight:700; padding:8px 0; border-bottom:1px solid; }
+.teak-category-intro { padding:clamp(36px,6vw,76px) 0; background:#fff; }
+.teak-category-copy { max-width:720px; margin-inline:auto; }
+.teak-category-copy h2 {
+  margin:0 0 18px;
+  font-size:clamp(26px,3.2vw,44px);
+  line-height:1.3;
+  overflow-wrap:anywhere;
+}
+.teak-category-copy p {
+  margin:0;
+  color:#435b59;
+  font-size:16px;
+  line-height:1.85;
+  overflow-wrap:anywhere;
+}
+.teak-category-copy p + p { margin-top:14px; }
+.teak-catalog .teak-wrap { max-width:1080px; }
+.teak-table-wrap {
+  margin-top:24px;
+  overflow:hidden;
+  border:1px solid #e4dfd7;
+  border-radius:6px;
+  background:#fff;
+}
+.teak-table-wrap table {
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+}
+.teak-table-wrap th,
+.teak-table-wrap td {
+  padding:12px 16px;
+  border-bottom:1px solid #ebe7df;
+  color:#334c4b;
+  overflow-wrap:anywhere;
+  text-align:left;
+}
+.teak-table-wrap th { background:var(--teak-cream); font-weight:700; }
+.teak-table-wrap .teak-price { text-align:right; }
+.teak-table-wrap tbody tr:nth-child(even) { background:#faf9f6; }
+.teak-table-wrap tbody tr:last-child td { border-bottom:0; }
+.teak-related { margin-top:48px; }
+.teak-related h3 { margin:0 0 16px; font-size:21px; }
+.teak-related ul {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(158px,1fr));
+  gap:10px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.teak-related a {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  height:100%;
+  padding:12px;
+  background:#fff;
+  border:1px solid #dedbd2;
+  font-size:14px;
+  font-weight:700;
+}
+.teak-related a:hover { border-color:#826247; }
+@media(max-width:1050px) {
+  .teak-card-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:767px) {
+  .teak-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:28px; }
+  .teak-card-body { padding:16px; }
+  .teak-card-body h3 { font-size:18px; }
+  .teak-detail-hero { padding-top:24px; }
+  .teak-detail-layout { grid-template-columns:minmax(0,1fr); }
+  .teak-table-wrap table { font-size:12px; }
+  .teak-table-wrap th,
+  .teak-table-wrap td { padding:10px 6px; }
+}
+@media(max-width:500px) {
+  .teak-card-grid { grid-template-columns:1fr; }
+}
+
 main[data-brand="teak"] { color:var(--teak-deep); background:var(--teak-cream); }
-.teak-hero{position:relative;color:#fff;background:var(--teak-deep)}.teak-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgb(7 43 49 / 96%) 0%,rgb(7 43 49 / 85%) 42%,rgb(7 43 49 / 19%) 100%),url('/story/images/room-teak.webp') center/cover}.teak-hero-inner{position:relative;width:min(88%,1360px);min-height:610px;margin:auto;padding:40px 0 70px;display:flex;flex-direction:column;justify-content:space-between}.teak-breadcrumb{margin:0;color:var(--teak-cream);font-size:12px}.teak-breadcrumb span{padding:0 10px;color:var(--teak-gold)}.teak-kicker,.teak-label{font-size:11px;font-weight:700;letter-spacing:.12em}.teak-kicker{color:var(--teak-gold);margin:0 0 20px}.teak-hero-copy h1{font-size:clamp(60px,7vw,104px);line-height:1.15;letter-spacing:-.035em;margin:0}.teak-hero-copy h1 span{font-size:clamp(29px,3.5vw,50px)}.teak-hero-copy>p:not(.teak-kicker){font-size:15px;line-height:1.9;color:var(--teak-cream);margin:25px 0}.teak-hero-actions{display:flex;align-items:center;gap:30px}.teak-button{display:inline-flex;justify-content:space-between;gap:30px;align-items:center;padding:17px 20px;font-size:13px;font-weight:700}.teak-button-light{background:var(--teak-gold);color:var(--teak-deep)}.teak-text-link{font-size:13px;font-weight:700;border-bottom:1px solid white;padding:12px 0}.teak-hero-note{position:absolute;right:0;bottom:70px;display:grid;gap:10px}.teak-hero-note span{font-size:11px}.teak-hero-note strong{color:var(--teak-cream);font:400 27px/1.2 Georgia,serif}.teak-wrap{width:min(88%,1360px);margin:auto}.teak-intro{padding:120px 0;background:#faf9f6}.teak-intro-grid{display:grid;grid-template-columns:.6fr 1.3fr 1.05fr;gap:6%;align-items:center}.teak-index{color:var(--teak-deep);font-size:13px;font-weight:700}.teak-index span{color:#526461;font-weight:400;margin-left:10px}.teak-label{color:var(--teak-deep);margin:0 0 18px}.teak-intro h2,.teak-app-heading h2,.teak-space h2,.teak-cta h2{font-size:clamp(34px,4vw,58px);line-height:1.3;letter-spacing:-.025em;margin:0}.teak-intro-copy>p:not(.teak-label),.teak-app-heading>p,.teak-space-copy>p:not(.teak-label){max-width:450px;font-size:14px;line-height:2;color:#435b59;margin:24px 0 0}.teak-sample{position:relative;margin:0;background:#fff;border-radius:180px 180px 0 0;overflow:hidden;min-height:430px;display:grid;place-items:center}.teak-sample img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;mix-blend-mode:multiply}.teak-sample figcaption{position:absolute;bottom:15px;left:18px;font-size:11px;color:#526461}.teak-applications{padding:110px 0;background:var(--teak-cream);scroll-margin-top:82px}.teak-app-heading{display:flex;justify-content:space-between;align-items:end;gap:30px}.teak-app-heading h2{margin-top:30px}.teak-card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:50px}.teak-card{display:flex;flex-direction:column;min-height:270px;padding:26px;background:white;border:1px solid #dedbd2}.teak-card>span{font-size:10px;color:#805936;font-weight:700;letter-spacing:.06em}.teak-card h3{font-size:19px;margin:28px 0 12px}.teak-card p{font-size:13px;line-height:1.85;color:#435b59;margin:0 0 25px}.teak-card a{border-top:1px solid #e4dfd7;padding-top:15px;margin-top:auto;font-size:12px;color:var(--teak-deep);font-weight:700}.teak-availability{font-size:11px;color:#506361;line-height:1.8;margin:18px 0 0}.teak-space{display:grid;grid-template-columns:1.2fr 1fr;min-height:540px;background:#fff}.teak-space-image{min-height:480px;background:url('/story/images/room-teak.webp') center/cover}.teak-space-copy{padding:100px 12%;align-self:center}.teak-space-copy a{display:inline-flex;gap:40px;justify-content:space-between;background:var(--teak-deep);color:#fff;padding:17px 20px;font-size:13px;font-weight:700;margin-top:30px}.teak-cta{background:var(--teak-deep);color:white;padding:75px 6%;display:flex;align-items:end;justify-content:space-between;gap:30px}.teak-cta p{color:var(--teak-gold);font-size:11px;letter-spacing:.1em;font-weight:700;margin:0 0 18px}.teak-cta h2{font-size:clamp(30px,3.6vw,52px)}.teak-cta span{display:block;margin-top:20px;font-size:13px;line-height:1.8;color:var(--teak-cream)}.teak-cta>a{flex:none;background:var(--teak-gold);color:var(--teak-deep);font-size:13px;font-weight:700;padding:17px 20px}@media(max-width:1050px){.teak-intro-grid{grid-template-columns:1fr 1fr}.teak-intro-grid .teak-index{grid-column:1/-1}.teak-card-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:767px){.teak-hero-inner{min-height:530px;padding:30px 0 50px}.teak-hero:before{background:linear-gradient(90deg,rgb(7 43 49 / 94%),rgb(7 43 49 / 53%)),url('/story/images/room-teak.webp') center/cover}.teak-hero-copy h1{font-size:62px}.teak-hero-copy h1 span{font-size:28px}.teak-hero-copy>p:not(.teak-kicker){font-size:13px}.teak-hero-actions{gap:16px;flex-wrap:wrap}.teak-hero-note{display:none}.teak-intro,.teak-applications{padding:75px 0}.teak-intro-grid{display:block}.teak-intro-copy{margin-top:28px}.teak-sample{margin-top:35px;min-height:330px;border-radius:140px 140px 0 0}.teak-app-heading{display:block}.teak-app-heading>p{margin-top:18px}.teak-card-grid{gap:10px;margin-top:32px}.teak-card{min-height:250px;padding:18px}.teak-card h3{font-size:16px;margin:22px 0 10px}.teak-card p{font-size:12px}.teak-space{grid-template-columns:1fr}.teak-space-image{min-height:300px}.teak-space-copy{padding:60px 6%}.teak-cta{display:block;padding:60px 6%}.teak-cta>a{display:inline-block;margin-top:25px}}@media(max-width:350px){.teak-card-grid{grid-template-columns:1fr}.teak-card{min-height:200px}}
-.teak-catalog{padding:110px 0;background:#faf9f6;scroll-margin-top:82px}.teak-catalog-heading{display:flex;align-items:end;justify-content:space-between;gap:25px}.teak-catalog-heading h2{font-size:clamp(34px,4vw,52px);margin:25px 0 12px}.teak-catalog-heading p{font-size:14px;color:#435b59;margin:0}.teak-catalog-heading>span{text-align:right;font-size:11px;line-height:1.8;color:#506361}.teak-collections{margin-top:40px;border-top:1px solid #d5d4ca}.teak-collection{border-bottom:1px solid #d5d4ca;scroll-margin-top:95px}.teak-collection summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 8px;cursor:pointer;list-style:none;font-size:16px;font-weight:700}.teak-collection summary::-webkit-details-marker{display:none}.teak-collection summary small{display:inline-block;color:#536865;font-weight:400;font-size:11px;margin-left:14px}.teak-collection summary b{color:var(--teak-deep);font-size:24px;font-weight:400}.teak-collection[open] summary b{transform:rotate(45deg)}.teak-table-wrap{overflow-x:auto;margin-bottom:24px;background:white;border:1px solid #dedbd2}.teak-table-wrap table{width:100%;border-collapse:collapse;min-width:680px;text-align:left;font-size:13px}.teak-table-wrap th,.teak-table-wrap td{padding:14px 18px;border-bottom:1px solid #ebe7df}.teak-table-wrap th{font-size:11px;color:#425957;background:var(--teak-cream)}.teak-table-wrap td{color:#334c4b}.teak-table-wrap tbody tr:last-child td{border-bottom:0}.teak-catalog-note{font-size:12px;line-height:1.8;color:#506361;margin:24px 0 0}.teak-catalog-note a{color:var(--teak-deep);font-weight:700}@media(max-width:767px){.teak-catalog{padding:75px 0}.teak-catalog-heading{display:block}.teak-catalog-heading>span{display:block;text-align:left;margin-top:16px}.teak-collections{margin-top:25px}.teak-collection summary{font-size:14px}.teak-table-wrap:after{content:'เลื่อนซ้าย–ขวาเพื่อดูข้อมูลเพิ่มเติม';display:block;padding:10px 14px;font-size:11px;color:#526461}}
+.teak-hero{position:relative;color:#fff;background:var(--teak-deep)}.teak-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgb(7 43 49 / 96%) 0%,rgb(7 43 49 / 85%) 42%,rgb(7 43 49 / 19%) 100%),url('/story/images/room-teak.webp') center/cover}.teak-hero-inner{position:relative;width:min(88%,1360px);min-height:610px;margin:auto;padding:40px 0 70px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,224px);grid-template-rows:auto 1fr;align-items:end;gap:24px clamp(20px,4vw,64px)}.teak-breadcrumb{grid-column:1/-1;margin:0;color:var(--teak-cream);font-size:12px}.teak-breadcrumb span{padding:0 10px;color:var(--teak-gold)}.teak-kicker,.teak-label{font-size:11px;font-weight:700;letter-spacing:.12em}.teak-kicker{color:var(--teak-gold);margin:0 0 20px}.teak-hero-copy h1{font-size:clamp(60px,7vw,104px);line-height:1.15;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere}.teak-hero-copy h1 span{display:block;margin-top:10px;font-size:clamp(29px,3.5vw,50px);line-height:1.25}.teak-hero-copy>p:not(.teak-kicker){font-size:15px;line-height:1.9;color:var(--teak-cream);margin:25px 0}.teak-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px}.teak-button{display:inline-flex;justify-content:space-between;gap:30px;align-items:center;padding:17px 20px;font-size:13px;font-weight:700}.teak-button-light{background:var(--teak-gold);color:var(--teak-deep)}.teak-text-link{font-size:13px;font-weight:700;border-bottom:1px solid white;padding:12px 0}.teak-hero-note{justify-self:end;display:grid;gap:8px;text-align:right;overflow-wrap:anywhere}.teak-hero-note span{font-size:11px}.teak-hero-note strong{color:var(--teak-cream);font:400 27px/1.2 Georgia,serif}.teak-wrap{width:min(88%,1360px);margin:auto}.teak-intro{padding:120px 0;background:#faf9f6}.teak-intro-grid{display:grid;grid-template-columns:.6fr 1.3fr 1.05fr;gap:6%;align-items:center}.teak-index{color:var(--teak-deep);font-size:13px;font-weight:700}.teak-index span{color:#526461;font-weight:400;margin-left:10px}.teak-label{color:var(--teak-deep);margin:0 0 18px}.teak-intro h2,.teak-app-heading h2,.teak-space h2,.teak-cta h2{font-size:clamp(34px,4vw,58px);line-height:1.3;letter-spacing:-.025em;margin:0}.teak-intro-copy>p:not(.teak-label),.teak-app-heading>p,.teak-space-copy>p:not(.teak-label){max-width:450px;font-size:14px;line-height:2;color:#435b59;margin:24px 0 0}.teak-sample{position:relative;margin:0;background:#fff;border-radius:180px 180px 0 0;overflow:hidden;min-height:430px;display:grid;place-items:center}.teak-sample img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;mix-blend-mode:multiply}.teak-sample figcaption{position:absolute;bottom:15px;left:18px;font-size:11px;color:#526461}.teak-applications{padding:110px 0;background:var(--teak-cream);scroll-margin-top:82px}.teak-app-heading{display:flex;justify-content:space-between;align-items:end;gap:30px}.teak-availability{font-size:11px;color:#506361;line-height:1.8;margin:18px 0 0}.teak-space{display:grid;grid-template-columns:1.2fr 1fr;min-height:540px;background:#fff}.teak-space-image{min-height:480px;background:url('/story/images/room-teak.webp') center/cover}.teak-space-copy{padding:100px 12%;align-self:center}.teak-space-copy a{display:inline-flex;gap:40px;justify-content:space-between;background:var(--teak-deep);color:#fff;padding:17px 20px;font-size:13px;font-weight:700;margin-top:30px}.teak-cta{background:var(--teak-deep);color:white;padding:75px 6%;display:flex;align-items:end;justify-content:space-between;gap:30px}.teak-cta p{color:var(--teak-gold);font-size:11px;letter-spacing:.1em;font-weight:700;margin:0 0 18px}.teak-cta h2{font-size:clamp(30px,3.6vw,52px)}.teak-cta span{display:block;margin-top:20px;font-size:13px;line-height:1.8;color:var(--teak-cream)}.teak-cta>a{flex:none;background:var(--teak-gold);color:var(--teak-deep);font-size:13px;font-weight:700;padding:17px 20px}@media(max-width:1050px){.teak-intro-grid{grid-template-columns:1fr 1fr}.teak-intro-grid .teak-index{grid-column:1/-1}}@media(max-width:767px){.teak-hero-inner{min-height:530px;padding:30px 0 50px;grid-template-columns:minmax(0,1fr)}.teak-hero:before{background:linear-gradient(90deg,rgb(7 43 49 / 94%),rgb(7 43 49 / 53%)),url('/story/images/room-teak.webp') center/cover}.teak-hero-copy h1{font-size:62px}.teak-hero-copy h1 span{font-size:28px}.teak-hero-copy>p:not(.teak-kicker){font-size:13px}.teak-hero-actions{gap:16px}.teak-hero-note{display:none}.teak-intro,.teak-applications{padding:75px 0}.teak-intro-grid{display:block}.teak-intro-copy{margin-top:28px}.teak-sample{margin-top:35px;min-height:330px;border-radius:140px 140px 0 0}.teak-app-heading{display:block}.teak-app-heading>p{margin-top:18px}.teak-space{grid-template-columns:1fr}.teak-space-image{min-height:300px}.teak-space-copy{padding:60px 6%}.teak-cta{display:block;padding:60px 6%}.teak-cta>a{display:inline-block;margin-top:25px}}
+.teak-catalog{padding:88px 0;background:#faf9f6;scroll-margin-top:82px}.teak-catalog-heading{display:flex;align-items:end;justify-content:space-between;gap:25px}.teak-catalog-heading h2{min-width:0;font-size:clamp(34px,4vw,52px);line-height:1.3;margin:0;overflow-wrap:anywhere}.teak-catalog-heading>span{text-align:right;font-size:11px;line-height:1.8;color:#506361}.teak-catalog-note{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;font-size:12px;line-height:1.8;color:#506361;margin:24px 0 0}.teak-catalog-note span{min-width:0;overflow-wrap:anywhere}.teak-catalog-note a{color:var(--teak-deep);font-weight:700}@media(max-width:767px){.teak-catalog{padding:60px 0}.teak-catalog-heading{display:block}.teak-catalog-heading>span{display:block;text-align:left;margin-top:16px}}
+
+.teak-space h2 { font-size:clamp(27px,4vw,58px); overflow-wrap:anywhere; }
+.quick-contact.teak-table-in-view:not([open]):not(:focus-within) { visibility:hidden; }
+@media(max-width:767px) {
+  .teak-catalog-heading h2 { font-size:clamp(27px,8.5vw,34px); }
+}

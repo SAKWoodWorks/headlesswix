@@ -32,7 +32,7 @@ export function browserCatalog(lang) {
 }
 
 export function localizePage(lang, route, path, routes, html, title, summary) {
-  const wixArticle = route.startsWith('blog/');
+  const wixArticle = route.startsWith('blog/') && !route.startsWith('blog/categories/');
   const blogIndex = route === 'blog';
   const branding = ' | SAK WoodWorks';
   const document = parse(html);

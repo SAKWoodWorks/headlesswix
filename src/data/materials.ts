@@ -1,6 +1,6 @@
 import { pineCategories } from './pine-categories';
 import { bambooCategories } from './bamboo';
-import teak from './teak-cms.json';
+import { teakCategories } from './teak-categories';
 
 export const materials = [
   {
@@ -9,7 +9,7 @@ export const materials = [
   },
   {
     key: 'teak', name: 'ไม้สัก', brand: 'sakwood', href: '/teak/', image: 'room-teak.webp',
-    categories: teak.collections.map(({ label, id }) => ({ name: label, href: '/teak/#' + id })),
+    categories: teakCategories.map(({ label, href }) => ({ name: label, href })),
   },
   {
     key: 'bamboo', name: 'ไม้ไผ่', brand: 'Fused Bamboo', href: '/fusedbamboo/', image: 'room-bamboo.webp',

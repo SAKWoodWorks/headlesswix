@@ -1,0 +1,127 @@
+---
+import SiteFonts from '../components/SiteFonts.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { productGroups, roomProducts, surfaces } from '../data/room-planner';
+import catalog from '../data/products.json';
+import th from '../i18n/th.json';
+import en from '../i18n/en.json';
+import ru from '../i18n/ru.json';
+
+const scopedCopy = (dictionary: Record<string, string>) =>
+  Object.fromEntries(Object.entries(dictionary).filter(([key]) => key.startsWith('room.')).map(([key, value]) => [key.slice(5), value]));
+const copy = { th: scopedCopy(th), en: scopedCopy(en), ru: scopedCopy(ru) };
+const productHrefs = Object.fromEntries(roomProducts.map(({ key, wixId }) => {
+  const item = catalog.products.find(product => product.id === wixId);
+  if (!item) throw Error('Missing room planner product ' + wixId);
+  const slug = new URL(item.url).pathname.split('/').filter(Boolean).at(-1);
+  return [key, '/products/' + slug + '/'];
+}));
+const config = JSON.stringify({ copy, productHrefs }).replaceAll('<', '\u003c');
+const t = (key: string) => copy.th[key];
+---
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === 'true' ? 'index,follow' : 'noindex,nofollow'} />
+  <meta name="description" content={t('description')} />
+  <title>{t('title')} | SAK WoodWorks</title>
+  <SiteFonts />
+  <link rel="stylesheet" href="/story/products.css" />
+  <link rel="stylesheet" href="/story/room-planner.css" />
+</head>
+<body>
+  <a class="skip-link" href="#room-preview" data-i18n-key="room.skip">{t('skip')}</a>
+  <SiteHeader />
+  <main class="room-planner" id="room-planner">
+    <div class="room-shell">
+      <header class="room-header">
+        <div>
+          <p class="room-breadcrumb"><a href="/pine/">ไม้สน</a><span aria-hidden="true">/</span><span data-i18n-key="room.shortTitle">{t('shortTitle')}</span></p>
+          <h1 data-i18n-key="room.title">{t('title')}</h1>
+          <p data-i18n-key="room.description">{t('description')}</p>
+        </div>
+        <div class="room-history">
+          <button type="button" data-room-undo disabled><span aria-hidden="true">↶</span><span data-i18n-key="room.undo">{t('undo')}</span></button>
+          <button type="button" data-room-reset disabled data-i18n-key="room.reset">{t('reset')}</button>
+        </div>
+      </header>
+
+      <div class="room-workbench">
+        <section class="room-preview" id="room-preview" aria-labelledby="room-preview-title">
+          <div class="room-toolbar">
+            <div>
+              <h2 id="room-preview-title" data-i18n-key="room.preview">{t('preview')}</h2>
+              <p data-i18n-key="room.dimensions">{t('dimensions')}</p>
+            </div>
+            <div class="room-views">
+              {['room', 'plan', 'ceiling'].map((view, index) => (
+                <button type="button" data-view={view} aria-pressed={index === 0 ? 'true' : 'false'} data-i18n-key={`room.view.${view}`} disabled>{t('view.' + view)}</button>
+              ))}
+            </div>
+          </div>
+          <div class="room-stage">
+            <canvas aria-label={t('preview')} hidden></canvas>
+            <div class="room-stage-fallback" role="status">
+              <span class="room-stage-outline" aria-hidden="true"></span>
+              <p data-i18n-key="room.loading">{t('loading')}</p>
+            </div>
+            <div class="room-zoom">
+              <button type="button" data-zoom="out" aria-label={t('zoomOut')} disabled>−</button>
+              <button type="button" data-zoom="in" aria-label={t('zoomIn')} disabled>+</button>
+            </div>
+            <p class="room-stage-hint" data-i18n-key="room.drag">{t('drag')}</p>
+          </div>
+          <div class="room-preview-footer">
+            <p id="room-status" role="status" aria-live="polite" data-i18n-key="room.choose">{t('choose')}</p>
+            <a class="room-mobile-palette" href="#room-materials" data-i18n-key="room.chooseProduct">{t('chooseProduct')}</a>
+            <div class="room-targets" role="group" aria-label={t('targets')}>
+              <span data-i18n-key="room.targets">{t('targets')}</span>
+              {surfaces.map(surface => (
+                <button type="button" data-surface={surface} data-i18n-key={`room.surface.${surface}`} disabled>{t('surface.' + surface)}</button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <aside class="room-palette" id="room-materials" aria-labelledby="room-products-title">
+          <h2 id="room-products-title" data-i18n-key="room.products">{t('products')}</h2>
+          <div role="group" class="room-filters" aria-label={t('filters')}>
+            {['all', ...productGroups].map((group, index) => (
+              <button type="button" data-filter={group} aria-pressed={index === 0 ? 'true' : 'false'} data-i18n-key={`room.filter.${group}`}>{t('filter.' + group)}</button>
+            ))}
+          </div>
+          <div class="room-products">
+            {roomProducts.map(product => (
+              <button type="button" class="room-product" data-product={product.key} data-group={product.group} aria-pressed="false">
+                <img src={`/story/room/${product.key}.webp`} alt="" width="320" height="240" loading="lazy" decoding="async" />
+                <span>
+                  <strong data-i18n-key={`room.product.${product.key}`}>{t('product.' + product.key)}</strong>
+                  <small data-i18n-key={`room.size.${product.key}`}>{t('size.' + product.key)}</small>
+                </span>
+                <span class="room-product-check" aria-hidden="true"></span>
+              </button>
+            ))}
+          </div>
+          <a class="room-product-link" data-product-link hidden data-i18n-key="room.openProduct">{t('openProduct')}</a>
+        </aside>
+      </div>
+
+      <section class="room-applied" aria-labelledby="room-applied-title">
+        <h2 id="room-applied-title" data-i18n-key="room.applied">{t('applied')}</h2>
+        <p data-room-empty data-i18n-key="room.empty">{t('empty')}</p>
+        <ul data-room-placements hidden></ul>
+      </section>
+      <p class="room-note" data-i18n-key="room.note">{t('note')}</p>
+    </div>
+    <script id="room-config" type="application/json" set:html={config}></script>
+  </main>
+  <SiteFooter />
+</body>
+</html>
+<script>
+  import { mountRoomPlanner } from '../scripts/room-planner';
+  mountRoomPlanner();
+</script>

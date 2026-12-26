@@ -1,8 +1,9 @@
 import type { MiddlewareHandler } from 'astro';
 import { browserCatalog, localizePage } from '../../scripts/seo-languages.mjs';
-import { localizedRoutes, slugs } from '../../scripts/seo-routes.mjs';
+import { blogCategories, localizedRoutes, slugs } from '../../scripts/seo-routes.mjs';
 import { pineCategories } from '../data/pine-categories';
 import { resourcePages } from '../data/resource-pages';
+import { teakCategories } from '../data/teak-categories';
 
 const staticPages = Object.keys(import.meta.glob('/src/pages/**/*.astro'))
   .filter(path => !path.includes('['))
@@ -12,6 +13,8 @@ const routes: Map<string, string> = localizedRoutes([
   ...[...slugs.keys()].map(route => '/' + route + '/'),
   ...Object.keys(resourcePages).map(route => '/' + route + '/'),
   ...pineCategories.map(category => '/pine/' + category.slug + '/'),
+  ...teakCategories.map(category => category.href),
+  ...blogCategories.map(category => '/blog/categories/' + category.slug + '/'),
 ]);
 const originals = new Map([...slugs].map(([route, path]) => [path, '/' + route + '/']));
 

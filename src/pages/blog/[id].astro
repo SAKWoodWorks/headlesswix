@@ -3,13 +3,15 @@ import SiteFonts from '../../components/SiteFonts.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import BlogHeader from '../../components/BlogHeader.astro';
 import LiveBlogPost from '../../components/blog/LiveBlogPost';
-import data from '../../data/blog.json';
+import { blogArticleHtml, blogCard, blogPosts, staticBlogSlugs } from '../../data/blog';
 
 export function getStaticPaths() {
-  return data.posts.filter((post) => post.slug).map((post) => ({ params: { id: post.id }, props: { slug: post.slug } }));
+  return blogPosts.filter((post) => post.slug).map((post) => ({ params: { id: post.id }, props: { post } }));
 }
 
-const { slug } = Astro.props;
+const { post } = Astro.props;
+const { slug, title, dateISO, minutesToRead, coverUrl, coverAlt } = blogCard(post);
+const initialPost = { slug, title, dateISO, minutesToRead, coverUrl, coverAlt, bodyHtml: blogArticleHtml(post), paragraphs: [] };
 ---
 <!doctype html>
 <html lang="th">
@@ -17,8 +19,8 @@ const { slug } = Astro.props;
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} />
-  <meta name="description" content="บทความจาก SAK WoodWorks" />
-  <title>บทความ | SAK WoodWorks</title>
+  <meta name="description" content={post.excerpt || post.title} />
+  <title>{post.title} | SAK WoodWorks</title>
   <SiteFonts />
   <link rel="stylesheet" href="/story/products.css" />
   <link rel="stylesheet" href="/story/blog.css" />
@@ -27,7 +29,7 @@ const { slug } = Astro.props;
 <body>
   <a class="skip-link" href="#article">ข้ามไปยังบทความ</a>
   <BlogHeader current="blog" />
-  <LiveBlogPost client:load initialSlug={slug} />
+  <LiveBlogPost client:load initialPost={initialPost} staticSlugs={staticBlogSlugs} />
   <SiteFooter />
 </body>
 </html>

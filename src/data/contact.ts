@@ -26,4 +26,6 @@ export const contact = {
   line: 'https://line.me/R/ti/p/%40sakww',
   lineSocial: 'https://lin.ee/EKnbnbq',
   facebook: 'https://shorturl.sakww.com/fb',
+  shopee: 'https://shorturl.sakww.com/sp',
+  lazada: 'https://shorturl.sakww.com/lzd',
 };

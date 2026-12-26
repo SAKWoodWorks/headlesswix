@@ -1,4 +1,6 @@
 ---
+import { contact } from '../data/contact';
+
 const questions = [
   ['ขอใบเสนอราคาต้องแจ้งอะไรบ้าง', 'ระบุชนิดไม้ ขนาด จำนวน และจังหวัดจัดส่ง พร้อมช่องทางติดต่อกลับ', '/quote/', 'ขอใบเสนอราคา'],
   ['คิดค่าจัดส่งอย่างไร', 'ค่าจัดส่งขึ้นอยู่กับปลายทาง ยอดสั่งซื้อ และความยาวไม้ โปรดสอบถามทีมงานสำหรับไม้ยาว 6 เมตร', '/services/', 'ประเมินค่าจัดส่ง'],
@@ -7,6 +9,14 @@ const questions = [
 ];
 ---
 <div class="faq-list">
+  <details>
+    <summary data-i18n-key="faq.onlineOrder.question">ซื้อไม้ออนไลน์ได้ไหม</summary>
+    <p data-i18n-key="faq.onlineOrder.answer">สั่งซื้อไม้ผ่าน Shopee และ Lazada ได้สำหรับไม้ที่มีความยาวไม่เกิน 2 เมตร</p>
+    <div class="faq-marketplaces">
+      <a href={contact.shopee} target="_blank" rel="noopener noreferrer">Shopee <span aria-hidden="true">↗</span></a>
+      <a href={contact.lazada} target="_blank" rel="noopener noreferrer">Lazada <span aria-hidden="true">↗</span></a>
+    </div>
+  </details>
   {questions.map(([question, answer, url, label]) =>
     <details>
       <summary>{question}</summary>
@@ -22,6 +32,7 @@ const questions = [
   summary::after { content:'+'; font-size:24px; line-height:1; }
   details[open] summary::after { content:'−'; }
   p { margin:0; color:#344d65; line-height:1.75; }
+  .faq-marketplaces { display:flex; flex-wrap:wrap; gap:0 20px; }
   a { display:inline-block; padding:10px 0 18px; font-weight:600; color:#073178; }
   a:hover { text-decoration:underline; }
 </style>

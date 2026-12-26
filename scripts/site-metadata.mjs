@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { posts, products, slugs, redirects, redirectRules, localizedRoutes } from './seo-routes.mjs';
 import { branches, contact } from '../src/data/contact.ts';
+import { teakCategories } from '../src/data/teak-categories.ts';
 import { browserCatalog, localizePage, languages, localeUrl } from './seo-languages.mjs';
 
 const origin = new URL(process.env.PUBLIC_SITE_URL || 'https://www.sakwoodworks.com');
@@ -30,6 +31,36 @@ const titles = {
   contact:'ติดต่อสาขาปทุมธานี จันทบุรี เชียงใหม่ และค้นหาตัวแทนจำหน่าย',
 };
 const images = { '':'forest', about:'logs', 'company-profile':'profile-warehouse', services:'truck', teak:'room-teak', products:'plank-pine', contact:'profile-showroom', pine:'forest-cold', blog:'room-teak', catalog:'warehouse' };
+images['room-planner'] = 'room-pine';
+const teakImages = new Map(teakCategories.map(({ slug, imageSrc }) => [slug, imageSrc]));
+const llmsSections = {
+  'สินค้า': [
+    ['ไม้สนรัสเซีย', '/pine/', 'หมวดและขนาดไม้สนสำหรับงานโครงสร้าง พื้น ฝ้า และผนัง'],
+    ['ไม้สักไทย', '/teak/', 'ชนิด ขนาด และแนวทางเลือกไม้สักสำหรับงานต่าง ๆ'],
+    ['ไม้ไผ่แปรรูป', '/fusedbamboo/', 'ไม้ไผ่สำหรับงานพื้น ฝา และระแนง'],
+    ['แคตตาล็อกขายส่ง', '/catalog/', 'รายการสินค้าและราคาอ้างอิงสำหรับร้านค้าและผู้รับเหมา'],
+  ],
+  'บริการและข้อมูลอ้างอิง': [
+    ['บริการและการจัดส่ง', '/services/', 'ข้อมูลบริการขายส่งและเครื่องมือประมาณค่าจัดส่ง'],
+    ['คำนวณปริมาณไม้', '/wood-calculator/', 'เครื่องมือประมาณปริมาณไม้สำหรับงานก่อสร้างและตกแต่ง'],
+    ['คำถามที่พบบ่อย', '/faq/', 'คำตอบเรื่องสินค้าและบริการ'],
+    ['บทความ', '/blog/', 'ความรู้เรื่องไม้ ตัวอย่างการใช้งาน และผลงาน'],
+    ['ติดต่อและค้นหาสาขา', '/contact/', 'ข้อมูลติดต่อและที่ตั้งสาขา'],
+  ],
+};
+function llmsText() {
+  const locations = branches.map(({ title }) => title.replace(/^สาขา/, '')).join(', ');
+  const sections = Object.entries(llmsSections).map(([heading, links]) =>
+    ['## ' + heading, '', ...links.map(([label, path, description]) =>
+      `- [${label}](${absolute(path)}): ${description}`)].join('\n')
+  );
+  return [
+    '# SAK WoodWorks',
+    '> SAK WoodWorks นำเข้าไม้สนรัสเซีย และจำหน่ายไม้สน ไม้สักไทย และไม้ไผ่แปรรูป ทั้งปลีกและส่งในประเทศไทย',
+    `มีสาขาใน ${locations} สอบถามราคาและสินค้าพร้อมส่งผ่านหน้าติดต่อ`,
+    ...sections,
+  ].join('\n\n') + '\n';
+}
 const duplicates = new Set();
 const seen = new Set();
 for (const post of posts.values()) {
@@ -52,13 +83,17 @@ function schema(route, lang, url, title, description, image) {
     nodes.push({ '@type':'Product', name:product.name, description, image:[...new Set([image,...product.images])],
       url, offers: low === high ? { ...offers,'@type':'Offer',price:low } : { ...offers,'@type':'AggregateOffer',lowPrice:low,highPrice:high } });
   }
-  if (group === 'blog' && id) {
+  if (group === 'blog' && posts.has(id)) {
     const post = posts.get(id);
     nodes.push({ '@type':'BlogPosting', headline:post.title, description, image, datePublished:post.date, mainEntityOfPage:url, publisher:org, url });
   }
   if (route) {
     const trail = [[{th:'หน้าหลัก',en:'Home',ru:'Главная'}[lang],'/']];
-    if (id) trail.push([{blog:'บทความ',products:'สินค้า',pine:'ไม้สน'}[group],'/'+group+'/']);
+    if (group === 'teak' && id) {
+      trail.push([{th:'ไม้สัก',en:'Teak',ru:'Тик'}[lang], localeUrl(lang, '/teak/')]);
+    } else if (id) {
+      trail.push([{blog:'บทความ',products:'สินค้า',pine:'ไม้สน'}[group],'/'+group+'/']);
+    }
     trail.push([title.split(' | ')[0],url]);
     nodes.push({ '@type':'BreadcrumbList',itemListElement:trail.map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:absolute(path)})) });
   }
@@ -107,8 +142,9 @@ export const siteMetadata = {
           product ? product.name+' — '+(product.description||'ดูขนาด ตัวเลือก และราคาสินค้า') :
           route==='pine' ? 'เลือกไม้สนรัสเซียสำหรับงานโครงสร้าง พื้น ฝ้า และผนัง ดูขนาด ราคา รูปตัวอย่าง และเปรียบเทียบไม้สนแต่ละประเภทจาก SAK WoodWorks' :
           original || title+' ดูรายละเอียดและติดต่อทีมงาน SAK WoodWorks');
-        const image=absolute(product?.image || post?.cover || post?.blocks.find(b=>b.image?.id)?.image?.url || '/story/images/'+(images[group]||'room-pine')+'.webp');
-        const wixArticle = group === 'blog' && Boolean(id);
+        const teakImage = group === 'teak' ? teakImages.get(id) : undefined;
+        const image=absolute(product?.image || post?.cover || post?.blocks.find(b=>b.image?.id)?.image?.url || teakImage || '/story/images/'+(images[group]||'room-pine')+'.webp');
+        const wixArticle = group === 'blog' && Boolean(post);
         const langs = languages;
         for (const lang of langs) {
           const path=localeUrl(lang,base);
@@ -146,7 +182,10 @@ export const siteMetadata = {
         await emit(dir,from+'/', '<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="'+absolute(to)+'"><meta http-equiv="refresh" content="0;url='+href+'"><title>SAK WoodWorks</title></head><body><a href="'+href+'">ไปยังหน้าใหม่</a><script>const url=new URL(document.querySelector("a").href);url.search=location.search;if(location.hash)url.hash=location.hash;location.replace(url.href)</script></body></html>');
       }
       await writeFile(new URL('_redirects',dir),rules);
-      if(urls.length) await writeFile(new URL('sitemap.xml',dir),'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.join('\n')+'</urlset>');
+      if (urls.length) {
+        await writeFile(new URL('sitemap.xml',dir),'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.join('\n')+'</urlset>');
+        await writeFile(new URL('llms.txt', dir), llmsText());
+      }
       await writeFile(new URL('robots.txt',dir),'User-agent: *\nAllow: /\n'+(urls.length?'Sitemap: '+absolute('/sitemap.xml')+'\n':''));
     }
   }

@@ -3,6 +3,7 @@ import SiteFonts from '../../components/SiteFonts.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import BlogHeader from '../../components/BlogHeader.astro';
 import LiveBlogPost from '../../components/blog/LiveBlogPost';
+import { staticBlogSlugs } from '../../data/blog';
 ---
 <!doctype html>
 <html lang="th">
@@ -20,7 +21,7 @@ import LiveBlogPost from '../../components/blog/LiveBlogPost';
 <body>
   <a class="skip-link" href="#article">ข้ามไปยังบทความ</a>
   <BlogHeader current="blog" />
-  <LiveBlogPost client:load />
+  <LiveBlogPost client:load staticSlugs={staticBlogSlugs} />
   <SiteFooter />
 </body>
 </html>

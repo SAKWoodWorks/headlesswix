@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 const data = name => JSON.parse(readFileSync(new URL('../src/data/' + name + '.json', import.meta.url), 'utf8'));
-export const posts = new Map(data('blog').posts.map(post => [post.id, post]));
+const blog = data('blog');
+export const blogCategories = blog.categories;
+export const posts = new Map(blog.posts.map(post => [post.id, post]));
 const details = new Map(data('product-details').products.map(item => [item.id, item]));
 export const products = new Map(data('products').products.map(item => [item.id, {...item, ...details.get(item.id)}]));
 export const slugs = new Map();
@@ -21,14 +23,16 @@ for (const [group, items] of [['products', products], ['blog', posts]]) {
 }
 const oldPages = {
   '/': ['home2','home5','blank-1'],
-  '/pine/cladding/': ['sidings'],
-  '/pine/doors/': ['doors'],
-  '/pine/flooring/': ['floors'],
-  '/pine/osb/': ['osb'],
-  '/pine/moulding/': ['skirting'],
-  '/pine/lumber/': ['timber','timber-1'],
-  '/pine/battens-boards/': ['board-planks','battens'],
-  '/teak/': ['teak-products','teak-parquet','teak-finger-joint','teak-flooring','teak-cladding','teak-poles'],
+  '/pine/cladding/': ['sidings','category/ไม้ฝา'],
+  '/pine/doors/': ['doors','category/ประตูไม้สน'],
+  '/pine/flooring/': ['floors','category/ไม้พื้น'],
+  '/pine/osb/': ['osb','category/osb'],
+  '/pine/moulding/': ['skirting','category/ไม้บัวไม้ครอบมุม'],
+  '/pine/lumber/': ['timber','timber-1','category/ไม้แปรรูป'],
+  '/pine/battens-boards/': ['battens','category/ไม้ระแนงไม้กระดาน'],
+  '/pine/framing/': ['category/ไม้โครง'],
+  '/pine/laminated-pine/': ['category/ไม้สนประสาน'],
+  '/pine/#catalog': ['category/all-products'],
   '/contact/': ['contacts','contact-links','line-connecting'],
   '/products/': ['shop'],
   '/about/': ['company-profile'],
@@ -41,6 +45,20 @@ const oldPages = {
 };
 for (const [to, paths] of Object.entries(oldPages)) {
   for (const path of paths) redirects.set('/' + path, to);
+}
+
+const oldTeakPages = {
+  '/teak-products': '/teak/',
+  '/board-planks': '/teak/timber/',
+  '/teak-poles': '/teak/poles/',
+  '/teak-flooring': '/teak/flooring/',
+  '/teak-parquet': '/teak/parquet/',
+  '/teak-cladding': '/teak/cladding/',
+  '/teak-finger-joint': '/teak/joint/',
+};
+for (const [from, to] of Object.entries(oldTeakPages)) {
+  redirects.set(from, to);
+  redirects.set('/en' + from, '/en' + to);
 }
 
 // Only redirect the slashless URL. The directory contains the actual page.

@@ -1,0 +1,39 @@
+---
+import SiteFonts from '../../../components/SiteFonts.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import BlogHeader from '../../../components/BlogHeader.astro';
+import LiveBlogFeed from '../../../components/blog/LiveBlogFeed';
+import { blogCards, blogCategories, BLOG_PAGE_SIZE, staticBlogSlugs } from '../../../data/blog';
+
+export function getStaticPaths() {
+  return blogCategories.map((category) => ({ params: { category: category.slug }, props: { category } }));
+}
+
+const { category } = Astro.props;
+---
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === "true" ? "index,follow" : "noindex,nofollow"} />
+  <meta name="description" content={category.description} />
+  <title>{category.label} | บทความ | SAK WoodWorks</title>
+  <SiteFonts />
+  <link rel="stylesheet" href="/story/products.css" />
+  <link rel="stylesheet" href="/story/blog.css" />
+  <link rel="stylesheet" href="/story/live-data.css" />
+</head>
+<body>
+  <a class="skip-link" href="#articles">ข้ามไปยังบทความ</a>
+  <BlogHeader current="blog" />
+  <main id="articles" class="blog-section">
+    <div class="blog-wrap">
+      <p class="blog-kicker"><a href="/blog/">← กลับไปบทความทั้งหมด</a></p>
+      <div class="blog-heading"><div><h1>{category.label}</h1><p>{category.description}</p></div></div>
+      <LiveBlogFeed client:load initialPosts={blogCards(category.id)} staticSlugs={staticBlogSlugs} pageSize={BLOG_PAGE_SIZE} categoryId={category.id} />
+    </div>
+  </main>
+  <SiteFooter />
+</body>
+</html>

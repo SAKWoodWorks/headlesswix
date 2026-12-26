@@ -4,7 +4,7 @@ import SiteFonts from '../components/SiteFonts.astro';
 import ActionBand from '../components/ActionBand.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import teakCatalog from '../data/teak-cms.json';
+import { teakCategories } from '../data/teak-categories';
 ---
 <!doctype html>
 <html lang="th">
@@ -20,16 +20,32 @@ import teakCatalog from '../data/teak-cms.json';
   <a class="skip-link" href="#applications">ข้ามไปยังประเภทการใช้งาน</a>
   <SiteHeader current="teak" />
   <main data-brand="teak">
-    <section class="teak-hero"><div class="teak-hero-inner"><p class="teak-breadcrumb"><a href="/">หน้าหลัก</a><span>/</span><a href="/#scene-warehouse">วัสดุของเรา</a><span>/</span>ไม้สัก</p><div class="teak-hero-copy"><p class="teak-kicker">SAKWOOD / THAI TEAK</p><h1>ไม้สัก<br /><span>ความงามที่อยู่คู่กาลเวลา</span></h1><p>สัมผัสเสน่ห์ของลายไม้และโทนสีอบอุ่น<br />สำหรับพื้นที่ที่คุณตั้งใจสร้าง</p><div class="teak-hero-actions"><a class="teak-button teak-button-light" href="#applications">สำรวจแนวทางการใช้งาน <span>↓</span></a><a class="teak-text-link" href={contact.line} target="_blank" rel="noopener noreferrer">สอบถามไม้สัก ↗</a></div></div><div class="teak-hero-note"><span>ภาพประกอบแนวทางการออกแบบ</span><strong>Made for<br />living beautifully.</strong></div></div></section>
+    <section class="teak-hero"><div class="teak-hero-inner"><p class="teak-breadcrumb"><a href="/">หน้าหลัก</a><span>/</span><a href="/#scene-warehouse">วัสดุของเรา</a><span>/</span>ไม้สัก</p><div class="teak-hero-copy"><p class="teak-kicker">SAKWOOD / THAI TEAK</p><h1>ไม้สัก<span>ความงามที่อยู่คู่กาลเวลา</span></h1><p>สัมผัสเสน่ห์ของลายไม้และโทนสีอบอุ่น<br />สำหรับพื้นที่ที่คุณตั้งใจสร้าง</p><div class="teak-hero-actions"><a class="teak-button teak-button-light" href="#applications"><span data-i18n-key="teak.details.browse">เลือกหมวดไม้สัก</span> <span aria-hidden="true">↓</span></a><a class="teak-text-link" href={contact.line} target="_blank" rel="noopener noreferrer">สอบถามไม้สัก ↗</a></div></div><div class="teak-hero-note"><span>ภาพประกอบแนวทางการออกแบบ</span><strong>Made for<br />living beautifully.</strong></div></div></section>
+    <section class="teak-applications" id="applications" aria-labelledby="teak-categories-title">
+      <div class="teak-wrap" id="teak-catalog">
+        <div class="teak-app-heading">
+          <div>
+            <h2 id="teak-categories-title" data-i18n-key="teak.categories.title">หมวดสินค้าไม้สัก</h2>
+          </div>
+          <p>เลือกหมวดเพื่อดูขนาดและราคาอ้างอิง</p>
+        </div>
+        <nav class="teak-card-grid" aria-labelledby="teak-categories-title">
+          {teakCategories.map(({ id, slug, label, use, href, imageSrc }) => (
+            <a class="teak-card" id={id} href={href}>
+              <img src={imageSrc} alt="" width="960" height="640" loading="lazy" decoding="async" />
+              <div class="teak-card-body">
+                <h3>{label}</h3>
+                <p data-i18n-key={`teak.categories.${slug}`}>{use}</p>
+                <span class="teak-card-link"><span>ดูรายละเอียด</span><span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          ))}
+        </nav>
+        <p class="teak-availability">ประเภทการใช้งานข้างต้นเป็นแนวทางประกอบการเลือกวัสดุ โปรดสอบถามรายการ ขนาด ราคา และความพร้อมล่าสุด</p>
+      </div>
+    </section>
     <section class="teak-intro"><div class="teak-wrap teak-intro-grid"><div class="teak-index">01 <span>/ รู้จักไม้สัก</span></div><div class="teak-intro-copy"><p class="teak-label">THE CHARACTER OF TEAK</p><h2>เรื่องราวของไม้<br />ในทุกพื้นผิว</h2><p>ไม้สักมีลวดลายและเฉดสีที่แตกต่างกันในแต่ละชิ้น สามารถนำไปใช้สร้างบรรยากาศอบอุ่นได้ทั้งในงานตกแต่งและงานเฟอร์นิเจอร์</p><p>สอบถามทีมงานเพื่อเลือกชนิด ขนาด และรูปแบบที่เหมาะกับการใช้งานของคุณ</p></div><figure class="teak-sample"><img src="/story/images/plank-teak.webp" alt="ภาพประกอบตัวอย่างแผ่นไม้สัก" loading="lazy" /><figcaption>ภาพประกอบตัวอย่างวัสดุ</figcaption></figure></div></section>
     <section class="material-details"><div class="material-details-wrap"><p class="material-details-kicker">TEAK / MATERIAL GUIDE</p><h2>รู้จักไม้สักก่อนเลือกใช้</h2><div class="material-details-grid"><article><h3>ลวดลายเป็นเอกลักษณ์</h3><p>ไม้สักแต่ละชิ้นมีเฉดสีและแนวลายตามธรรมชาติ ช่วยสร้างบรรยากาศอบอุ่นในพื้นที่</p></article><article><h3>พื้นผิวและการดูแล</h3><p>ไม้สักสามารถขัดแต่งผิวให้เรียบ เหมาะกับงานพื้นและเฟอร์นิเจอร์ โดยการดูแลขึ้นอยู่กับการใช้งานและการเคลือบผิว</p></article><article><h3>เลือกให้เหมาะกับงาน</h3><p>เลือกใช้ได้ทั้งงานพื้น ผนัง และเฟอร์นิเจอร์ สอบถามเกรด ขนาด และการตกแต่งผิวให้เหมาะกับพื้นที่</p></article></div></div></section>
-    <section class="teak-applications" id="applications"><div class="teak-wrap"><div class="teak-app-heading"><div><div class="teak-index">02 <span>/ แนวทางการใช้งาน</span></div><h2>เลือกไม้สัก<br />ให้เข้ากับพื้นที่ของคุณ</h2></div><p>สำรวจประเภทงานที่สนใจ แล้วพูดคุยกับเราเพื่อดูขนาดและสินค้าที่พร้อมจำหน่าย</p></div><div class="teak-card-grid">
-      <article class="teak-card"><span>01 / FLOORING</span><h3>พื้นไม้สักและปาร์เก้</h3><p>สร้างบรรยากาศอบอุ่นให้พื้นที่ภายในด้วยพื้นผิวและลายไม้ที่เป็นธรรมชาติ</p><a href="#Teak_New_Flooring">ดูรายการและขนาด ↓</a></article>
-      <article class="teak-card"><span>02 / WALL & CEILING</span><h3>ไม้ฝาและไม้ฝ้า</h3><p>เพิ่มมิติให้ผนังและฝ้าเพดานด้วยวัสดุไม้ในรูปแบบที่เข้ากับงานออกแบบ</p><a href="#Teak_New_Cladding">ดูรายการและขนาด ↓</a></article>
-      <article class="teak-card"><span>03 / SOLID TIMBER</span><h3>ไม้สักแปรรูป</h3><p>เลือกวัสดุสำหรับงานช่าง งานตกแต่ง และการนำไปแปรรูปตามรูปแบบโครงการ</p><a href="#Teak_New_Timber">ดูรายการและขนาด ↓</a></article>
-      <article class="teak-card"><span>04 / FURNITURE</span><h3>ไม้สักประสาน</h3><p>แนวทางสำหรับงานเฟอร์นิเจอร์และพื้นผิวที่ต้องการความอบอุ่นจากไม้</p><a href="#Teak_New_Joint">ดูรายการและขนาด ↓</a></article>
-    </div><p class="teak-availability">ประเภทการใช้งานข้างต้นเป็นแนวทางประกอบการเลือกวัสดุ โปรดสอบถามรายการ ขนาด ราคา และความพร้อมล่าสุด</p></div></section>
-    <section class="teak-catalog" id="teak-catalog"><div class="teak-wrap"><div class="teak-catalog-heading"><div><div class="teak-index">03 <span>/ รายการและขนาด</span></div><h2>รายการไม้สัก</h2><p>เลือกหมวดเพื่อดูขนาดและราคาอ้างอิง</p></div><span>ข้อมูลจาก Wix CMS ณ 11 ธ.ค. 2569<br />ราคาและสต็อกอาจเปลี่ยนแปลง กรุณาสอบถามก่อนสั่งซื้อ</span></div><div class="teak-collections">{teakCatalog.collections.map((collection, index) => <details class="teak-collection" id={collection.id} open={index === 0}><summary><span>{collection.label}<small>{collection.items.length} รายการ</small></span><b aria-hidden="true">+</b></summary><div class="teak-table-wrap"><table><thead><tr><th scope="col">ขนาด</th><th scope="col">ความยาว</th><th scope="col">ราคา / ชิ้น</th><th scope="col">ราคา / ตร.ม.</th></tr></thead><tbody>{collection.items.map(item => <tr><td>{item.size ?? '—'}</td><td>{item.length ?? '—'}</td><td>{item.pricePiece ?? '—'}</td><td>{item.priceSqm ?? '—'}</td></tr>)}</tbody></table></div></details>)}</div><p class="teak-catalog-note">เครื่องหมาย — หมายถึงไม่มีราคาในช่องนั้นของ CMS หากต้องการยืนยันข้อมูลหรือตรวจสอบความพร้อม <a href={contact.line} target="_blank" rel="noopener noreferrer">สอบถามทีมงานผ่าน LINE ↗</a></p></div></section>
     <section class="teak-space"><div class="teak-space-image" role="img" aria-label="ภาพประกอบแนวทางตกแต่งด้วยไม้สัก"></div><div class="teak-space-copy"><p class="teak-label">MATERIALS FOR LIFE</p><h2>ความอบอุ่น<br />ที่ออกแบบได้</h2><p>ไม่ว่าจะเป็นบ้าน พื้นที่ต้อนรับ หรือโครงการขนาดใหญ่ ทุกพื้นที่เริ่มต้นได้จากการเลือกวัสดุที่เหมาะกับงาน</p><a href="/quote/?product=ไม้สัก">ขอใบเสนอราคา <span>↗</span></a></div></section>
     <ActionBand variant="teak" />
   </main>

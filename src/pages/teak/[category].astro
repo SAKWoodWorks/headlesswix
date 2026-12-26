@@ -1,0 +1,149 @@
+---
+import SiteFonts from '../../components/SiteFonts.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { contact } from '../../data/contact';
+import { teakCategories } from '../../data/teak-categories';
+import thai from '../../i18n/th.json';
+
+export function getStaticPaths() {
+  return teakCategories.map(category => ({ params: { category: category.slug }, props: { category } }));
+}
+
+const { category } = Astro.props;
+const { label, slug, use, imageSrc, items } = category;
+const unitPrices = items.some(item => item.pricePiece);
+const areaPrices = items.some(item => item.priceSqm);
+const hasPrices = unitPrices || areaPrices;
+const quoteUrl = '/quote/?product=' + encodeURIComponent(label);
+const introKey = `teak.intro.${slug}`;
+const copy: Record<string, string> = thai;
+---
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content={import.meta.env.PUBLIC_INDEX_SITE === 'true' ? 'index,follow' : 'noindex,nofollow'} />
+  <meta name="description" content={use} />
+  <title>{label} | SAK WoodWorks</title>
+  <SiteFonts />
+  <link rel="stylesheet" href="/story/material-colors.css" />
+  <link rel="stylesheet" href="/story/products.css" />
+  <link rel="stylesheet" href="/story/teak.css" />
+</head>
+<body>
+  <a class="skip-link" href="#teak-catalog" data-i18n-key="teak.details.skip">ข้ามไปยังตาราง</a>
+  <SiteHeader current="teak" />
+  <main data-brand="teak">
+    <section class="teak-detail-hero">
+      <div class="teak-wrap">
+        <nav class="teak-detail-breadcrumb" aria-label="ตำแหน่งหน้าปัจจุบัน">
+          <a href="/">หน้าหลัก</a><span aria-hidden="true">/</span>
+          <a href="/teak/#applications">ไม้สัก</a><span aria-hidden="true">/</span>
+          <span aria-current="page">{label}</span>
+        </nav>
+        <div class="teak-detail-layout">
+          <div class="teak-detail-copy">
+            <h1>{label}</h1>
+            <p data-i18n-key={`teak.categories.${slug}`}>{use}</p>
+            <div class="teak-detail-actions">
+              <a class="teak-button teak-button-light" href="#teak-catalog">
+                {hasPrices ? <span>ดูขนาดและราคา</span> : <span data-i18n-key="teak.details.sizes">ดูขนาด</span>}
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a class="teak-detail-quote" href={quoteUrl}>ขอใบเสนอราคา</a>
+            </div>
+          </div>
+          <img src={imageSrc} alt={label} width="960" height="640" fetchpriority="high" decoding="async" />
+        </div>
+      </div>
+    </section>
+    <section class="teak-category-intro" aria-labelledby="teak-intro-title">
+      <div class="teak-wrap">
+        <div class="teak-category-copy">
+          <h2 id="teak-intro-title" data-i18n-key={`${introKey}.title`}>{copy[`${introKey}.title`]}</h2>
+          <p data-i18n-key={`${introKey}.lead`}>{copy[`${introKey}.lead`]}</p>
+          <p data-i18n-key={`${introKey}.detail`}>{copy[`${introKey}.detail`]}</p>
+        </div>
+      </div>
+    </section>
+    <section class="teak-catalog" id="teak-catalog" aria-labelledby="teak-catalog-title">
+      <div class="teak-wrap">
+        <div class="teak-catalog-heading">
+          <h2 id="teak-catalog-title">
+            {hasPrices ? <span data-i18n-key="teak.details.prices">ขนาดและราคาอ้างอิง</span> : <span data-i18n-key="teak.details.poleSizes">ขนาดเสาไม้สักไสหยาบ</span>}
+          </h2>
+          {hasPrices && <span>ข้อมูลจาก Wix CMS ณ 11 ธ.ค. 2569<br />ราคาและสต็อกอาจเปลี่ยนแปลง กรุณาสอบถามก่อนสั่งซื้อ</span>}
+        </div>
+        <div class="teak-table-wrap">
+          <table aria-label={label}>
+            <thead>
+              <tr>
+                <th scope="col">ขนาด</th>
+                <th scope="col">ความยาว</th>
+                {unitPrices && <th scope="col" class="teak-price">ราคา / ชิ้น</th>}
+                {areaPrices && <th scope="col" class="teak-price">ราคา / ตร.ม.</th>}
+              </tr>
+            </thead>
+            <tbody>
+              {items.map(item => (
+                <tr>
+                  <td>{item.size ?? '—'}</td>
+                  <td>{item.length ?? '—'}</td>
+                  {unitPrices && <td class="teak-price">{item.pricePiece ?? '—'}</td>}
+                  {areaPrices && <td class="teak-price">{item.priceSqm ?? '—'}</td>}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="teak-catalog-note">
+          {hasPrices
+            ? <span>เครื่องหมาย — หมายถึงไม่มีราคาในช่องนั้นของ CMS หากต้องการยืนยันข้อมูลหรือตรวจสอบความพร้อม</span>
+            : <span data-i18n-key="teak.details.poleNote">ขนาดอ้างอิงจากแคตตาล็อกเดิม โปรดสอบถามราคาและสต็อกก่อนสั่งซื้อ</span>}
+          <a href={contact.line} target="_blank" rel="noopener noreferrer">สอบถามทีมงานผ่าน LINE ↗</a>
+        </p>
+        <nav class="teak-related" aria-labelledby="teak-related-title">
+          <h3 id="teak-related-title" data-i18n-key="teak.details.related">ดูไม้สักหมวดอื่น</h3>
+          <ul>
+            {teakCategories.filter(other => other.slug !== slug).map(({ href, label }) => (
+              <li><a href={href}>{label}<span aria-hidden="true">→</span></a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</body>
+</html>
+<script>
+  const table = document.querySelector('.teak-table-wrap');
+  const contactButton = document.querySelector('.quick-contact');
+  const contactSummary = contactButton?.querySelector('summary');
+
+  if (table && contactButton && contactSummary) {
+    let observer: IntersectionObserver | undefined;
+    const watchTable = () => {
+      observer?.disconnect();
+      const { top, right, bottom, left } = contactSummary.getBoundingClientRect();
+      const tableBounds = table.getBoundingClientRect();
+      if (right <= tableBounds.left || left >= tableBounds.right) {
+        contactButton.classList.remove('teak-table-in-view');
+        return;
+      }
+
+      // Observe only the viewport band covered by the floating contact button.
+      observer = new IntersectionObserver(([entry]) => {
+        contactButton.classList.toggle('teak-table-in-view', entry.isIntersecting);
+      }, {
+        rootMargin: `-${Math.max(0, top)}px 0px -${Math.max(0, innerHeight - bottom)}px 0px`,
+      });
+      observer.observe(table);
+    };
+
+    watchTable();
+    window.addEventListener('resize', watchTable);
+  }
+</script>
